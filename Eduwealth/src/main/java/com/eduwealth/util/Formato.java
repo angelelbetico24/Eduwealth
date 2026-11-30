@@ -22,6 +22,11 @@ public final class Formato {
         return formato.format(importe) + " " + simbolo;
     }
 
+    /** Número con coma decimal y sin ceros sobrantes ni separador de miles: 0,5 · 1000. */
+    public static String numero(BigDecimal valor) {
+        return valor.stripTrailingZeros().toPlainString().replace('.', ',');
+    }
+
     /** Porcentaje con coma decimal y signo opcional: 85,0 % · +4,25 %. */
     public static String porcentaje(BigDecimal valor, boolean conSigno) {
         DecimalFormat formato = new DecimalFormat("#,##0.0#", SIMBOLOS_ES);

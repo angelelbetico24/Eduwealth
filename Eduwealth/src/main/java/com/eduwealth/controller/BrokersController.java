@@ -15,8 +15,6 @@ import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
@@ -86,7 +84,7 @@ public class BrokersController {
             brokers = servicio.listar();
             mostrarBrokers();
         } catch (DataAccessException e) {
-            mostrarError(e.getMessage());
+            Vistas.mostrar(avisoError, e.getMessage());
         }
     }
 
@@ -166,29 +164,25 @@ public class BrokersController {
      * bajo la propia responsabilidad. Si se cancela, no ocurre nada (FA-01).
      */
     private void confirmarRedireccion(Broker broker, Button origen) {
-        ocultarError();
+        Vistas.ocultar(avisoError);
         URI enlace;
         try {
             enlace = servicio.enlaceOficial(broker);
         } catch (ValidacionException e) {
-            mostrarError(e.getMessage()); // E-01: enlace no disponible
+            Vistas.mostrar(avisoError, e.getMessage()); // E-01: enlace no disponible
             return;
         }
-        ButtonType ir = new ButtonType("Ir a la web oficial", ButtonBar.ButtonData.OK_DONE);
-        Alert aviso = new Alert(Alert.AlertType.WARNING, null, ir,
-                new ButtonType("Seguir en EduWealth", ButtonBar.ButtonData.CANCEL_CLOSE));
-        aviso.setTitle("Vas a salir de la simulación");
-        aviso.setHeaderText("Abrir la web oficial de " + broker.getNombre());
-        aviso.setContentText("A partir de aquí operarías con dinero real, bajo tu propia responsabilidad. "
-                + "EduWealth no procesa ni almacena datos bancarios: cualquier alta o pago se hace directamente "
-                + "en la web del broker.\n\nSe abrirá en tu navegador: " + enlace.getHost());
-        aviso.initOwner(origen.getScene().getWindow());
-        aviso.getDialogPane().getStylesheets().addAll(origen.getScene().getStylesheets());
-        if (aviso.showAndWait().orElse(null) == ir) {
+        boolean ir = Vistas.confirmar(origen, Alert.AlertType.WARNING, "Vas a salir de la simulación",
+                "Abrir la web oficial de " + broker.getNombre(),
+                "A partir de aquí operarías con dinero real, bajo tu propia responsabilidad. "
+                        + "EduWealth no procesa ni almacena datos bancarios: cualquier alta o pago se hace directamente "
+                        + "en la web del broker.\n\nSe abrirá en tu navegador: " + enlace.getHost(),
+                "Ir a la web oficial", "Seguir en EduWealth");
+        if (ir) {
             try {
                 Navegadores.abrir(enlace);
             } catch (RuntimeException e) {
-                mostrarError("No se pudo abrir el navegador. Visita " + enlace + " manualmente.");
+                Vistas.mostrar(avisoError, "No se pudo abrir el navegador. Visita " + enlace + " manualmente.");
             }
         }
     }
@@ -198,16 +192,5 @@ public class BrokersController {
             return "Comisión: consultar";
         }
         return comision.signum() == 0 ? "Sin comisión mínima" : "Desde " + Formato.moneda(comision, "€");
-    }
-
-    private void mostrarError(String texto) {
-        avisoError.setText(texto);
-        avisoError.setVisible(true);
-        avisoError.setManaged(true);
-    }
-
-    private void ocultarError() {
-        avisoError.setVisible(false);
-        avisoError.setManaged(false);
     }
 }

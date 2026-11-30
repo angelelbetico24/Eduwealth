@@ -70,8 +70,7 @@ public class MainController {
         refrescarUsuario();
         boolean admin = Sesion.getUsuario().esAdmin();
         for (Node n : List.of(navAdmin, seccionAdmin)) {
-            n.setVisible(admin);
-            n.setManaged(admin);
+            Vistas.visible(n, admin);
         }
         actualizarMercado();
         mostrar(Seccion.INICIO);

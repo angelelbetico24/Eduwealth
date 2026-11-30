@@ -82,7 +82,7 @@ public class InicioController {
         Usuario usuario = Sesion.getUsuario();
         LocalDate hoy = LocalDate.now();
         saludo.setText("¡Hola, " + primerNombre(usuario.getNombre()) + "!");
-        fecha.setText(capitalizar(hoy.format(FORMATO_FECHA)));
+        fecha.setText(Vistas.capitalizar(hoy.format(FORMATO_FECHA)));
         try {
             ResumenPanel resumen = FabricaServicios.panel().construirResumen(usuario, hoy);
             simbolo = resumen.cartera().divisaBase().getSimbolo();
@@ -94,9 +94,7 @@ public class InicioController {
             mostrarNovedades(resumen);
             mostrarBroker(resumen.brokerRecomendado());
         } catch (DataAccessException e) {
-            avisoError.setText(e.getMessage());
-            avisoError.setVisible(true);
-            avisoError.setManaged(true);
+            Vistas.mostrar(avisoError, e.getMessage());
         }
     }
 
@@ -113,10 +111,10 @@ public class InicioController {
         patrimonio.setText(dinero(r.patrimonioTotal()));
         boolean positiva = r.rentabilidad().signum() >= 0;
         rentabilidadPct.setText(Formato.porcentaje(r.rentabilidadPorcentaje(), true));
-        cambiarEstilo(rentabilidadPct, SimuladorController.estiloRentabilidad(r.rentabilidadPorcentaje()),
+        Vistas.cambiarEstilo(rentabilidadPct, SimuladorController.estiloRentabilidad(r.rentabilidadPorcentaje()),
                 "chip-positivo", "chip-negativo", "chip-gris");
         rentabilidad.setText((positiva ? "+" : "") + dinero(r.rentabilidad()) + " de rentabilidad");
-        cambiarEstilo(rentabilidad, positiva ? "texto-positivo" : "texto-negativo", "texto-positivo", "texto-negativo");
+        Vistas.cambiarEstilo(rentabilidad, positiva ? "texto-positivo" : "texto-negativo", "texto-positivo", "texto-negativo");
         capitalInicial.setText("Sobre " + dinero(r.capitalInicial()) + " iniciales");
     }
 
@@ -126,7 +124,7 @@ public class InicioController {
             limiteMes.setText("");
             barraPresupuesto.setProgress(0);
             estadoPresupuesto.setText("Sin presupuestos");
-            cambiarEstilo(estadoPresupuesto, "chip-gris", "chip-verde", "chip-ambar", "chip-rojo", "chip-gris");
+            Vistas.cambiarEstilo(estadoPresupuesto, "chip-gris", "chip-verde", "chip-ambar", "chip-rojo", "chip-gris");
             restantePresupuesto.setText("Define tus límites en Presupuestos");
             return;
         }
@@ -134,9 +132,9 @@ public class InicioController {
         limiteMes.setText("/ " + dinero(p.limite()));
         barraPresupuesto.setProgress(Math.min(p.porcentaje().doubleValue() / 100, 1));
         estadoPresupuesto.setText(p.estado().getEtiqueta() + " (" + Formato.porcentaje(p.porcentaje(), false) + ")");
-        String estilo = estiloEstado(p.estado());
-        cambiarEstilo(estadoPresupuesto, "chip-" + estilo, "chip-verde", "chip-ambar", "chip-rojo", "chip-gris");
-        cambiarEstilo(barraPresupuesto, "barra-" + estilo, "barra-verde", "barra-ambar", "barra-rojo");
+        String estilo = Vistas.colorEstado(p.estado());
+        Vistas.cambiarEstilo(estadoPresupuesto, "chip-" + estilo, "chip-verde", "chip-ambar", "chip-rojo", "chip-gris");
+        Vistas.cambiarEstilo(barraPresupuesto, "barra-" + estilo, "barra-verde", "barra-ambar", "barra-rojo");
         BigDecimal restante = p.limite().subtract(p.gastado());
         restantePresupuesto.setText(restante.signum() >= 0
                 ? "Quedan " + dinero(restante)
@@ -146,7 +144,7 @@ public class InicioController {
     private void mostrarPreparacion(ResumenEducacion e) {
         preparacion.setText(e.preparacion() + " %");
         estadoPreparacion.setText(e.listo() ? "Listo" : "En formación");
-        cambiarEstilo(estadoPreparacion, e.listo() ? "chip-verde" : "chip-gris", "chip-verde", "chip-gris");
+        Vistas.cambiarEstilo(estadoPreparacion, e.listo() ? "chip-verde" : "chip-gris", "chip-verde", "chip-gris");
         barraPreparacion.setProgress(e.preparacion() / 100.0);
         leccionesSuperadas.setText("✓ " + e.aprobadas() + " de " + e.totales() + " lecciones superadas");
     }
@@ -201,7 +199,7 @@ public class InicioController {
             if (aviso.estado() == EstadoPresupuesto.DENTRO_LIMITE) {
                 continue;
             }
-            String estilo = estiloEstado(aviso.estado());
+            String estilo = Vistas.colorEstado(aviso.estado());
             novedades.getChildren().add(novedad(estilo, aviso.estado() == EstadoPresupuesto.EXCEDIDO ? "✖" : "⚠",
                     (aviso.estado() == EstadoPresupuesto.EXCEDIDO ? "Presupuesto excedido: " : "Alerta de presupuesto: ")
                             + aviso.categoria() + " al " + Formato.porcentaje(aviso.porcentaje(), false),
@@ -228,14 +226,13 @@ public class InicioController {
 
     private void mostrarBroker(Broker broker) {
         if (broker == null) {
-            tarjetaBroker.setVisible(false);
-            tarjetaBroker.setManaged(false);
+            Vistas.ocultar(tarjetaBroker);
             return;
         }
         brokerIniciales.setText(MainController.calcularIniciales(broker.getNombre()));
         brokerMotivo.setText("Broker recomendado para tu nivel");
         brokerNombre.setText(broker.getNombre());
-        brokerNivel.setText(capitalizar(broker.getNivelRecomendado().name().toLowerCase(ES)));
+        brokerNivel.setText(Vistas.capitalizar(broker.getNivelRecomendado().name().toLowerCase(ES)));
         brokerDescripcion.setText(broker.getDescripcion());
         brokerComisiones.setText("✓ " + broker.getComisionesInfo());
         brokerRegulacion.setText("✓ Regulado: " + broker.getRegulacion());
@@ -283,14 +280,6 @@ public class InicioController {
         return Formato.moneda(importe, simbolo);
     }
 
-    private static String estiloEstado(EstadoPresupuesto estado) {
-        return switch (estado) {
-            case DENTRO_LIMITE -> "verde";
-            case EN_ALERTA -> "ambar";
-            case EXCEDIDO -> "rojo";
-        };
-    }
-
     private static Node celda(Node contenido, String estilo) {
         HBox celda = new HBox(contenido);
         celda.getStyleClass().add(estilo);
@@ -306,17 +295,7 @@ public class InicioController {
         return c;
     }
 
-    /** Sustituye en el nodo las clases de estilo indicadas por {@code nueva}. */
-    private static void cambiarEstilo(Node nodo, String nueva, String... posibles) {
-        nodo.getStyleClass().removeAll(posibles);
-        nodo.getStyleClass().add(nueva);
-    }
-
     private static String primerNombre(String nombre) {
         return nombre.trim().split("\\s+")[0];
-    }
-
-    private static String capitalizar(String texto) {
-        return texto.isEmpty() ? texto : Character.toUpperCase(texto.charAt(0)) + texto.substring(1);
     }
 }

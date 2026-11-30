@@ -2,7 +2,6 @@ package com.eduwealth.controller;
 
 import com.eduwealth.dao.DataAccessException;
 import com.eduwealth.model.CategoriaGasto;
-import com.eduwealth.model.EstadoPresupuesto;
 import com.eduwealth.model.Gasto;
 import com.eduwealth.service.CategoriaPresupuesto;
 import com.eduwealth.service.FabricaServicios;
@@ -15,10 +14,7 @@ import com.eduwealth.util.Sesion;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
@@ -54,7 +50,6 @@ public class PresupuestosController {
     private static final Locale ES = Locale.forLanguageTag("es-ES");
     private static final DateTimeFormatter FECHA_CORTA = DateTimeFormatter.ofPattern("d MMM", ES);
     private static final DateTimeFormatter FECHA_CAMPO = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final String ESTILO_ERROR = "campo-error";
     private static final int MESES_ATRAS = 12;
     private static final int MESES_ADELANTE = 3;
 
@@ -97,9 +92,7 @@ public class PresupuestosController {
                     .map(d -> d.getSimbolo()).orElse("€");
             selectorMes.setValue(YearMonth.now()); // dispara cargarMes()
         } catch (DataAccessException e) {
-            avisoError.setText(e.getMessage());
-            avisoError.setVisible(true);
-            avisoError.setManaged(true);
+            Vistas.mostrar(avisoError, e.getMessage());
         }
     }
 
@@ -115,7 +108,7 @@ public class PresupuestosController {
         selectorMes.setConverter(new StringConverter<>() {
             @Override
             public String toString(YearMonth mes) {
-                return mes == null ? "" : capitalizar(PresupuestoService.nombreMes(mes));
+                return mes == null ? "" : Vistas.capitalizar(PresupuestoService.nombreMes(mes));
             }
 
             @Override
@@ -159,7 +152,7 @@ public class PresupuestosController {
             prepararFormulario(resumen);
             mostrarGastos(servicio.gastosDelMes(Sesion.getUsuario().getIdUsuario(), mes));
         } catch (DataAccessException e) {
-            mostrarMensaje(e.getMessage(), "mensaje-error");
+            mostrarMensaje(e.getMessage(), Vistas.ERROR);
         }
     }
 
@@ -171,11 +164,11 @@ public class PresupuestosController {
         totalGastado.setText(dinero(r.gastado()));
         barraTotal.setProgress(Math.min(r.porcentaje().doubleValue() / 100, 1));
         porcentajeTotal.setText(Formato.porcentaje(r.porcentaje(), false));
-        estilo(barraTotal, "barra-" + estiloEstado(r.estado()), "barra-verde", "barra-ambar", "barra-rojo", "barra-azul");
+        Vistas.cambiarEstilo(barraTotal, "barra-" + Vistas.colorEstado(r.estado()), "barra-verde", "barra-ambar", "barra-rojo", "barra-azul");
 
         totalDisponible.setText(dinero(r.disponible()));
         boolean excedido = r.disponible().signum() < 0;
-        estilo(totalDisponible, excedido ? "texto-negativo" : "texto-positivo", "texto-positivo", "texto-negativo");
+        Vistas.cambiarEstilo(totalDisponible, excedido ? "texto-negativo" : "texto-positivo", "texto-positivo", "texto-negativo");
         if (r.vacio()) {
             disponibleNota.setText("Define tus límites para empezar a controlar tus gastos");
         } else if (excedido) {
@@ -213,7 +206,7 @@ public class PresupuestosController {
         Region hueco = new Region();
         HBox.setHgrow(hueco, Priority.ALWAYS);
         Label chip = new Label(etiquetaEstado(c));
-        chip.getStyleClass().add("chip-" + estiloEstado(c.estado()));
+        chip.getStyleClass().add("chip-" + Vistas.colorEstado(c.estado()));
         HBox cabecera = new HBox(10, nombre, hueco, chip);
         cabecera.setAlignment(Pos.CENTER_LEFT);
 
@@ -224,13 +217,13 @@ public class PresupuestosController {
         Region hueco2 = new Region();
         HBox.setHgrow(hueco2, Priority.ALWAYS);
         Label pct = new Label(Formato.porcentaje(c.porcentaje(), false));
-        pct.getStyleClass().add("categoria-porcentaje-" + estiloEstado(c.estado()));
+        pct.getStyleClass().add("categoria-porcentaje-" + Vistas.colorEstado(c.estado()));
         HBox cifras = new HBox(6, importes, limite, hueco2, pct);
         cifras.setAlignment(Pos.BASELINE_LEFT);
 
         ProgressBar barra = new ProgressBar(Math.min(c.porcentaje().doubleValue() / 100, 1));
         barra.setMaxWidth(Double.MAX_VALUE);
-        barra.getStyleClass().addAll("barra", "barra-" + estiloEstado(c.estado()));
+        barra.getStyleClass().addAll("barra", "barra-" + Vistas.colorEstado(c.estado()));
 
         Label restante = new Label(textoRestante(c));
         restante.getStyleClass().add("nota");
@@ -282,8 +275,8 @@ public class PresupuestosController {
     }
 
     private void prepararFormulario(ResumenPresupuestos r) {
-        limpiarErrores();
-        ocultarMensaje();
+        Vistas.quitarErrores(controlesPorCampo.values());
+        Vistas.ocultar(mensajeGasto);
         Set<Integer> conPresupuesto = r.categorias().stream()
                 .map(CategoriaPresupuesto::idCategoria).collect(Collectors.toSet());
         CategoriaGasto seleccionada = campoCategoria.getValue();
@@ -306,7 +299,7 @@ public class PresupuestosController {
             control.setDisable(!habilitado);
         }
         if (!habilitado) {
-            mostrarMensaje(motivo, "mensaje-aviso");
+            mostrarMensaje(motivo, Vistas.AVISO);
         }
     }
 
@@ -325,11 +318,11 @@ public class PresupuestosController {
             if (guardado) {
                 cargarMes(mes);
                 if (!campoImporte.isDisabled()) {
-                    mostrarMensaje("Límites de " + PresupuestoService.nombreMes(mes) + " guardados.", "mensaje-exito");
+                    mostrarMensaje("Límites de " + PresupuestoService.nombreMes(mes) + " guardados.", Vistas.EXITO);
                 }
             }
         } catch (DataAccessException e) {
-            mostrarMensaje(e.getMessage(), "mensaje-error");
+            mostrarMensaje(e.getMessage(), Vistas.ERROR);
         }
     }
 
@@ -343,8 +336,8 @@ public class PresupuestosController {
 
     @FXML
     private void guardarGasto() {
-        limpiarErrores();
-        ocultarMensaje();
+        Vistas.quitarErrores(controlesPorCampo.values());
+        Vistas.ocultar(mensajeGasto);
         // Si el texto de la fecha no tiene formato válido, el DatePicker no actualiza su valor
         campoFecha.setValue(campoFecha.getConverter().fromString(campoFecha.getEditor().getText()));
         try {
@@ -355,14 +348,10 @@ public class PresupuestosController {
             cargarMes(mes());
             notificar(r);
         } catch (ValidacionException e) {
-            mostrarMensaje(e.getMessage(), "mensaje-error");
-            Node control = e.getCampo() == null ? null : controlesPorCampo.get(e.getCampo());
-            if (control != null) {
-                control.getStyleClass().add(ESTILO_ERROR);
-                control.requestFocus();
-            }
+            mostrarMensaje(e.getMessage(), Vistas.ERROR);
+            Vistas.marcarError(e, controlesPorCampo);
         } catch (DataAccessException e) {
-            mostrarMensaje(e.getMessage(), "mensaje-error");
+            mostrarMensaje(e.getMessage(), Vistas.ERROR);
         }
     }
 
@@ -371,23 +360,18 @@ public class PresupuestosController {
         CategoriaPresupuesto c = r.categoria();
         String registrado = "Gasto de " + dinero(r.gasto().getMonto()) + " registrado en " + c.categoria() + ". ";
         switch (c.estado()) {
-            case DENTRO_LIMITE -> mostrarMensaje(registrado + "Te quedan " + dinero(c.restante()) + ".", "mensaje-exito");
+            case DENTRO_LIMITE -> mostrarMensaje(registrado + "Te quedan " + dinero(c.restante()) + ".", Vistas.EXITO);
             case EN_ALERTA -> mostrarMensaje(registrado + "⚠ Alerta: llevas el "
                     + Formato.porcentaje(c.porcentaje(), false) + " del límite; te quedan " + dinero(c.restante()) + ".",
-                    "mensaje-aviso");
+                    Vistas.AVISO);
             case EXCEDIDO -> {
                 mostrarMensaje(registrado + "Presupuesto excedido ("
-                        + Formato.porcentaje(c.porcentaje(), false) + ").", "mensaje-error");
+                        + Formato.porcentaje(c.porcentaje(), false) + ").", Vistas.ERROR);
                 if (r.cambioDeEstado()) {
-                    Alert alerta = new Alert(Alert.AlertType.WARNING);
-                    alerta.setTitle("Presupuesto excedido");
-                    alerta.setHeaderText("Has alcanzado el límite de " + c.categoria());
-                    alerta.setContentText("Llevas " + dinero(c.gastado()) + " de un presupuesto de "
-                            + dinero(c.limite()) + " (" + Formato.porcentaje(c.porcentaje(), false)
-                            + "). Revisa tus gastos de esta categoría antes de seguir.");
-                    alerta.getButtonTypes().setAll(new ButtonType("Entendido", ButtonBar.ButtonData.OK_DONE));
-                    aplicarEstilos(alerta);
-                    alerta.showAndWait();
+                    Vistas.avisar(tarjetaGasto, "Presupuesto excedido", "Has alcanzado el límite de " + c.categoria(),
+                            "Llevas " + dinero(c.gastado()) + " de un presupuesto de " + dinero(c.limite()) + " ("
+                                    + Formato.porcentaje(c.porcentaje(), false)
+                                    + "). Revisa tus gastos de esta categoría antes de seguir.", "Entendido");
                 }
             }
         }
@@ -437,20 +421,15 @@ public class PresupuestosController {
     }
 
     private void confirmarBorrado(Gasto g) {
-        ButtonType eliminar = new ButtonType("Eliminar", ButtonBar.ButtonData.OK_DONE);
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
+        if (Vistas.confirmar(tarjetaGasto, "Eliminar gasto", "¿Eliminar este gasto?",
                 "Se eliminará el gasto de " + dinero(g.getMonto()) + " del " + g.getFecha().format(FECHA_CAMPO) + ".",
-                eliminar, new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE));
-        confirmacion.setTitle("Eliminar gasto");
-        confirmacion.setHeaderText("¿Eliminar este gasto?");
-        aplicarEstilos(confirmacion);
-        if (confirmacion.showAndWait().orElse(null) == eliminar) {
+                "Eliminar")) {
             try {
                 servicio.eliminarGasto(Sesion.getUsuario().getIdUsuario(), g.getIdGasto());
                 cargarMes(mes());
-                mostrarMensaje("Gasto eliminado.", "mensaje-exito");
+                mostrarMensaje("Gasto eliminado.", Vistas.EXITO);
             } catch (ValidacionException | DataAccessException e) {
-                mostrarMensaje(e.getMessage(), "mensaje-error");
+                mostrarMensaje(e.getMessage(), Vistas.ERROR);
             }
         }
     }
@@ -473,48 +452,11 @@ public class PresupuestosController {
         };
     }
 
-    private static String estiloEstado(EstadoPresupuesto estado) {
-        if (estado == null) {
-            return "azul";
-        }
-        return switch (estado) {
-            case DENTRO_LIMITE -> "verde";
-            case EN_ALERTA -> "ambar";
-            case EXCEDIDO -> "rojo";
-        };
-    }
-
-    private void aplicarEstilos(Alert alerta) {
-        alerta.getDialogPane().getStylesheets().addAll(tarjetaGasto.getScene().getStylesheets());
-        alerta.initOwner(tarjetaGasto.getScene().getWindow());
-    }
-
     private void mostrarMensaje(String texto, String estiloMensaje) {
-        mensajeGasto.setText(texto);
-        estilo(mensajeGasto, estiloMensaje, "mensaje-error", "mensaje-exito", "mensaje-aviso");
-        mensajeGasto.setVisible(true);
-        mensajeGasto.setManaged(true);
-    }
-
-    private void ocultarMensaje() {
-        mensajeGasto.setVisible(false);
-        mensajeGasto.setManaged(false);
-    }
-
-    private void limpiarErrores() {
-        controlesPorCampo.values().forEach(c -> c.getStyleClass().remove(ESTILO_ERROR));
+        Vistas.mostrar(mensajeGasto, texto, estiloMensaje);
     }
 
     private String dinero(BigDecimal importe) {
         return Formato.moneda(importe, simbolo);
-    }
-
-    private static String capitalizar(String texto) {
-        return texto.isEmpty() ? texto : Character.toUpperCase(texto.charAt(0)) + texto.substring(1);
-    }
-
-    private static void estilo(Node nodo, String nueva, String... posibles) {
-        nodo.getStyleClass().removeAll(posibles);
-        nodo.getStyleClass().add(nueva);
     }
 }

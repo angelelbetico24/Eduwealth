@@ -67,7 +67,7 @@ public class EducacionController {
 
     private List<LeccionRuta> ruta = List.of();
     private Leccion siguiente;
-    private Consumer<Leccion> abrirLeccion = l -> mostrarAviso("La vista de la lección estará disponible en breve.");
+    private Consumer<Leccion> abrirLeccion = l -> Vistas.mostrar(mensajeLeccion, "La vista de la lección estará disponible en breve.");
 
     @FXML
     private void initialize() {
@@ -104,9 +104,7 @@ public class EducacionController {
             ruta = servicio.rutaDeAprendizaje(idUsuario);
             mostrarRuta();
         } catch (DataAccessException e) {
-            avisoError.setText(e.getMessage());
-            avisoError.setVisible(true);
-            avisoError.setManaged(true);
+            Vistas.mostrar(avisoError, e.getMessage());
         }
     }
 
@@ -277,11 +275,5 @@ public class EducacionController {
 
     private static String clase(Nivel nivel) {
         return nivel.name().toLowerCase(Locale.ROOT);
-    }
-
-    private void mostrarAviso(String texto) {
-        mensajeLeccion.setText(texto);
-        mensajeLeccion.setVisible(true);
-        mensajeLeccion.setManaged(true);
     }
 }

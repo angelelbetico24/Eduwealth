@@ -76,7 +76,7 @@ public class LeccionController {
             leccion = servicio.abrirLeccion(Sesion.getUsuario().getIdUsuario(), seleccionada.getIdLeccion());
         } catch (ValidacionException | DataAccessException e) {
             leccion = seleccionada;
-            mostrarError(e.getMessage());
+            Vistas.mostrar(avisoError, e.getMessage());
             botonIniciarTest.setDisable(true);
         }
         chipNivel.setText(EducacionService.nombreNivel(leccion.getNivel()));
@@ -129,11 +129,11 @@ public class LeccionController {
 
     @FXML
     private void iniciarTest() {
-        ocultarError();
+        Vistas.ocultar(avisoError);
         try {
             preguntas = servicio.preguntasDelTest(Sesion.getUsuario().getIdUsuario(), leccion.getIdLeccion());
         } catch (ValidacionException | DataAccessException e) {
-            mostrarError(e.getMessage());
+            Vistas.mostrar(avisoError, e.getMessage());
             return;
         }
         respuestas.clear();
@@ -141,8 +141,7 @@ public class LeccionController {
         for (int i = 0; i < preguntas.size(); i++) {
             listaPreguntas.getChildren().add(tarjetaPregunta(i + 1, preguntas.get(i)));
         }
-        mensajeTest.setVisible(false);
-        mensajeTest.setManaged(false);
+        Vistas.ocultar(mensajeTest);
         actualizarContador();
         verFase(faseTest, "Test");
     }
@@ -192,9 +191,7 @@ public class LeccionController {
             mostrarResultado(resultado);
         } catch (ValidacionException | DataAccessException e) {
             // Falta alguna respuesta, o error al guardar (la transacción se ha deshecho)
-            mensajeTest.setText(e.getMessage());
-            mensajeTest.setVisible(true);
-            mensajeTest.setManaged(true);
+            Vistas.mostrar(mensajeTest, e.getMessage());
         }
     }
 
@@ -202,8 +199,8 @@ public class LeccionController {
 
     private void mostrarResultado(ResultadoTest r) {
         tarjetaResultado.getChildren().clear();
-        tarjetaResultado.getStyleClass().removeAll("resultado-aprobado", "resultado-suspenso");
-        tarjetaResultado.getStyleClass().add(r.aprobado() ? "resultado-aprobado" : "resultado-suspenso");
+        Vistas.cambiarEstilo(tarjetaResultado, r.aprobado() ? "resultado-aprobado" : "resultado-suspenso",
+                "resultado-aprobado", "resultado-suspenso");
 
         Label nota = new Label(Formato.porcentaje(r.nota(), false).replace(",0 %", " %"));
         nota.getStyleClass().add("resultado-nota");
@@ -267,7 +264,7 @@ public class LeccionController {
 
     @FXML
     private void volverALectura() {
-        ocultarError();
+        Vistas.ocultar(avisoError);
         verFase(faseLectura, "Lectura");
     }
 
@@ -279,8 +276,7 @@ public class LeccionController {
 
     private void verFase(VBox fase, String nombre) {
         for (VBox f : List.of(faseLectura, faseTest, faseResultado)) {
-            f.setVisible(f == fase);
-            f.setManaged(f == fase);
+            Vistas.visible(f, f == fase);
         }
         chipFase.setText(nombre);
         // Tras el siguiente pulso de diseño: si se hace antes, el ScrollPane aún tiene la altura de la fase anterior
@@ -301,16 +297,5 @@ public class LeccionController {
         l.getStyleClass().add(estilo);
         l.setWrapText(true);
         return l;
-    }
-
-    private void mostrarError(String texto) {
-        avisoError.setText(texto);
-        avisoError.setVisible(true);
-        avisoError.setManaged(true);
-    }
-
-    private void ocultarError() {
-        avisoError.setVisible(false);
-        avisoError.setManaged(false);
     }
 }

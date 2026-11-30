@@ -14,14 +14,12 @@ import com.eduwealth.service.DivisaService;
 import com.eduwealth.service.EducacionService;
 import com.eduwealth.service.FabricaServicios;
 import com.eduwealth.service.ValidacionException;
+import com.eduwealth.util.Formato;
 import com.eduwealth.util.Sesion;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -52,7 +50,6 @@ import java.util.stream.Collectors;
 public class AdminController {
 
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-    private static final String ESTILO_ERROR = "campo-error";
 
     private final AdminService admin = FabricaServicios.admin();
     private final DivisaService divisaService = FabricaServicios.divisas();
@@ -163,7 +160,7 @@ public class AdminController {
         int fila = 1;
         for (Divisa d : admin.divisas(u)) {
             boolean pivote = AdminService.DIVISA_PIVOTE.equals(d.getCodigo());
-            TextField valor = new TextField(texto(d.getTipoCambioBase()));
+            TextField valor = new TextField(Formato.numero(d.getTipoCambioBase()));
             valor.setDisable(pivote);
             Label fecha = new Label(d.getFechaActualizacion() == null ? "—"
                     : d.getFechaActualizacion().format(FECHA)
@@ -188,7 +185,7 @@ public class AdminController {
         for (Activo a : admin.activos(u)) {
             Label nombre = new Label(a.getTicker() + " · " + a.getNombre());
             nombre.getStyleClass().add("tabla-ticker");
-            TextField precio = new TextField(texto(a.getPrecioActual()));
+            TextField precio = new TextField(Formato.numero(a.getPrecioActual()));
             precio.setPrefWidth(130);
             Label fecha = new Label(a.getFechaActualizacion() == null ? "—" : a.getFechaActualizacion().format(FECHA));
             fecha.getStyleClass().add("nota");
@@ -206,7 +203,7 @@ public class AdminController {
 
     @FXML
     private void simularDia() {
-        if (!confirmar("Simular un día de mercado", "¿Mover los precios de todos los activos?",
+        if (!Vistas.confirmar(mensaje, "Simular un día de mercado", "¿Mover los precios de todos los activos?",
                 "Se aplicará un día de variación aleatoria a cada activo según su tipo. Afecta a todos los usuarios.",
                 "Simular")) {
             return;
@@ -235,12 +232,13 @@ public class AdminController {
 
     private void editarBroker(Broker b) {
         brokerEditado = b;
-        limpiarErrores(errorBroker, brokerNombre, brokerComisionMinima, brokerUrl, brokerNivel);
+        Vistas.ocultar(errorBroker);
+        Vistas.quitarErrores(brokerNombre, brokerComisionMinima, brokerUrl, brokerNivel);
         tituloBroker.setText(b.getIdBroker() == 0 ? "Nuevo broker" : "Editar " + b.getNombre());
         brokerNombre.setText(b.getNombre());
         brokerDescripcion.setText(b.getDescripcion());
         brokerComisiones.setText(b.getComisionesInfo());
-        brokerComisionMinima.setText(b.getComisionMinima() == null ? "" : texto(b.getComisionMinima()));
+        brokerComisionMinima.setText(b.getComisionMinima() == null ? "" : Formato.numero(b.getComisionMinima()));
         casillasTipo.forEach((casilla, tipo) -> casilla.setSelected(b.ofrece(tipo)));
         brokerNivel.setValue(b.getNivelRecomendado());
         brokerRegulacion.setText(b.getRegulacion());
@@ -250,7 +248,8 @@ public class AdminController {
 
     @FXML
     private void guardarBroker() {
-        limpiarErrores(errorBroker, brokerNombre, brokerComisionMinima, brokerUrl, brokerNivel);
+        Vistas.ocultar(errorBroker);
+        Vistas.quitarErrores(brokerNombre, brokerComisionMinima, brokerUrl, brokerNivel);
         Set<TipoActivo> tipos = EnumSet.noneOf(TipoActivo.class);
         casillasTipo.forEach((casilla, tipo) -> {
             if (casilla.isSelected()) {
@@ -269,14 +268,14 @@ public class AdminController {
         } catch (ValidacionException e) {
             marcarError(errorBroker, e, campos);
         } catch (DataAccessException e) {
-            mostrarError(errorBroker, e.getMessage());
+            Vistas.mostrar(errorBroker, e.getMessage());
         }
     }
 
     @FXML
     private void eliminarBroker() {
         if (brokerEditado == null || brokerEditado.getIdBroker() == 0
-                || !confirmar("Eliminar broker", "¿Eliminar «" + brokerEditado.getNombre() + "»?",
+                || !Vistas.confirmar(mensaje, "Eliminar broker", "¿Eliminar «" + brokerEditado.getNombre() + "»?",
                 "Dejará de aparecer en el directorio de todos los usuarios.", "Eliminar")) {
             return;
         }
@@ -309,7 +308,8 @@ public class AdminController {
 
     private void editarLeccion(Leccion l) {
         leccionEditada = l;
-        limpiarErrores(errorLeccion, leccionTitulo, leccionContenido, leccionNivel);
+        Vistas.ocultar(errorLeccion);
+        Vistas.quitarErrores(leccionTitulo, leccionContenido, leccionNivel);
         tituloLeccion.setText(l.getIdLeccion() == 0 ? "Nueva lección" : "Editar lección");
         leccionTitulo.setText(l.getTitulo());
         leccionNivel.setValue(l.getNivel());
@@ -323,7 +323,8 @@ public class AdminController {
 
     @FXML
     private void guardarLeccion() {
-        limpiarErrores(errorLeccion, leccionTitulo, leccionContenido, leccionNivel);
+        Vistas.ocultar(errorLeccion);
+        Vistas.quitarErrores(leccionTitulo, leccionContenido, leccionNivel);
         try {
             Leccion guardada = admin.guardarLeccion(Sesion.getUsuario(), leccionEditada.getIdLeccion(),
                     leccionTitulo.getText(), leccionNivel.getValue(), leccionContenido.getText());
@@ -333,14 +334,14 @@ public class AdminController {
             marcarError(errorLeccion, e, Map.of("titulo", leccionTitulo, "contenido", leccionContenido,
                     "nivel", leccionNivel));
         } catch (DataAccessException e) {
-            mostrarError(errorLeccion, e.getMessage());
+            Vistas.mostrar(errorLeccion, e.getMessage());
         }
     }
 
     @FXML
     private void eliminarLeccion() {
         if (leccionEditada == null || leccionEditada.getIdLeccion() == 0
-                || !confirmar("Eliminar lección", "¿Eliminar «" + leccionEditada.getTitulo() + "»?",
+                || !Vistas.confirmar(mensaje, "Eliminar lección", "¿Eliminar «" + leccionEditada.getTitulo() + "»?",
                 "Se borrarán también sus preguntas y el progreso de todos los usuarios en esta lección. "
                         + "Esta acción no se puede deshacer.", "Eliminar")) {
             return;
@@ -372,7 +373,8 @@ public class AdminController {
 
     private void editarPregunta(Pregunta p) {
         preguntaEditada = p;
-        limpiarErrores(errorPregunta, preguntaEnunciado, opcionA, opcionB, opcionC, opcionD, preguntaCorrecta);
+        Vistas.ocultar(errorPregunta);
+        Vistas.quitarErrores(preguntaEnunciado, opcionA, opcionB, opcionC, opcionD, preguntaCorrecta);
         preguntaEnunciado.setText(p.getEnunciado());
         opcionA.setText(p.getOpcionA());
         opcionB.setText(p.getOpcionB());
@@ -384,7 +386,8 @@ public class AdminController {
 
     @FXML
     private void guardarPregunta() {
-        limpiarErrores(errorPregunta, preguntaEnunciado, opcionA, opcionB, opcionC, opcionD, preguntaCorrecta);
+        Vistas.ocultar(errorPregunta);
+        Vistas.quitarErrores(preguntaEnunciado, opcionA, opcionB, opcionC, opcionD, preguntaCorrecta);
         try {
             Pregunta guardada = admin.guardarPregunta(Sesion.getUsuario(), preguntaEditada.getIdPregunta(),
                     leccionEditada.getIdLeccion(), preguntaEnunciado.getText(), opcionA.getText(), opcionB.getText(),
@@ -395,14 +398,14 @@ public class AdminController {
             marcarError(errorPregunta, e, Map.of("enunciado", preguntaEnunciado, "opcionA", opcionA, "opcionB", opcionB,
                     "opcionC", opcionC, "opcionD", opcionD, "correcta", preguntaCorrecta));
         } catch (DataAccessException e) {
-            mostrarError(errorPregunta, e.getMessage());
+            Vistas.mostrar(errorPregunta, e.getMessage());
         }
     }
 
     @FXML
     private void eliminarPregunta() {
         if (preguntaEditada == null || preguntaEditada.getIdPregunta() == 0
-                || !confirmar("Eliminar pregunta", "¿Eliminar esta pregunta?", preguntaEditada.getEnunciado(), "Eliminar")) {
+                || !Vistas.confirmar(mensaje, "Eliminar pregunta", "¿Eliminar esta pregunta?", preguntaEditada.getEnunciado(), "Eliminar")) {
             return;
         }
         ejecutar(null, () -> {
@@ -417,14 +420,14 @@ public class AdminController {
     /** Ejecuta una acción del servicio mostrando sus errores; si indica un campo, lo marca en rojo. */
     private void ejecutar(TextInputControl campo, Runnable accion) {
         if (campo != null) {
-            campo.getStyleClass().remove(ESTILO_ERROR);
+            Vistas.quitarErrores(campo);
         }
         try {
             accion.run();
         } catch (ValidacionException e) {
             mostrarMensaje(e.getMessage(), false);
             if (campo != null && e.getCampo() != null) {
-                campo.getStyleClass().add(ESTILO_ERROR);
+                Vistas.marcarError(campo);
             }
         } catch (DataAccessException e) {
             mostrarMensaje(e.getMessage(), false);
@@ -432,45 +435,12 @@ public class AdminController {
     }
 
     private void marcarError(Label etiqueta, ValidacionException e, Map<String, Node> campos) {
-        mostrarError(etiqueta, e.getMessage());
-        Node campo = e.getCampo() == null ? null : campos.get(e.getCampo());
-        if (campo != null) {
-            campo.getStyleClass().add(ESTILO_ERROR);
-            campo.requestFocus();
-        }
-    }
-
-    private static void limpiarErrores(Label etiqueta, Node... campos) {
-        etiqueta.setVisible(false);
-        etiqueta.setManaged(false);
-        for (Node c : campos) {
-            c.getStyleClass().remove(ESTILO_ERROR);
-        }
-    }
-
-    private static void mostrarError(Label etiqueta, String texto) {
-        etiqueta.setText(texto);
-        etiqueta.setVisible(true);
-        etiqueta.setManaged(true);
+        Vistas.mostrar(etiqueta, e.getMessage());
+        Vistas.marcarError(e, campos);
     }
 
     private void mostrarMensaje(String texto, boolean exito) {
-        mensaje.setText(texto);
-        mensaje.getStyleClass().removeAll("mensaje-exito", "mensaje-error");
-        mensaje.getStyleClass().add(exito ? "mensaje-exito" : "mensaje-error");
-        mensaje.setVisible(true);
-        mensaje.setManaged(true);
-    }
-
-    private boolean confirmar(String titulo, String cabecera, String texto, String accion) {
-        ButtonType aceptar = new ButtonType(accion, ButtonBar.ButtonData.OK_DONE);
-        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, texto, aceptar,
-                new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE));
-        alerta.setTitle(titulo);
-        alerta.setHeaderText(cabecera);
-        alerta.initOwner(mensaje.getScene().getWindow());
-        alerta.getDialogPane().getStylesheets().addAll(mensaje.getScene().getStylesheets());
-        return alerta.showAndWait().orElse(null) == aceptar;
+        Vistas.mostrar(mensaje, texto, exito ? Vistas.EXITO : Vistas.ERROR);
     }
 
     private static void cabecera(GridPane tabla, String... titulos) {
@@ -491,9 +461,5 @@ public class AdminController {
                 setAlignment(Pos.CENTER_LEFT);
             }
         };
-    }
-
-    private static String texto(BigDecimal valor) {
-        return valor.stripTrailingZeros().toPlainString().replace('.', ',');
     }
 }

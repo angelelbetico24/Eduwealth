@@ -28,32 +28,21 @@ public class LoginController {
 
     @FXML
     private void entrar() {
-        ocultarError();
+        Vistas.ocultar(mensajeError);
         try {
             Usuario usuario = autenticacion.iniciarSesion(campoEmail.getText(), campoPassword.getText());
             Sesion.iniciar(usuario);
             Navegador.ir("main");
         } catch (ValidacionException e) {
-            mostrarError(e.getMessage());
+            Vistas.mostrar(mensajeError, e.getMessage());
             campoPassword.clear();
         } catch (DataAccessException e) {
-            mostrarError(e.getMessage());
+            Vistas.mostrar(mensajeError, e.getMessage());
         }
     }
 
     @FXML
     private void irARegistro() {
         Navegador.ir("registro");
-    }
-
-    private void mostrarError(String mensaje) {
-        mensajeError.setText(mensaje);
-        mensajeError.setVisible(true);
-        mensajeError.setManaged(true);
-    }
-
-    private void ocultarError() {
-        mensajeError.setVisible(false);
-        mensajeError.setManaged(false);
     }
 }

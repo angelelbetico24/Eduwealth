@@ -11,10 +11,7 @@ import com.eduwealth.util.Formato;
 import com.eduwealth.util.Sesion;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -31,8 +28,6 @@ import java.util.Optional;
  * transacciones están en {@link PerfilService}.
  */
 public class ConfiguracionController {
-
-    private static final String ESTILO_ERROR = "campo-error";
 
     private final PerfilService perfil = FabricaServicios.perfil();
 
@@ -62,7 +57,7 @@ public class ConfiguracionController {
             comboDivisa.getItems().setAll(divisas);
             comboDivisa.setValue(divisaActual().orElse(null));
         } catch (DataAccessException e) {
-            mostrar(mensajePerfil, e.getMessage(), false);
+            Vistas.mostrar(mensajePerfil, e.getMessage(), Vistas.ERROR);
         }
         comboDivisa.valueProperty().addListener((obs, a, b) -> actualizarNotaDivisa());
         actualizarNotaDivisa();
@@ -78,8 +73,8 @@ public class ConfiguracionController {
 
     @FXML
     private void guardarPerfil() {
-        ocultar(mensajePerfil);
-        campoNombre.getStyleClass().remove(ESTILO_ERROR);
+        Vistas.ocultar(mensajePerfil);
+        Vistas.quitarErrores(campoNombre);
         Usuario u = Sesion.getUsuario();
         Divisa nueva = comboDivisa.getValue();
         boolean cambiaDivisa = nueva != null && nueva.getIdDivisa() != u.getIdDivisaBase();
@@ -96,17 +91,17 @@ public class ConfiguracionController {
                 u.setCapitalInicial(actualizado.getCapitalInicial());
                 texto = "Perfil guardado. Tu saldo, tus presupuestos y tus gastos ahora están en " + nueva.getCodigo() + ".";
             }
-            mostrar(mensajePerfil, texto, true);
+            Vistas.mostrar(mensajePerfil, texto, Vistas.EXITO);
             actualizarSaldo();
             actualizarNotaDivisa();
             alCambiarPerfil.run();
         } catch (ValidacionException e) {
-            mostrar(mensajePerfil, e.getMessage(), false);
+            Vistas.mostrar(mensajePerfil, e.getMessage(), Vistas.ERROR);
             if ("nombre".equals(e.getCampo())) {
-                campoNombre.getStyleClass().add(ESTILO_ERROR);
+                Vistas.marcarError(campoNombre);
             }
         } catch (DataAccessException e) {
-            mostrar(mensajePerfil, e.getMessage(), false); // la transacción se ha deshecho
+            Vistas.mostrar(mensajePerfil, e.getMessage(), Vistas.ERROR); // la transacción se ha deshecho
         }
     }
 
@@ -114,7 +109,7 @@ public class ConfiguracionController {
         Divisa actual = divisaActual().orElse(nueva);
         BigDecimal unidad = FabricaServicios.divisas().convertir(BigDecimal.ONE, actual, nueva)
                 .round(new MathContext(5));
-        return confirmar("Cambiar la divisa base",
+        return Vistas.confirmar(campoNombre, "Cambiar la divisa base",
                 "¿Pasar de " + actual.getCodigo() + " a " + nueva.getCodigo() + "?",
                 "Al tipo de cambio actual (1 " + actual.getCodigo() + " = " + unidad.toPlainString().replace('.', ',')
                         + " " + nueva.getCodigo() + ") se convertirán tu saldo virtual, tus límites de presupuesto "
@@ -134,25 +129,21 @@ public class ConfiguracionController {
 
     @FXML
     private void cambiarPassword() {
-        ocultar(mensajePassword);
+        Vistas.ocultar(mensajePassword);
         Map<String, Node> campos = Map.of("actual", campoActual, "nueva", campoNueva, "confirmacion", campoConfirmacion);
-        campos.values().forEach(c -> c.getStyleClass().remove(ESTILO_ERROR));
+        Vistas.quitarErrores(campos.values());
         try {
             perfil.cambiarPassword(Sesion.getUsuario().getIdUsuario(), campoActual.getText(), campoNueva.getText(),
                     campoConfirmacion.getText());
             campoActual.clear();
             campoNueva.clear();
             campoConfirmacion.clear();
-            mostrar(mensajePassword, "Contraseña actualizada.", true);
+            Vistas.mostrar(mensajePassword, "Contraseña actualizada.", Vistas.EXITO);
         } catch (ValidacionException e) {
-            mostrar(mensajePassword, e.getMessage(), false);
-            Node campo = e.getCampo() == null ? null : campos.get(e.getCampo());
-            if (campo != null) {
-                campo.getStyleClass().add(ESTILO_ERROR);
-                campo.requestFocus();
-            }
+            Vistas.mostrar(mensajePassword, e.getMessage(), Vistas.ERROR);
+            Vistas.marcarError(e, campos);
         } catch (DataAccessException e) {
-            mostrar(mensajePassword, e.getMessage(), false);
+            Vistas.mostrar(mensajePassword, e.getMessage(), Vistas.ERROR);
         }
     }
 
@@ -160,9 +151,9 @@ public class ConfiguracionController {
 
     @FXML
     private void reiniciarSimulador() {
-        ocultar(mensajeSimulador);
+        Vistas.ocultar(mensajeSimulador);
         String inicial = Formato.moneda(AutenticacionService.SALDO_INICIAL, simbolo());
-        if (!confirmar("Reiniciar el simulador", "¿Empezar de cero en el simulador?",
+        if (!Vistas.confirmar(campoNombre, "Reiniciar el simulador", "¿Empezar de cero en el simulador?",
                 "Se borrarán tu cartera y tu historial de operaciones y tu saldo volverá a " + inicial
                         + ". Esta acción no se puede deshacer. Tu progreso educativo y tus presupuestos se conservan.",
                 "Reiniciar")) {
@@ -173,24 +164,13 @@ public class ConfiguracionController {
             Sesion.getUsuario().setSaldoFicticio(saldo);
             Sesion.getUsuario().setCapitalInicial(saldo);
             actualizarSaldo();
-            mostrar(mensajeSimulador, "Simulador reiniciado: tu saldo virtual vuelve a ser " + inicial + ".", true);
+            Vistas.mostrar(mensajeSimulador, "Simulador reiniciado: tu saldo virtual vuelve a ser " + inicial + ".", Vistas.EXITO);
         } catch (ValidacionException | DataAccessException e) {
-            mostrar(mensajeSimulador, e.getMessage(), false);
+            Vistas.mostrar(mensajeSimulador, e.getMessage(), Vistas.ERROR);
         }
     }
 
     // ------------------------------------------------------------------ auxiliares
-
-    private boolean confirmar(String titulo, String cabecera, String texto, String accion) {
-        ButtonType aceptar = new ButtonType(accion, ButtonBar.ButtonData.OK_DONE);
-        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, texto, aceptar,
-                new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE));
-        alerta.setTitle(titulo);
-        alerta.setHeaderText(cabecera);
-        alerta.initOwner(campoNombre.getScene().getWindow());
-        alerta.getDialogPane().getStylesheets().addAll(campoNombre.getScene().getStylesheets());
-        return alerta.showAndWait().orElse(null) == aceptar;
-    }
 
     private void actualizarSaldo() {
         String simbolo = simbolo();
@@ -204,18 +184,5 @@ public class ConfiguracionController {
 
     private String simbolo() {
         return divisaActual().map(Divisa::getSimbolo).orElse("€");
-    }
-
-    private static void mostrar(Label etiqueta, String texto, boolean exito) {
-        etiqueta.setText(texto);
-        etiqueta.getStyleClass().removeAll("mensaje-exito", "mensaje-error");
-        etiqueta.getStyleClass().add(exito ? "mensaje-exito" : "mensaje-error");
-        etiqueta.setVisible(true);
-        etiqueta.setManaged(true);
-    }
-
-    private static void ocultar(Label etiqueta) {
-        etiqueta.setVisible(false);
-        etiqueta.setManaged(false);
     }
 }

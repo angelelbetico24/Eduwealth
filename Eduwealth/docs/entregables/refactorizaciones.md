@@ -6,7 +6,7 @@ Punto de partida (código «antes»): commit `f3918af`. Una refactorización no 
 |---|---|---|
 | R1 | Clase base para los 12 `*DAOJdbc` | Hecha (`1207d91`) |
 | R2 | Validaciones comunes de los servicios | Hecha (`f35ab8d`) |
-| R3 | Utilidades comunes de los controladores | Pendiente |
+| R3 | Utilidades comunes de los controladores | Hecha |
 
 ---
 
@@ -167,6 +167,65 @@ Un programa temporal ejecutó los cinco servicios con DAO en memoria y entradas 
 
 ---
 
-## Notas para la siguiente
+## R3 · Utilidades comunes de los controladores (`Vistas`)
 
-**R3:** `capitalizar` y `estiloEstado` en `InicioController` y `PresupuestosController`; `estilo` en `SimuladorController` y `PresupuestosController`; variantes de `mostrarError`/`mostrarMensaje` en casi todos los controladores. Comprobar cuáles son de verdad iguales antes de unificarlas.
+### Código inicial
+
+Los controladores repetían las mismas operaciones. Mostrar un mensaje, por ejemplo, en `ConfiguracionController`:
+
+```java
+private static void mostrar(Label etiqueta, String texto, boolean exito) {
+    etiqueta.setText(texto);
+    etiqueta.getStyleClass().removeAll("mensaje-exito", "mensaje-error");
+    etiqueta.getStyleClass().add(exito ? "mensaje-exito" : "mensaje-error");
+    etiqueta.setVisible(true);
+    etiqueta.setManaged(true);
+}
+```
+
+Con variantes en Login, Registro, Leccion, Brokers, Educacion, Admin, Simulador, Presupuestos y DialogoLimites. También se repetían marcar en rojo el campo con error, pedir confirmación, `capitalizar`, `estilo`/`cambiarEstilo`, `estiloEstado` y el formato de números editables.
+
+### Problema
+
+- **Código duplicado** en casi todos los controladores, con nombres distintos para lo mismo (`mostrar`, `mostrarError`, `mostrarMensaje`, `mostrarAviso`; `estilo`, `cambiarEstilo`).
+- **Acoplamiento a nombres de CSS:** `"campo-error"`, `"mensaje-error"`… aparecían como texto suelto en muchas clases.
+- **Pareja fácil de olvidar:** al ocultar un nodo hay que llamar a `setVisible` y a `setManaged`; si falta la segunda, queda un hueco.
+
+### Propuesta de la IA
+
+Una clase de apoyo `Vistas`, interna del paquete `controller`, con mensajes, campos con error, estilos y diálogos; y `Formato.numero` para los números editables.
+
+**Alternativas descartadas:**
+- Un controlador base del que hereden todos: obliga a una jerarquía solo para compartir funciones, y los nombres de los nodos (`mensajeError`, `avisoError`, `mensajeOrden`) son distintos en cada pantalla.
+- Unificar todo lo parecido: se conservan métodos propios cuando aportan algo, como `DialogoLimites.mostrarMensaje`, que además ajusta el tamaño de la ventana, y los de Simulador, Presupuestos y Admin, que fijan la etiqueta y evitan repetirla en cada llamada.
+
+### Cambios aplicados
+
+```java
+Vistas.mostrar(mensajePerfil, "Perfil guardado.", Vistas.EXITO);   // mensaje
+Vistas.marcarError(e, campos);                                      // campo en rojo y con el foco
+if (Vistas.confirmar(tarjetaGasto, "Eliminar gasto", "¿Eliminar este gasto?", texto, "Eliminar")) { … }
+```
+
+| | Antes | Después |
+|---|---|---|
+| Líneas de los controladores | 3.533 | 3.286 + 131 de `Vistas` = 3.417 |
+| Clases con el texto `"campo-error"` | 6 | 1 |
+| Copias de «pedir confirmación» | 4 (Admin, Configuracion, Presupuestos y Brokers) | 1 |
+
+### Justificación
+
+- Un cambio en cómo se muestran los errores o los diálogos se hace en un solo sitio y se aplica igual en todas las pantallas.
+- Los controladores quedan centrados en su pantalla.
+- **Única diferencia interna:** un campo ya marcado no recibe dos veces la misma clase CSS.
+
+### Comprobación
+
+No hay pruebas automáticas de pantalla, así que un programa temporal cargó las pantallas reales (todas menos el menú principal), ejecutó sus acciones con una cuenta temporal y volcó el texto, la visibilidad, los estilos y el foco de cada nodo: errores de validación, compra y venta, presupuestos, test, diálogos aceptados y cancelados, y **fallo de conexión** con la base de datos. **Las 12.655 líneas son idénticas antes y después**, salvo la hora. No cubre los mensajes de éxito del panel de administración ni `MainController` (una línea), revisados leyendo el código. Se añaden 2 pruebas de `Formato.numero`.
+
+**Incidente durante la prueba:** la primera versión del programa modificó por error el título de la lección 1 y la fecha del tipo de cambio del USD. Se detectó al leer el volcado, se restauraron los valores exactos y se comprobó que los datos compartidos coincidían con una captura anterior. Desde entonces la parte de administración usa una conexión de solo lectura.
+
+### Detectado al refactorizar (pendiente)
+
+- En el panel de administración, los campos de descripción, comisiones y regulación de un broker siguen en rojo al elegir otro: no están en la lista de campos que se limpian.
+- El Panel Principal muestra los títulos con punto decimal («1.5») y el Simulador con coma («1,5»); el mensaje «Solo tienes…» también usa punto.

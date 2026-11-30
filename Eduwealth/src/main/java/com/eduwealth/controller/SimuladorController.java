@@ -45,7 +45,6 @@ import java.util.function.Function;
 public class SimuladorController {
 
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-    private static final String ESTILO_ERROR = "campo-error";
     private static final double ALTO_FILA = 52;
 
     private final SimuladorService simulador = FabricaServicios.simulador();
@@ -113,9 +112,7 @@ public class SimuladorController {
             configurarFiltros();
             recargarCartera();
         } catch (DataAccessException e) {
-            avisoError.setText(e.getMessage());
-            avisoError.setVisible(true);
-            avisoError.setManaged(true);
+            Vistas.mostrar(avisoError, e.getMessage());
         }
         actualizarModo();
         mostrarActivo();
@@ -134,11 +131,11 @@ public class SimuladorController {
 
         boolean pnlPositivo = resumen.pnlNoRealizado().signum() >= 0;
         pnlNoRealizado.setText((pnlPositivo ? "+" : "") + Formato.moneda(resumen.pnlNoRealizado(), simbolo));
-        estilo(pnlNoRealizado, pnlPositivo ? "texto-positivo" : "texto-negativo", "texto-positivo", "texto-negativo");
+        Vistas.cambiarEstilo(pnlNoRealizado, pnlPositivo ? "texto-positivo" : "texto-negativo", "texto-positivo", "texto-negativo");
 
         patrimonio.setText(Formato.moneda(resumen.patrimonioTotal(), simbolo));
         rentabilidadPct.setText(Formato.porcentaje(resumen.rentabilidadPorcentaje(), true));
-        estilo(rentabilidadPct, estiloRentabilidad(resumen.rentabilidadPorcentaje()),
+        Vistas.cambiarEstilo(rentabilidadPct, estiloRentabilidad(resumen.rentabilidadPorcentaje()),
                 "chip-positivo", "chip-negativo", "chip-gris");
         avisoDivisas.setText(resumen.tiposCambioDesactualizados()
                 ? "⚠ Algún tipo de cambio tiene más de 7 días: el patrimonio es aproximado"
@@ -200,9 +197,8 @@ public class SimuladorController {
     private void actualizarModo() {
         boolean venta = esVenta();
         botonConfirmar.setText(venta ? "Confirmar venta" : "Confirmar compra");
-        estilo(botonConfirmar, venta ? "boton-venta" : "boton-primario", "boton-venta", "boton-primario");
-        botonMaximo.setVisible(venta);
-        botonMaximo.setManaged(venta);
+        Vistas.cambiarEstilo(botonConfirmar, venta ? "boton-venta" : "boton-primario", "boton-venta", "boton-primario");
+        Vistas.visible(botonMaximo, venta);
         recalcular();
     }
 
@@ -230,16 +226,15 @@ public class SimuladorController {
         ordenNombre.setText(activoSeleccionado.getNombre());
         ordenPrecio.setText(Formato.moneda(activoSeleccionado.getPrecioActual(), divisa.getSimbolo()) + " por título");
         BigDecimal poseidos = titulosPoseidos(activoSeleccionado);
-        ordenPoseidos.setText("En tu cartera: " + formatoCantidad(poseidos) + " títulos");
+        ordenPoseidos.setText("En tu cartera: " + Formato.numero(poseidos) + " títulos");
     }
 
     /** Recalcula el importe de la orden en cada cambio (FA-01) y habilita o no el botón (6.9.2, 6.9.3). */
     private void recalcular() {
-        ocultarMensaje();
-        campoCantidad.getStyleClass().remove(ESTILO_ERROR);
+        Vistas.ocultar(mensajeOrden);
+        Vistas.quitarErrores(campoCantidad);
         desglose.getChildren().clear();
-        desglose.setVisible(false);
-        desglose.setManaged(false);
+        Vistas.ocultar(desglose);
         botonConfirmar.setDisable(true);
         if (activoSeleccionado == null || resumen == null || campoCantidad.getText().isBlank()) {
             return;
@@ -249,7 +244,7 @@ public class SimuladorController {
         try {
             cantidad = simulador.validarCantidad(campoCantidad.getText());
         } catch (ValidacionException e) {
-            campoCantidad.getStyleClass().add(ESTILO_ERROR);
+            Vistas.marcarError(campoCantidad);
             mostrarMensaje(e.getMessage(), false);
             return;
         }
@@ -271,11 +266,10 @@ public class SimuladorController {
                 ? resumen.saldoDisponible().add(c.importeBase())
                 : resumen.saldoDisponible().subtract(c.importeBase());
         filaDesglose(fila, "Saldo tras la orden", Formato.moneda(saldoFinal, base.getSimbolo()), false);
-        desglose.setVisible(true);
-        desglose.setManaged(true);
+        Vistas.visible(desglose, true);
 
         if (!c.permitida()) {
-            campoCantidad.getStyleClass().add(ESTILO_ERROR);
+            Vistas.marcarError(campoCantidad);
             mostrarMensaje(c.motivo(), false);
             return;
         }
@@ -300,10 +294,10 @@ public class SimuladorController {
             mostrarActivo();
             campoCantidad.clear(); // dispara recalcular(), que oculta mensajes: el de éxito va después
             mostrarMensaje((esVenta() ? "Venta realizada: " : "Compra realizada: ")
-                    + formatoCantidad(cantidad) + " " + activoSeleccionado.getTicker() + " por "
+                    + Formato.numero(cantidad) + " " + activoSeleccionado.getTicker() + " por "
                     + Formato.moneda(resultado.importeBase(), simbolo) + ".", true);
         } catch (ValidacionException e) {
-            campoCantidad.getStyleClass().add(ESTILO_ERROR);
+            Vistas.marcarError(campoCantidad);
             mostrarMensaje(e.getMessage(), false);
         } catch (DataAccessException e) {
             // E-02: la transacción se ha deshecho; no ha cambiado nada
@@ -327,7 +321,7 @@ public class SimuladorController {
     private void venderTodo() {
         BigDecimal poseidos = titulosPoseidos(activoSeleccionado);
         if (poseidos.signum() > 0) {
-            campoCantidad.setText(formatoCantidad(poseidos));
+            campoCantidad.setText(Formato.numero(poseidos));
         }
     }
 
@@ -336,7 +330,7 @@ public class SimuladorController {
     private void configurarTablaPosiciones() {
         tablaPosiciones.getColumns().setAll(List.of(
                 columnaDosLineas("Activo", p -> p.activo().getTicker(), p -> p.activo().getNombre()),
-                columna("Títulos", p -> formatoCantidad(p.cantidad())),
+                columna("Títulos", p -> Formato.numero(p.cantidad())),
                 columna("Precio medio", p -> Formato.moneda(p.precioMedio(), p.divisa().getSimbolo())),
                 columna("Precio actual", p -> Formato.moneda(p.activo().getPrecioActual(), p.divisa().getSimbolo())),
                 columna("Valor", p -> Formato.moneda(p.valorActual(), p.divisa().getSimbolo())),
@@ -389,7 +383,7 @@ public class SimuladorController {
                 columna("Fecha", o -> o.fecha() == null ? "" : o.fecha().format(FORMATO_FECHA)),
                 tipo,
                 columnaDosLineas("Activo", OperacionDetalle::ticker, OperacionDetalle::nombre),
-                columna("Títulos", o -> formatoCantidad(o.cantidad())),
+                columna("Títulos", o -> Formato.numero(o.cantidad())),
                 columna("Precio", o -> Formato.moneda(o.precio(), o.simbolo())),
                 columna("Importe", o -> Formato.moneda(o.importe(), o.simbolo())),
                 pnl));
@@ -484,24 +478,12 @@ public class SimuladorController {
     }
 
     private void mostrarMensaje(String texto, boolean exito) {
-        mensajeOrden.setText(texto);
-        estilo(mensajeOrden, exito ? "mensaje-exito" : "mensaje-error", "mensaje-exito", "mensaje-error");
-        mensajeOrden.setVisible(true);
-        mensajeOrden.setManaged(true);
-    }
-
-    private void ocultarMensaje() {
-        mensajeOrden.setVisible(false);
-        mensajeOrden.setManaged(false);
+        Vistas.mostrar(mensajeOrden, texto, exito ? Vistas.EXITO : Vistas.ERROR);
     }
 
     private static <T> T valor(ComboBox<Opcion<T>> combo) {
         Opcion<T> opcion = combo.getValue();
         return opcion == null ? null : opcion.valor();
-    }
-
-    private static String formatoCantidad(BigDecimal valor) {
-        return valor.stripTrailingZeros().toPlainString().replace('.', ',');
     }
 
     /** Verde si gana, rojo si pierde y gris si el porcentaje redondeado es 0 (p. ej. −1 céntimo por redondeos). */
@@ -520,10 +502,5 @@ public class SimuladorController {
             case FONDO -> "Fondo";
             case CRIPTO -> "Cripto";
         };
-    }
-
-    private static void estilo(javafx.scene.Node nodo, String nueva, String... posibles) {
-        nodo.getStyleClass().removeAll(posibles);
-        nodo.getStyleClass().add(nueva);
     }
 }

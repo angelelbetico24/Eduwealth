@@ -23,8 +23,6 @@ import java.util.Map;
  */
 public class RegistroController {
 
-    private static final String ESTILO_ERROR = "campo-error";
-
     private final AutenticacionService autenticacion = FabricaServicios.autenticacion();
 
     @FXML
@@ -57,7 +55,7 @@ public class RegistroController {
             divisas.stream().filter(d -> "EUR".equals(d.getCodigo())).findFirst()
                     .ifPresent(comboDivisa::setValue);
         } catch (DataAccessException e) {
-            mostrarError(e.getMessage());
+            Vistas.mostrar(mensajeError, e.getMessage());
         }
     }
 
@@ -74,14 +72,10 @@ public class RegistroController {
             Sesion.iniciar(usuario);
             Navegador.ir("main");
         } catch (ValidacionException e) {
-            mostrarError(e.getMessage());
-            Node control = e.getCampo() != null ? controlesPorCampo.get(e.getCampo()) : null;
-            if (control != null) {
-                control.getStyleClass().add(ESTILO_ERROR);
-                control.requestFocus();
-            }
+            Vistas.mostrar(mensajeError, e.getMessage());
+            Vistas.marcarError(e, controlesPorCampo);
         } catch (DataAccessException e) {
-            mostrarError(e.getMessage());
+            Vistas.mostrar(mensajeError, e.getMessage());
         }
     }
 
@@ -90,15 +84,8 @@ public class RegistroController {
         Navegador.ir("login");
     }
 
-    private void mostrarError(String mensaje) {
-        mensajeError.setText(mensaje);
-        mensajeError.setVisible(true);
-        mensajeError.setManaged(true);
-    }
-
     private void limpiarErrores() {
-        mensajeError.setVisible(false);
-        mensajeError.setManaged(false);
-        controlesPorCampo.values().forEach(c -> c.getStyleClass().remove(ESTILO_ERROR));
+        Vistas.ocultar(mensajeError);
+        Vistas.quitarErrores(controlesPorCampo.values());
     }
 }

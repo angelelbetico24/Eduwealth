@@ -38,8 +38,6 @@ import java.util.stream.Collectors;
  */
 final class DialogoLimites {
 
-    private static final String ESTILO_ERROR = "campo-error";
-
     private final PresupuestoService servicio;
     private final int idUsuario;
     private final YearMonth mes;
@@ -114,7 +112,7 @@ final class DialogoLimites {
             GridPane.setValignment(textos, VPos.CENTER);
             textos.setAlignment(Pos.CENTER_LEFT);
 
-            TextField campo = new TextField(existente == null ? "" : texto(existente.limite()));
+            TextField campo = new TextField(existente == null ? "" : Formato.numero(existente.limite()));
             campo.setPromptText("Sin límite");
             campo.setPrefWidth(140);
             campos.put(categoria, campo);
@@ -127,7 +125,7 @@ final class DialogoLimites {
         mensaje.getStyleClass().add("mensaje-error");
         mensaje.setWrapText(true);
         mensaje.setMinHeight(Region.USE_PREF_SIZE);
-        ocultarMensaje();
+        Vistas.ocultar(mensaje);
 
         VBox textosCabecera = new VBox(4, titulo, ayuda);
         HBox.setHgrow(textosCabecera, Priority.ALWAYS); // el texto ocupa el ancho libre y se ajusta en varias líneas
@@ -139,8 +137,8 @@ final class DialogoLimites {
     }
 
     private boolean intentarGuardar() {
-        campos.values().forEach(c -> c.getStyleClass().remove(ESTILO_ERROR));
-        ocultarMensaje();
+        Vistas.quitarErrores(campos.values());
+        Vistas.ocultar(mensaje);
         Map<CategoriaGasto, String> limites = new LinkedHashMap<>();
         campos.forEach((categoria, campo) -> limites.put(categoria, campo.getText()));
         try {
@@ -149,7 +147,7 @@ final class DialogoLimites {
         } catch (ValidacionException e) {
             mostrarMensaje(e.getMessage());
             campoDe(e.getCampo()).ifPresent(campo -> {
-                campo.getStyleClass().add(ESTILO_ERROR);
+                Vistas.marcarError(campo);
                 campo.requestFocus();
             });
         } catch (DataAccessException e) {
@@ -171,9 +169,9 @@ final class DialogoLimites {
                     .collect(Collectors.toMap(CategoriaPresupuesto::idCategoria, CategoriaPresupuesto::limite));
             campos.forEach((categoria, campo) -> {
                 BigDecimal limite = limites.get(categoria.getIdCategoria());
-                campo.setText(limite == null ? "" : texto(limite));
+                campo.setText(limite == null ? "" : Formato.numero(limite));
             });
-            ocultarMensaje();
+            Vistas.ocultar(mensaje);
         } catch (DataAccessException e) {
             mostrarMensaje(e.getMessage());
         }
@@ -190,22 +188,11 @@ final class DialogoLimites {
                 .findFirst();
     }
 
-    private static String texto(BigDecimal importe) {
-        return importe.stripTrailingZeros().toPlainString().replace('.', ',');
-    }
-
     private void mostrarMensaje(String texto) {
-        mensaje.setText(texto);
-        mensaje.setVisible(true);
-        mensaje.setManaged(true);
+        Vistas.mostrar(mensaje, texto);
         // La ventana crece para que el mensaje no empuje los botones fuera del borde
         if (dialogo != null && dialogo.isShowing()) {
             dialogo.getDialogPane().getScene().getWindow().sizeToScene();
         }
-    }
-
-    private void ocultarMensaje() {
-        mensaje.setVisible(false);
-        mensaje.setManaged(false);
     }
 }
