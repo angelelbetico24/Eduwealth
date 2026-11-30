@@ -33,6 +33,9 @@ public class AdminService {
     /** Código de la divisa pivote: su tipo de cambio es siempre 1 (C-06). */
     public static final String DIVISA_PIVOTE = "EUR";
 
+    /** Vale para nombres masculinos y femeninos («El título», «La opción A»). */
+    private static final String VACIO = " no puede estar en blanco.";
+
     private final DivisaDAO divisaDAO;
     private final ActivoDAO activoDAO;
     private final BrokerDAO brokerDAO;
@@ -220,12 +223,12 @@ public class AdminService {
 
     private static String texto(String valor, String campo, String nombre, int maximo, boolean obligatorio) {
         return obligatorio
-                ? Validaciones.textoObligatorio(valor, campo, nombre, maximo, nombre + " es obligatorio.")
+                ? Validaciones.textoObligatorio(valor, campo, nombre, maximo, nombre + VACIO)
                 : Validaciones.textoOpcional(valor, campo, nombre, maximo);
     }
 
     private static BigDecimal numero(String texto, String campo, String nombre, int decimales, BigDecimal maximo) {
-        return new Validaciones.ReglaNumero(nombre, nombre + " es obligatorio.", "", decimales, maximo)
+        return new Validaciones.ReglaNumero(nombre, nombre + VACIO, "", decimales, maximo)
                 .leer(texto, campo).setScale(decimales, RoundingMode.UNNECESSARY);
     }
 
@@ -235,8 +238,12 @@ public class AdminService {
             return BigDecimal.ZERO.setScale(2);
         }
         try {
-            if (Numeros.leer(texto).signum() == 0) {
+            int signo = Numeros.leer(texto).signum();
+            if (signo == 0) {
                 return BigDecimal.ZERO.setScale(2);
+            }
+            if (signo < 0) {
+                throw new ValidacionException("comision", "La comisión mínima no puede ser negativa.");
             }
         } catch (NumberFormatException e) {
             // el mensaje de error lo da numero()

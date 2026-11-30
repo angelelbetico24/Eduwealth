@@ -5,7 +5,7 @@ Punto de partida (código «antes»): commit `f3918af`. Una refactorización no 
 | # | Refactorización | Estado |
 |---|---|---|
 | R1 | Clase base para los 12 `*DAOJdbc` | Hecha (`1207d91`) |
-| R2 | Validaciones comunes de los servicios | Hecha |
+| R2 | Validaciones comunes de los servicios | Hecha (`f35ab8d`) |
 | R3 | Utilidades comunes de los controladores | Pendiente |
 
 ---
@@ -160,10 +160,10 @@ El total de líneas apenas baja (−8): la mejora es que cada regla está en un 
 
 Un programa temporal ejecutó los cinco servicios con DAO en memoria y entradas límite (vacías, longitudes exactas y superadas, ceros, negativos, decimales, puntos de miles, máximos), anotando el valor o el campo y el mensaje. **Las 561 líneas son idénticas antes y después.** Pasan las 74 pruebas unitarias.
 
-### Detectado al refactorizar (no corregido aquí para no mezclar cambios)
+### Detectado al refactorizar (corregido después, en un commit aparte)
 
-- El panel de administración muestra «La opción A **es obligatorio**» (concordancia).
-- Con una comisión negativa dice «debe ser mayor que cero», aunque 0 sí se admite.
+- El panel de administración mostraba «La opción A **es obligatorio**» (concordancia). Ahora: «no puede estar en blanco».
+- Con una comisión negativa decía «debe ser mayor que cero», aunque 0 sí se admite. Ahora: «no puede ser negativa».
 
 ---
 

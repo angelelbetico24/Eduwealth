@@ -103,6 +103,20 @@ class AdminServiceTest {
     }
 
     @Test
+    void mensajesDeCampoVacioYComisionNegativa() {
+        assertEquals("La opción A no puede estar en blanco.", mensaje(() -> admin.guardarPregunta(ADMIN, 0, 1, "¿?",
+                " ", "b", "c", "d", 'A')));
+        assertEquals("El título no puede estar en blanco.", mensaje(() -> admin.guardarLeccion(ADMIN, 0, "",
+                Nivel.AVANZADO, "c")));
+        assertEquals("La comisión mínima no puede ser negativa.", mensaje(() -> admin.guardarBroker(ADMIN, 0, "X", null,
+                null, "-0,5", ACCIONES, Nivel.AVANZADO, null, "https://a.com")));
+    }
+
+    private static String mensaje(org.junit.jupiter.api.function.Executable accion) {
+        return assertThrows(ValidacionException.class, accion).getMessage();
+    }
+
+    @Test
     void validacionesDelBroker() {
         assertEquals("nombre", campo(() -> admin.guardarBroker(ADMIN, 0, " ", null, null, "1", ACCIONES,
                 Nivel.PRINCIPIANTE, null, "https://a.com")));
