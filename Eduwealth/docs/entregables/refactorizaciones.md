@@ -73,7 +73,7 @@ Las interfaces DAO, los servicios y las consultas SQL no cambian.
 
 ### Comprobación
 
-Las pruebas unitarias usan DAO en memoria y no ejecutan este código. Por eso se escribió un programa temporal que llama a todos los métodos de los 12 DAO contra MySQL, con una cuenta que se borra al final: consultas, altas, cambios, bajas, transacciones confirmadas y deshechas, fechas, valores nulos y errores (correo repetido, CHECK, claves foráneas). Ejecutado antes y después, **sus 150 líneas de salida son idénticas**. Las 71 pruebas unitarias también pasan.
+Las pruebas unitarias usan DAO en memoria y no ejecutan este código. Por eso se escribió un programa temporal que llama a todos los métodos de los 12 DAO contra MySQL, con una cuenta que se borra al final: consultas, altas, cambios, bajas, transacciones confirmadas y deshechas, fechas, valores nulos y errores (correo repetido, CHECK, claves foráneas). Ejecutado antes y después, **sus 150 líneas de salida son idénticas**. Las 71 pruebas unitarias que había entonces también pasan.
 
 ---
 
@@ -158,7 +158,7 @@ El total de líneas apenas baja (−8): la mejora es que cada regla está en un 
 
 ### Comprobación
 
-Un programa temporal ejecutó los cinco servicios con DAO en memoria y entradas límite (vacías, longitudes exactas y superadas, ceros, negativos, decimales, puntos de miles, máximos), anotando el valor o el campo y el mensaje. **Las 561 líneas son idénticas antes y después.** Pasan las 74 pruebas unitarias.
+Un programa temporal ejecutó los cinco servicios con DAO en memoria y entradas límite (vacías, longitudes exactas y superadas, ceros, negativos, decimales, puntos de miles, máximos), anotando el valor o el campo y el mensaje. **Las 561 líneas son idénticas antes y después.** Pasan las 74 pruebas unitarias que había entonces.
 
 ### Detectado al refactorizar (corregido después, en un commit aparte)
 

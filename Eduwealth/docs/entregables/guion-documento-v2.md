@@ -12,11 +12,12 @@ Base: PDF v1.0 de 27 páginas (no está en el repositorio) y `docs/cambios/cambi
 | Casos de uso y arquitectura | `diagramas/casos-uso.png`, `arquitectura.png` | Hechos |
 | Arquitectura en 3 capas y transacciones | `analisis-diseno.md`, C-25 | Escrito |
 | Tecnologías | C-21 y README | Escrito |
-| Pruebas (unitarias y en pantalla) | `src/test`; datos más abajo | Por redactar |
+| Pruebas (unitarias y en pantalla) | `src/test` | Redactado en 6.18 |
 | Refactorizaciones | `entregables/refactorizaciones.md` | R1, R2 y R3 escritas |
 | Optimizaciones | `entregables/optimizaciones.md` | O1, O2 y O3 escritas |
-| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-31 |
-| Capturas, portada y valoración personal | Autor | Pendiente |
+| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-32 |
+| Capturas y portada | — | Hechas en el Word |
+| Evaluación crítica (6.16) | Autor | **Pendiente**: borrador marcado en amarillo |
 
 ## Datos para redactar
 

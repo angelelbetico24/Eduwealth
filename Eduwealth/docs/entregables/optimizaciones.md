@@ -6,7 +6,7 @@ Punto de partida (código «antes»): commit `f3918af`. Cada una se mide antes y
 |---|---|---|
 | O1 | Reutilizar conexiones MySQL | Hecha (`96340f2`) |
 | O2 | Resumen de presupuestos por rango de fechas | Hecha (`2deebb3`) |
-| O3 | Corrección del test con menos consultas | Hecha |
+| O3 | Corrección del test con menos consultas | Hecha (`979d8fc`) |
 
 ## O1 · Reutilizar las conexiones con MySQL (`PoolConexiones`)
 
@@ -49,7 +49,7 @@ Guardar las conexiones libres y reutilizarlas. `obtenerConexion()` presta una co
 
 Mediana de 200 repeticiones tras calentamiento, en el equipo de desarrollo con MySQL local. Se ejecutó 3 veces; se muestra la mediana de las 3 ejecuciones y, entre paréntesis, el rango. Solo se miden las consultas, no el dibujo de la pantalla.
 
-| Carga de datos | Conexiones nuevas antes | después | Tiempo antes | Tiempo después | Mejora |
+| Carga de datos | Conexiones antes | Conexiones después | Tiempo antes | Tiempo después | Mejora |
 |---|---|---|---|---|---|
 | Una consulta | 1 | 0 | 8,4 ms (6,3-8,9) | 0,65 ms (0,64-0,65) | ×13 |
 | Panel Principal | 8 | 0 | 46,9 ms (34,7-49,7) | 3,1 ms (3,1-3,2) | ×15 |
@@ -141,7 +141,7 @@ El coste depende de los gastos del mes consultado, y no de todos los guardados, 
 
 - Las mediciones se hicieron sobre **tablas temporales** de la sesión, copia de la estructura y los índices reales, sin escribir en los datos de la aplicación.
 - Las dos consultas dan el mismo resultado en **62 meses** seguidos (incluidos cambios de año y febreros) con cada volumen de datos.
-- El programa de R1, que incluye gastos del primer y del último día del mes, y el de R3 (pantallas) dan una salida idéntica. Pasan las 85 pruebas unitarias.
+- El programa de R1, que incluye gastos del primer y del último día del mes, y el de R3 (pantallas) dan una salida idéntica. Pasan las 85 pruebas unitarias que había entonces.
 
 ---
 

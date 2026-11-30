@@ -268,4 +268,4 @@ CREATE TABLE preguntas (
 - **RN-08** – Desbloqueo de lecciones por nivel (C-13)
 - **RF-19 / CU-13** – Reiniciar simulador (C-14)
 - **Tabla nueva:** `preguntas` (C-01)
-- **Campos nuevos:** `usuarios.rol`, `operaciones_simuladas.pnl_realizado`, `divisas.fecha_actualizacion`, `brokers.comision_minima`, `brokers.tipos_activo`, `brokers.nivel_recomendado`
+- **Campos nuevos:** `usuarios.rol`, `operaciones_simuladas.pnl_realizado`, `divisas.fecha_actualizacion`, `activos.fecha_actualizacion`, `usuarios.capital_inicial`, `brokers.comision_minima`, `brokers.tipos_activo`, `brokers.nivel_recomendado`
