@@ -6,7 +6,7 @@ Punto de partida (código «antes»): commit `f3918af`. Una refactorización no 
 |---|---|---|
 | R1 | Clase base para los 12 `*DAOJdbc` | Hecha (`1207d91`) |
 | R2 | Validaciones comunes de los servicios | Hecha (`f35ab8d`) |
-| R3 | Utilidades comunes de los controladores | Hecha |
+| R3 | Utilidades comunes de los controladores | Hecha (`11b4847`) |
 
 ---
 
@@ -225,7 +225,7 @@ No hay pruebas automáticas de pantalla, así que un programa temporal cargó la
 
 **Incidente durante la prueba:** la primera versión del programa modificó por error el título de la lección 1 y la fecha del tipo de cambio del USD. Se detectó al leer el volcado, se restauraron los valores exactos y se comprobó que los datos compartidos coincidían con una captura anterior. Desde entonces la parte de administración usa una conexión de solo lectura.
 
-### Detectado al refactorizar (pendiente)
+### Detectado al refactorizar (corregido después, en un commit aparte)
 
-- En el panel de administración, los campos de descripción, comisiones y regulación de un broker siguen en rojo al elegir otro: no están en la lista de campos que se limpian.
-- El Panel Principal muestra los títulos con punto decimal («1.5») y el Simulador con coma («1,5»); el mensaje «Solo tienes…» también usa punto.
+- En el panel de administración, los campos de descripción, comisiones y regulación de un broker seguían en rojo al elegir otro, porque no estaban en la lista de campos que se limpian.
+- El Panel Principal mostraba los títulos con punto decimal («1.5») y el Simulador con coma («1,5»); el mensaje «Solo tienes…» también usaba punto.

@@ -301,7 +301,7 @@ public class SimuladorService {
     private static String mensajeTitulosInsuficientes(Activo activo, BigDecimal poseidos) {
         return poseidos.signum() == 0
                 ? "No tienes títulos de " + activo.getTicker() + " en tu cartera."
-                : "Solo tienes " + poseidos.stripTrailingZeros().toPlainString() + " títulos de "
+                : "Solo tienes " + Formato.numero(poseidos) + " títulos de "
                 + activo.getTicker() + ".";
     }
 }

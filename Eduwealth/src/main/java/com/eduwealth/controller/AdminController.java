@@ -232,8 +232,7 @@ public class AdminController {
 
     private void editarBroker(Broker b) {
         brokerEditado = b;
-        Vistas.ocultar(errorBroker);
-        Vistas.quitarErrores(brokerNombre, brokerComisionMinima, brokerUrl, brokerNivel);
+        limpiarErroresBroker();
         tituloBroker.setText(b.getIdBroker() == 0 ? "Nuevo broker" : "Editar " + b.getNombre());
         brokerNombre.setText(b.getNombre());
         brokerDescripcion.setText(b.getDescripcion());
@@ -246,10 +245,15 @@ public class AdminController {
         botonEliminarBroker.setDisable(b.getIdBroker() == 0);
     }
 
+    private void limpiarErroresBroker() {
+        Vistas.ocultar(errorBroker);
+        Vistas.quitarErrores(brokerNombre, brokerDescripcion, brokerComisiones, brokerComisionMinima, brokerNivel,
+                brokerRegulacion, brokerUrl);
+    }
+
     @FXML
     private void guardarBroker() {
-        Vistas.ocultar(errorBroker);
-        Vistas.quitarErrores(brokerNombre, brokerComisionMinima, brokerUrl, brokerNivel);
+        limpiarErroresBroker();
         Set<TipoActivo> tipos = EnumSet.noneOf(TipoActivo.class);
         casillasTipo.forEach((casilla, tipo) -> {
             if (casilla.isSelected()) {

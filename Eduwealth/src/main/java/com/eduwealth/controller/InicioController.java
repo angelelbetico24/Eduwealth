@@ -177,7 +177,7 @@ public class InicioController {
             Label nombre = new Label(f.activo().getNombre());
             nombre.getStyleClass().add("nota");
             tablaCartera.add(celda(new VBox(ticker, nombre), "tabla-celda"), 0, fila);
-            tablaCartera.add(celda(new Label(f.cantidad().stripTrailingZeros().toPlainString()), "tabla-celda"), 1, fila);
+            tablaCartera.add(celda(new Label(Formato.numero(f.cantidad())), "tabla-celda"), 1, fila);
             tablaCartera.add(celda(new Label(Formato.moneda(f.precioMedio(), simboloActivo)), "tabla-celda"), 2, fila);
             tablaCartera.add(celda(new Label(Formato.moneda(f.activo().getPrecioActual(), simboloActivo)), "tabla-celda"), 3, fila);
 

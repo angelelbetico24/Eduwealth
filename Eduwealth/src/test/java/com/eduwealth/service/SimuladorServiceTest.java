@@ -129,6 +129,14 @@ class SimuladorServiceTest {
     }
 
     @Test
+    void elMensajeDeTitulosInsuficientesUsaComaDecimal() {
+        simulador.comprar(idUsuario, SAN, new BigDecimal("1.5"));
+        ValidacionException e = assertThrows(ValidacionException.class,
+                () -> simulador.vender(idUsuario, SAN, new BigDecimal("2")));
+        assertTrue(e.getMessage().startsWith("Solo tienes 1,5 "), e.getMessage());
+    }
+
+    @Test
     void noSePuedeVenderUnActivoQueNoSeTiene() {
         assertThrows(ValidacionException.class, () -> simulador.vender(idUsuario, AAPL, BigDecimal.ONE));
         assertEquals(new BigDecimal("10000.00"), saldo());

@@ -111,7 +111,7 @@ El usuario demo tiene presupuestos y gastos del mes en que se ejecuta el script;
 ./mvnw test
 ```
 
-Hay 77 pruebas unitarias de los servicios y las reglas de negocio: compra y venta, conversión de divisas, umbrales de presupuesto, corrección de tests, desbloqueo de niveles, administración, etc. Usan DAO falsos en memoria, así que **no necesitan MySQL**. Los informes se guardan en `target/surefire-reports/`.
+Hay 78 pruebas unitarias de los servicios y las reglas de negocio: compra y venta, conversión de divisas, umbrales de presupuesto, corrección de tests, desbloqueo de niveles, administración, etc. Usan DAO falsos en memoria, así que **no necesitan MySQL**. Los informes se guardan en `target/surefire-reports/`.
 
 ## Estructura del repositorio
 
