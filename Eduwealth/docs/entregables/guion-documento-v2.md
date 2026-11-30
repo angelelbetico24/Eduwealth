@@ -13,15 +13,15 @@ Base: PDF v1.0 (no está en el repositorio) y `docs/cambios/cambios-v1.1.md`.
 | Tecnologías | C-21 y README | Escrito |
 | Pruebas (unitarias y en pantalla) | `src/test`; datos más abajo | Por redactar |
 | Refactorizaciones | `entregables/refactorizaciones.md` | R1, R2 y R3 escritas |
-| Optimizaciones | `entregables/optimizaciones.md` | Pendiente |
-| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-27; faltan O1-O3 |
+| Optimizaciones | `entregables/optimizaciones.md` | O1 escrita; faltan O2 y O3 |
+| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-28; faltan O2 y O3 |
 | Capturas, portada y valoración personal | Autor | Pendiente |
 
 ## Datos para redactar
 
-**Pruebas:** 78 unitarias con JUnit 5 y DAO en memoria (servicios, reglas de negocio, lectura de números y validaciones). No cubren los `*DAOJdbc`, que se compararon aparte contra MySQL en R1, ni las pantallas, que se probaron a mano abriendo la aplicación y con el comparador de R3.
+**Pruebas:** 85 unitarias con JUnit 5 y DAO en memoria (servicios, reglas de negocio, lectura de números y validaciones). No cubren los `*DAOJdbc`, que se compararon aparte contra MySQL en R1, ni las pantallas, que se probaron a mano abriendo la aplicación y con el comparador de R3.
 
-**Cambios del diagrama de clases por las refactorizaciones:** `BaseDAOJdbc` (abstracta, en `dao.jdbc`), de la que heredan los 12 `*DAOJdbc`; `Validaciones` y `ReglaNumero` (en `service`), que usan Autenticacion, Perfil, Simulador, Presupuesto y Admin. `Vistas` (en `controller`), que usan los controladores. No cambian los requisitos, las tablas ni las interfaces DAO.
+**Cambios del diagrama de clases por las refactorizaciones:** `BaseDAOJdbc` (abstracta, en `dao.jdbc`), de la que heredan los 12 `*DAOJdbc`; `Validaciones` y `ReglaNumero` (en `service`), que usan Autenticacion, Perfil, Simulador, Presupuesto y Admin. `Vistas` (en `controller`), que usan los controladores; `PoolConexiones` (en `util`), que usa `ConexionBD` (O1). No cambian los requisitos, las tablas ni las interfaces DAO.
 
 **Limitación conocida:** el precio de una orden se lee al confirmarla; si entre la vista previa y la confirmación se mueve el mercado, se aplica el nuevo (coherente con C-15).
 

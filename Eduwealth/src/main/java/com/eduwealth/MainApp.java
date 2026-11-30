@@ -1,5 +1,6 @@
 package com.eduwealth;
 
+import com.eduwealth.util.ConexionBD;
 import com.eduwealth.util.Navegador;
 import com.eduwealth.util.Navegadores;
 import javafx.application.Application;
@@ -19,6 +20,11 @@ public class MainApp extends Application {
         stage.setMinWidth(1100);
         stage.setMinHeight(720);
         stage.show();
+    }
+
+    @Override
+    public void stop() {
+        ConexionBD.cerrarLibres();
     }
 
     public static void main(String[] args) {

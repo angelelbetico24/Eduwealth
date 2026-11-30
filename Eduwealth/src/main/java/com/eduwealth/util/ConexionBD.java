@@ -14,12 +14,17 @@ import java.util.Properties;
  * <p>
  * Las credenciales se leen del classpath ({@code src/main/resources/db.properties}),
  * un archivo excluido del repositorio. La plantilla es {@code db.properties.example}.
- * Cada llamada a {@link #obtenerConexion()} abre una conexión nueva que el
- * llamante debe cerrar (try-with-resources).
+ * Las conexiones se reutilizan ({@link PoolConexiones}): el llamante debe cerrar siempre la suya
+ * (try-with-resources) para que vuelva a estar disponible.
  */
 public final class ConexionBD {
 
     private static final String ARCHIVO_CONFIG = "/db.properties";
+
+    /** La interfaz usa una conexión o dos a la vez (una consulta con una transacción abierta). */
+    private static final int CONEXIONES_LIBRES = 2;
+
+    private static final PoolConexiones POOL = new PoolConexiones(ConexionBD::abrir, CONEXIONES_LIBRES);
 
     private static Properties config;
 
@@ -27,17 +32,26 @@ public final class ConexionBD {
     }
 
     public static Connection obtenerConexion() {
-        Properties props = cargarConfig();
         try {
-            return DriverManager.getConnection(
-                    props.getProperty("db.url"),
-                    props.getProperty("db.user"),
-                    props.getProperty("db.password"));
+            return POOL.obtener();
         } catch (SQLException e) {
             throw new DataAccessException(
                     "No se pudo conectar con la base de datos. Comprueba que MySQL está en marcha "
                             + "y que los datos de db.properties son correctos.", e);
         }
+    }
+
+    /** Cierra las conexiones que no se están usando, al salir de la aplicación. */
+    public static void cerrarLibres() {
+        POOL.cerrarLibres();
+    }
+
+    private static Connection abrir() throws SQLException {
+        Properties props = cargarConfig();
+        return DriverManager.getConnection(
+                props.getProperty("db.url"),
+                props.getProperty("db.user"),
+                props.getProperty("db.password"));
     }
 
     private static synchronized Properties cargarConfig() {
