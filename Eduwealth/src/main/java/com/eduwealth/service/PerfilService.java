@@ -21,8 +21,6 @@ import java.math.RoundingMode;
  */
 public class PerfilService {
 
-    private static final int LONGITUD_MAXIMA_NOMBRE = 100;
-
     private final UsuarioDAO usuarioDAO;
     private final PosicionCarteraDAO posicionDAO;
     private final OperacionSimuladaDAO operacionDAO;
@@ -45,13 +43,7 @@ public class PerfilService {
 
     /** Cambia el nombre visible del usuario y devuelve el nombre guardado. */
     public String cambiarNombre(int idUsuario, String nombre) {
-        if (nombre == null || nombre.isBlank()) {
-            throw new ValidacionException("nombre", "Introduce tu nombre.");
-        }
-        String limpio = nombre.trim();
-        if (limpio.length() > LONGITUD_MAXIMA_NOMBRE) {
-            throw new ValidacionException("nombre", "El nombre no puede superar los 100 caracteres.");
-        }
+        String limpio = Validaciones.nombreUsuario(nombre);
         usuarioDAO.actualizarNombre(idUsuario, limpio);
         return limpio;
     }
@@ -63,16 +55,11 @@ public class PerfilService {
         if (actual == null || actual.isEmpty() || !BCrypt.checkpw(actual, usuario.getPasswordHash())) {
             throw new ValidacionException("actual", "La contraseña actual no es correcta.");
         }
-        if (nueva == null || nueva.length() < AutenticacionService.LONGITUD_MINIMA_PASSWORD) {
-            throw new ValidacionException("nueva", "La nueva contraseña debe tener al menos "
-                    + AutenticacionService.LONGITUD_MINIMA_PASSWORD + " caracteres.");
-        }
+        Validaciones.longitudPassword(nueva, "nueva", "La nueva contraseña");
         if (nueva.equals(actual)) {
             throw new ValidacionException("nueva", "La nueva contraseña debe ser distinta de la actual.");
         }
-        if (!nueva.equals(confirmacion)) {
-            throw new ValidacionException("confirmacion", "Las contraseñas no coinciden.");
-        }
+        Validaciones.confirmacionPassword(nueva, confirmacion);
         usuarioDAO.actualizarPassword(idUsuario, BCrypt.hashpw(nueva, BCrypt.gensalt()));
     }
 

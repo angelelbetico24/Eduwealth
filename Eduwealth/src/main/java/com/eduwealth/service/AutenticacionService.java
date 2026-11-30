@@ -19,9 +19,8 @@ public class AutenticacionService {
 
     /** Saldo inicial del simulador en la divisa base del usuario (RF-04, C-07). */
     public static final BigDecimal SALDO_INICIAL = new BigDecimal("10000.00");
-    public static final int LONGITUD_MINIMA_PASSWORD = 8;
 
-    private static final int LONGITUD_MAXIMA_TEXTO = 100;
+    private static final int LONGITUD_MAXIMA_EMAIL = 100;
     private static final Pattern PATRON_EMAIL =
             Pattern.compile("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)*\\.[A-Za-z]{2,}$");
     private static final String CREDENCIALES_INCORRECTAS = "Correo electrónico o contraseña incorrectos.";
@@ -33,9 +32,10 @@ public class AutenticacionService {
     }
 
     public Usuario registrar(String nombre, String email, String password, String confirmacion, Divisa divisaBase) {
-        String nombreLimpio = validarNombre(nombre);
+        String nombreLimpio = Validaciones.nombreUsuario(nombre);
         String emailNormalizado = validarEmail(email);
-        validarPassword(password, confirmacion);
+        Validaciones.longitudPassword(password, "password", "La contraseña");
+        Validaciones.confirmacionPassword(password, confirmacion);
         if (divisaBase == null) {
             throw new ValidacionException("divisa", "Selecciona tu moneda principal de referencia.");
         }
@@ -60,7 +60,7 @@ public class AutenticacionService {
     }
 
     public Usuario iniciarSesion(String email, String password) {
-        if (estaVacio(email) || estaVacio(password)) {
+        if (Validaciones.estaVacio(email) || Validaciones.estaVacio(password)) {
             throw new ValidacionException("Introduce tu correo electrónico y tu contraseña.");
         }
         // Mismo mensaje si el correo no existe o la contraseña falla: no se revela qué cuentas existen.
@@ -72,43 +72,18 @@ public class AutenticacionService {
         return usuario;
     }
 
-    private String validarNombre(String nombre) {
-        if (estaVacio(nombre)) {
-            throw new ValidacionException("nombre", "Introduce tu nombre.");
-        }
-        String limpio = nombre.trim();
-        if (limpio.length() > LONGITUD_MAXIMA_TEXTO) {
-            throw new ValidacionException("nombre", "El nombre no puede superar los 100 caracteres.");
-        }
-        return limpio;
-    }
-
     private String validarEmail(String email) {
-        if (estaVacio(email)) {
+        if (Validaciones.estaVacio(email)) {
             throw new ValidacionException("email", "Introduce tu correo electrónico.");
         }
         String normalizado = normalizarEmail(email);
-        if (normalizado.length() > LONGITUD_MAXIMA_TEXTO || !PATRON_EMAIL.matcher(normalizado).matches()) {
+        if (normalizado.length() > LONGITUD_MAXIMA_EMAIL || !PATRON_EMAIL.matcher(normalizado).matches()) {
             throw new ValidacionException("email", "El correo electrónico no tiene un formato válido.");
         }
         return normalizado;
     }
 
-    private void validarPassword(String password, String confirmacion) {
-        if (password == null || password.length() < LONGITUD_MINIMA_PASSWORD) {
-            throw new ValidacionException("password",
-                    "La contraseña debe tener al menos " + LONGITUD_MINIMA_PASSWORD + " caracteres.");
-        }
-        if (!password.equals(confirmacion)) {
-            throw new ValidacionException("confirmacion", "Las contraseñas no coinciden.");
-        }
-    }
-
     private static String normalizarEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
-    }
-
-    private static boolean estaVacio(String texto) {
-        return texto == null || texto.isBlank();
     }
 }

@@ -14,7 +14,6 @@ import com.eduwealth.model.TipoActivo;
 import com.eduwealth.model.TipoOperacion;
 import com.eduwealth.model.Usuario;
 import com.eduwealth.util.Formato;
-import com.eduwealth.util.Numeros;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -38,7 +37,8 @@ public class SimuladorService {
 
     /** Máximo de títulos por orden: cabe en DECIMAL(12,4). */
     static final BigDecimal CANTIDAD_MAXIMA = new BigDecimal("99999999");
-    static final int DECIMALES_CANTIDAD = 4;
+    private static final Validaciones.ReglaNumero REGLA_CANTIDAD = new Validaciones.ReglaNumero("La cantidad",
+            "Introduce el número de títulos.", " (por ejemplo 10 o 0,5)", 4, CANTIDAD_MAXIMA);
     static final BigDecimal IMPORTE_MINIMO = new BigDecimal("0.01");
 
     private final UsuarioDAO usuarioDAO;
@@ -145,25 +145,7 @@ public class SimuladorService {
      * número positivo, máximo 4 decimales y dentro del rango admitido. Acepta coma o punto decimal.
      */
     public BigDecimal validarCantidad(String texto) {
-        if (texto == null || texto.isBlank()) {
-            throw new ValidacionException("cantidad", "Introduce el número de títulos.");
-        }
-        BigDecimal cantidad;
-        try {
-            cantidad = Numeros.leer(texto); // 1.000 son mil títulos, no uno
-        } catch (NumberFormatException e) {
-            throw new ValidacionException("cantidad", "La cantidad debe ser un número (por ejemplo 10 o 0,5).");
-        }
-        if (cantidad.signum() <= 0) {
-            throw new ValidacionException("cantidad", "La cantidad debe ser mayor que cero.");
-        }
-        if (cantidad.stripTrailingZeros().scale() > DECIMALES_CANTIDAD) {
-            throw new ValidacionException("cantidad", "La cantidad admite como máximo 4 decimales.");
-        }
-        if (cantidad.compareTo(CANTIDAD_MAXIMA) > 0) {
-            throw new ValidacionException("cantidad", "La cantidad es demasiado grande.");
-        }
-        return cantidad;
+        return REGLA_CANTIDAD.leer(texto, "cantidad");
     }
 
     /**

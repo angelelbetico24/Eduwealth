@@ -219,44 +219,19 @@ public class AdminService {
     // ------------------------------------------------------------------ validación
 
     private static String texto(String valor, String campo, String nombre, int maximo, boolean obligatorio) {
-        String limpio = valor == null ? "" : valor.strip();
-        if (limpio.isEmpty()) {
-            if (obligatorio) {
-                throw new ValidacionException(campo, nombre + " es obligatorio.");
-            }
-            return null;
-        }
-        if (limpio.length() > maximo) {
-            throw new ValidacionException(campo, nombre + " no puede superar los " + maximo + " caracteres.");
-        }
-        return limpio;
+        return obligatorio
+                ? Validaciones.textoObligatorio(valor, campo, nombre, maximo, nombre + " es obligatorio.")
+                : Validaciones.textoOpcional(valor, campo, nombre, maximo);
     }
 
     private static BigDecimal numero(String texto, String campo, String nombre, int decimales, BigDecimal maximo) {
-        if (texto == null || texto.isBlank()) {
-            throw new ValidacionException(campo, nombre + " es obligatorio.");
-        }
-        BigDecimal valor;
-        try {
-            valor = Numeros.leer(texto);
-        } catch (NumberFormatException e) {
-            throw new ValidacionException(campo, nombre + " debe ser un número.");
-        }
-        if (valor.signum() <= 0) {
-            throw new ValidacionException(campo, nombre + " debe ser mayor que cero.");
-        }
-        if (valor.stripTrailingZeros().scale() > decimales) {
-            throw new ValidacionException(campo, nombre + " admite como máximo " + decimales + " decimales.");
-        }
-        if (valor.compareTo(maximo) > 0) {
-            throw new ValidacionException(campo, nombre + " es demasiado grande.");
-        }
-        return valor.setScale(decimales, RoundingMode.UNNECESSARY);
+        return new Validaciones.ReglaNumero(nombre, nombre + " es obligatorio.", "", decimales, maximo)
+                .leer(texto, campo).setScale(decimales, RoundingMode.UNNECESSARY);
     }
 
     /** Comisión mínima: vacía o 0 significa «sin comisión mínima»; nunca negativa. */
     private static BigDecimal numeroOCero(String texto) {
-        if (texto == null || texto.isBlank()) {
+        if (Validaciones.estaVacio(texto)) {
             return BigDecimal.ZERO.setScale(2);
         }
         try {

@@ -11,11 +11,19 @@ Base: PDF v1.0 (no está en el repositorio) y `docs/cambios/cambios-v1.1.md`.
 | Diagrama de clases (C-18) | `arquitectura-clases/UML-Clases.jpg` | **Comprobar y rehacer** con las clases reales |
 | Arquitectura en 3 capas y transacciones | `analisis-diseno.md`, C-25 | Escrito |
 | Tecnologías | C-21 y README | Escrito |
-| Pruebas (unitarias y en pantalla) | `src/test` | Por redactar |
-| Refactorizaciones | `entregables/refactorizaciones.md` | R1 escrita; faltan R2 y R3 |
+| Pruebas (unitarias y en pantalla) | `src/test`; datos más abajo | Por redactar |
+| Refactorizaciones | `entregables/refactorizaciones.md` | R1 y R2 escritas; falta R3 |
 | Optimizaciones | `entregables/optimizaciones.md` | Pendiente |
-| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-23; faltan R2, R3 y O1-O3 |
+| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-24; faltan R3 y O1-O3 |
 | Capturas, portada y valoración personal | Autor | Pendiente |
+
+## Datos para redactar
+
+**Pruebas:** 74 unitarias con JUnit 5 y DAO en memoria (servicios, reglas de negocio, lectura de números y validaciones). No cubren los `*DAOJdbc`, que se compararon aparte contra MySQL en R1, ni las pantallas, que se probaron a mano abriendo la aplicación.
+
+**Cambios del diagrama de clases por las refactorizaciones:** `BaseDAOJdbc` (abstracta, en `dao.jdbc`), de la que heredan los 12 `*DAOJdbc`; `Validaciones` y `ReglaNumero` (en `service`), que usan Autenticacion, Perfil, Simulador, Presupuesto y Admin. No cambian los requisitos, las tablas ni las interfaces DAO.
+
+**Mensajes por corregir:** «La opción A es obligatorio» y el de la comisión negativa (ver R2).
 
 **Limitación conocida:** el precio de una orden se lee al confirmarla; si entre la vista previa y la confirmación se mueve el mercado, se aplica el nuevo (coherente con C-15).
 

@@ -10,7 +10,6 @@ import com.eduwealth.model.EstadoPresupuesto;
 import com.eduwealth.model.Gasto;
 import com.eduwealth.model.Presupuesto;
 import com.eduwealth.model.ResumenCategoria;
-import com.eduwealth.util.Numeros;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -35,6 +34,8 @@ public class PresupuestoService {
     public static final BigDecimal UMBRAL_EXCEDIDO = new BigDecimal("100");
     /** Máximo que cabe en DECIMAL(12,2). */
     static final BigDecimal IMPORTE_MAXIMO = new BigDecimal("9999999999.99");
+    private static final Validaciones.ReglaNumero REGLA_IMPORTE = new Validaciones.ReglaNumero("El importe",
+            "Introduce un importe.", " (por ejemplo 25, 12,50 o 1.000)", 2, IMPORTE_MAXIMO);
     static final int LONGITUD_MAXIMA_CONCEPTO = 150;
     private static final Locale ES = Locale.forLanguageTag("es-ES");
 
@@ -175,7 +176,8 @@ public class PresupuestoService {
         if (fecha.isAfter(hoy)) {
             throw new ValidacionException("fecha", "La fecha del gasto no puede ser futura.");
         }
-        String conceptoLimpio = validarConcepto(concepto);
+        String conceptoLimpio = Validaciones.textoOpcional(concepto, "concepto", "El concepto",
+                LONGITUD_MAXIMA_CONCEPTO);
 
         YearMonth mes = YearMonth.from(fecha);
         ResumenCategoria antes = presupuestoDAO.listarResumenMes(idUsuario, mes.getMonthValue(), mes.getYear())
@@ -232,36 +234,7 @@ public class PresupuestoService {
      * acepta coma o punto. E-01 de CU-11 y caso límite 6.9.1.
      */
     public BigDecimal validarImporte(String texto, String campo) {
-        if (texto == null || texto.isBlank()) {
-            throw new ValidacionException(campo, "Introduce un importe.");
-        }
-        BigDecimal importe;
-        try {
-            importe = Numeros.leer(texto); // 1.000 son mil euros, no uno
-        } catch (NumberFormatException e) {
-            throw new ValidacionException(campo, "El importe debe ser un número (por ejemplo 25, 12,50 o 1.000).");
-        }
-        if (importe.signum() <= 0) {
-            throw new ValidacionException(campo, "El importe debe ser mayor que cero.");
-        }
-        if (importe.stripTrailingZeros().scale() > 2) {
-            throw new ValidacionException(campo, "El importe admite como máximo 2 decimales.");
-        }
-        if (importe.compareTo(IMPORTE_MAXIMO) > 0) {
-            throw new ValidacionException(campo, "El importe es demasiado grande.");
-        }
-        return importe.setScale(2, RoundingMode.UNNECESSARY);
-    }
-
-    private String validarConcepto(String concepto) {
-        if (concepto == null || concepto.isBlank()) {
-            return null;
-        }
-        String limpio = concepto.trim();
-        if (limpio.length() > LONGITUD_MAXIMA_CONCEPTO) {
-            throw new ValidacionException("concepto", "El concepto no puede superar los 150 caracteres.");
-        }
-        return limpio;
+        return REGLA_IMPORTE.leer(texto, campo).setScale(2, RoundingMode.UNNECESSARY);
     }
 
     private CategoriaPresupuesto evaluar(ResumenCategoria c) {
