@@ -6,13 +6,15 @@ import com.eduwealth.model.Presupuesto;
 import com.eduwealth.model.ResumenCategoria;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 public class PresupuestoDAOJdbc extends BaseDAOJdbc implements PresupuestoDAO {
 
     /**
      * Una sola consulta: cada presupuesto del mes con la suma de sus gastos del mismo mes
-     * (LEFT JOIN para incluir categorías sin gastos todavía).
+     * (LEFT JOIN para incluir categorías sin gastos todavía). Los gastos se acotan por rango de fechas,
+     * [día 1, día 1 del mes siguiente), para aprovechar el índice (id_usuario, fecha).
      */
     private static final String SQL_RESUMEN_MES = """
             SELECT p.id_categoria, c.nombre, p.monto_limite, COALESCE(SUM(g.monto), 0) AS gastado
@@ -20,7 +22,7 @@ public class PresupuestoDAOJdbc extends BaseDAOJdbc implements PresupuestoDAO {
             JOIN categorias_gastos c ON c.id_categoria = p.id_categoria
             LEFT JOIN gastos g ON g.id_usuario = p.id_usuario
                               AND g.id_categoria = p.id_categoria
-                              AND MONTH(g.fecha) = p.mes AND YEAR(g.fecha) = p.anio
+                              AND g.fecha >= ? AND g.fecha < ?
             WHERE p.id_usuario = ? AND p.mes = ? AND p.anio = ?
             GROUP BY p.id_presupuesto, p.id_categoria, c.nombre, p.monto_limite
             ORDER BY c.nombre
@@ -28,13 +30,14 @@ public class PresupuestoDAOJdbc extends BaseDAOJdbc implements PresupuestoDAO {
 
     @Override
     public List<ResumenCategoria> listarResumenMes(int idUsuario, int mes, int anio) {
+        LocalDate inicio = LocalDate.of(anio, mes, 1);
         return listar("Error al consultar los presupuestos.", SQL_RESUMEN_MES,
                 rs -> new ResumenCategoria(
                         rs.getInt("id_categoria"),
                         rs.getString("nombre"),
                         rs.getBigDecimal("monto_limite"),
                         rs.getBigDecimal("gastado")),
-                idUsuario, mes, anio);
+                inicio, inicio.plusMonths(1), idUsuario, mes, anio);
     }
 
     @Override

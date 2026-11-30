@@ -13,8 +13,8 @@ Base: PDF v1.0 (no está en el repositorio) y `docs/cambios/cambios-v1.1.md`.
 | Tecnologías | C-21 y README | Escrito |
 | Pruebas (unitarias y en pantalla) | `src/test`; datos más abajo | Por redactar |
 | Refactorizaciones | `entregables/refactorizaciones.md` | R1, R2 y R3 escritas |
-| Optimizaciones | `entregables/optimizaciones.md` | O1 escrita; faltan O2 y O3 |
-| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-28; faltan O2 y O3 |
+| Optimizaciones | `entregables/optimizaciones.md` | O1 y O2 escritas; falta O3 |
+| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-29; falta O3 |
 | Capturas, portada y valoración personal | Autor | Pendiente |
 
 ## Datos para redactar

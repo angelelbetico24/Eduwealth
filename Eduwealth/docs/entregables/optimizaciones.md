@@ -4,8 +4,8 @@ Punto de partida (código «antes»): commit `f3918af`. Cada una se mide antes y
 
 | # | Optimización | Estado |
 |---|---|---|
-| O1 | Reutilizar conexiones MySQL | Hecha |
-| O2 | Resumen de presupuestos por rango de fechas | Pendiente |
+| O1 | Reutilizar conexiones MySQL | Hecha (`96340f2`) |
+| O2 | Resumen de presupuestos por rango de fechas | Hecha |
 | O3 | Corrección del test con menos consultas | Pendiente |
 
 ## O1 · Reutilizar las conexiones con MySQL (`PoolConexiones`)
@@ -71,9 +71,81 @@ Desaparece el coste dominante de cada consulta, MySQL recibe muchas menos conexi
 
 ---
 
-## Notas para las siguientes
+## O2 · Resumen de presupuestos por rango de fechas
 
-**O2:** `PresupuestoDAOJdbc.SQL_RESUMEN_MES` filtra con `MONTH(g.fecha)` y `YEAR(g.fecha)`, lo que impide acotar por fecha con `idx_gastos_usuario_fecha`. Usar `fecha >= inicio AND fecha < inicio + 1 mes`, como `GastoDAOJdbc.listarDelMes`. Comparar con `EXPLAIN` y con volumen de datos (en una transacción que se deshace): con pocos gastos puede no notarse.
+### Código inicial
+
+La consulta de `PresupuestoDAOJdbc` que suma los gastos de cada presupuesto del mes:
+
+```sql
+LEFT JOIN gastos g ON g.id_usuario = p.id_usuario
+                  AND g.id_categoria = p.id_categoria
+                  AND MONTH(g.fecha) = p.mes AND YEAR(g.fecha) = p.anio
+WHERE p.id_usuario = ? AND p.mes = ? AND p.anio = ?
+```
+
+### Problema
+
+Al aplicar `MONTH()` y `YEAR()` a la columna, MySQL no puede acotar por fecha con el índice `idx_gastos_usuario_fecha (id_usuario, fecha)`. Elegía el índice de `id_categoria` y, para cada categoría, leía **todos los gastos de todos los usuarios y de todos los años**, y después descartaba casi todos. El tiempo crecía con el historial, aunque el mes tuviera pocos gastos. Es una consulta frecuente: se ejecuta en el Panel Principal, al mostrar los presupuestos y al registrar un gasto.
+
+### Propuesta de la IA
+
+Comparar la fecha con un rango, «desde el día 1, hasta antes del día 1 del mes siguiente», como ya hacía `GastoDAOJdbc.listarDelMes`.
+
+**Alternativas descartadas:**
+- **Índice (usuario, categoría, fecha):** se probó. Con 30.000 gastos y estadísticas actualizadas, MySQL dejaba de usar el rango de fechas y la consulta tardaba unos 4,0 ms, peor que los 0,8 ms del rango con el índice actual. Además, obliga a cambiar el esquema y cada gasto tiene que actualizar un índice más.
+- **Guardar el total gastado en `presupuestos`:** lectura inmediata, pero duplica un dato que habría que mantener al añadir y borrar gastos o cambiar de divisa.
+- **`BETWEEN` con el último día del mes:** equivale mientras `fecha` sea `DATE`, pero fallaría si pasara a tener hora.
+
+### Cambios aplicados
+
+```sql
+                  AND g.fecha >= ? AND g.fecha < ?
+```
+
+```java
+LocalDate inicio = LocalDate.of(anio, mes, 1);
+return listar("Error al consultar los presupuestos.", SQL_RESUMEN_MES, …,
+        inicio, inicio.plusMonths(1), idUsuario, mes, anio);
+```
+
+No cambian la tabla, los índices ni la interfaz del DAO.
+
+### Resultado
+
+`EXPLAIN` de la tabla `gastos`, con 30.000 gastos:
+
+| | Antes | Después |
+|---|---|---|
+| Tipo de acceso (`type`) | `ref` | `range` |
+| Índice (`key`) | `id_categoria` | `idx_gastos_usuario_fecha` |
+| Filas estimadas (`rows`) | 6.080 **por categoría** | 378 en total |
+| Filas leídas (`EXPLAIN ANALYZE`) | unas 30.000 (4.286 × 7 categorías) | 378 |
+
+Tiempo de la consulta, mediana de 200 repeticiones tras calentamiento (3 ejecuciones; se muestra la mediana):
+
+| Gastos en la tabla | Antes | Después | Mejora |
+|---|---|---|---|
+| 60 | 0,61 ms | 0,63 ms | ninguna |
+| 1.200 | 1,12 ms | 0,44 ms | ×2,5 |
+| 6.000 | 4,19 ms | 0,39 ms | ×11 |
+| 30.000 | 20,0 ms | 0,83 ms | ×24 |
+
+Datos de prueba: gastos repartidos en 5 años, el 80 % de un mismo usuario, 7 categorías con presupuesto. **Con los pocos gastos que hay hoy no se nota**; la mejora es que el tiempo deja de depender del historial de todos los usuarios.
+
+### Por qué es mejor
+
+El coste depende de los gastos del mes consultado, y no de todos los guardados, sin índices nuevos ni cambios de diseño.
+
+### Comprobación
+
+- Las mediciones se hicieron sobre **tablas temporales** de la sesión, copia de la estructura y los índices reales, sin escribir en los datos de la aplicación.
+- Las dos consultas dan el mismo resultado en **62 meses** seguidos (incluidos cambios de año y febreros) con cada volumen de datos.
+- El programa de R1, que incluye gastos del primer y del último día del mes, y el de R3 (pantallas) dan una salida idéntica. Pasan las 85 pruebas unitarias.
+
+---
+
+## Notas para la siguiente
 
 **O3:** `EducacionService.corregirTest` llama a `abrirLeccion` dos veces (la segunda dentro de `preguntasDelTest`) y vuelve a cargar lecciones y progreso: 3 cargas de cada uno antes de la transacción. Contar las consultas con los DAO en memoria.
 
