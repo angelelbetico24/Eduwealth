@@ -27,6 +27,7 @@ class EducacionServiceTest {
     private static final int USUARIO = 1;
     private static final LocalDateTime AHORA = LocalDateTime.of(2026, 11, 23, 10, 0);
 
+    private DaosEnMemoria.Lecciones lecciones;
     private DaosEnMemoria.Progresos progresos;
     private DaosEnMemoria.Operaciones operaciones;
     private DaosEnMemoria.Preguntas preguntas;
@@ -34,7 +35,7 @@ class EducacionServiceTest {
 
     @BeforeEach
     void preparar() {
-        DaosEnMemoria.Lecciones lecciones = new DaosEnMemoria.Lecciones()
+        lecciones = new DaosEnMemoria.Lecciones()
                 .con(new Leccion(1, "Mercados", "Texto de la lección", Nivel.PRINCIPIANTE))
                 .con(new Leccion(2, "Interés compuesto", "Texto", Nivel.PRINCIPIANTE))
                 .con(new Leccion(3, "Diversificación", "Texto", Nivel.INTERMEDIO))
@@ -142,6 +143,17 @@ class EducacionServiceTest {
                 () -> servicio.corregirTest(USUARIO, 2, incompletas, AHORA));
         assertTrue(e.getMessage().contains("faltan 2"));
         assertTrue(progresos.todos.isEmpty());
+    }
+
+    @Test
+    void corregirUnTestConsultaCadaDatoUnaSolaVez() {
+        // Optimización O3: antes se cargaban 3 veces las lecciones y 3 el progreso
+        Map<Integer, Character> respuestas = respuestas(1, 10);
+        preguntas.consultas = 0; // la ha usado el método auxiliar
+
+        servicio.corregirTest(USUARIO, 1, respuestas, AHORA);
+
+        assertEquals(List.of(1, 1, 1), List.of(lecciones.consultas, progresos.consultas, preguntas.consultas));
     }
 
     @Test

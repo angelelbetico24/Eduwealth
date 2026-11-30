@@ -326,6 +326,7 @@ final class DaosEnMemoria {
 
     static final class Lecciones implements LeccionDAO {
         final List<Leccion> todas = new ArrayList<>();
+        int consultas;
 
         Lecciones con(Leccion l) {
             todas.add(l);
@@ -335,6 +336,7 @@ final class DaosEnMemoria {
         /** Mismo orden que la consulta real: por nivel y por identificador. */
         @Override
         public List<Leccion> listarTodas() {
+            consultas++;
             return todas.stream()
                     .sorted(Comparator.comparing(Leccion::getNivel).thenComparing(Leccion::getIdLeccion))
                     .toList();
@@ -361,6 +363,7 @@ final class DaosEnMemoria {
 
     static final class Preguntas implements PreguntaDAO {
         final List<Pregunta> todas = new ArrayList<>();
+        int consultas;
 
         Preguntas con(Pregunta p) {
             todas.add(p);
@@ -369,6 +372,7 @@ final class DaosEnMemoria {
 
         @Override
         public List<Pregunta> listarPorLeccion(int idLeccion) {
+            consultas++;
             return todas.stream().filter(p -> p.getIdLeccion() == idLeccion).toList();
         }
 
@@ -399,10 +403,12 @@ final class DaosEnMemoria {
 
     static final class Progresos implements ProgresoLeccionDAO {
         final List<ProgresoLeccion> todos = new ArrayList<>();
+        int consultas;
         private int siguienteId = 1;
 
         @Override
         public List<ProgresoLeccion> listarPorUsuario(int idUsuario) {
+            consultas++;
             return todos.stream().filter(p -> p.getIdUsuario() == idUsuario).toList();
         }
 

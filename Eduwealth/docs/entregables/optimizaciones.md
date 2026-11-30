@@ -5,8 +5,8 @@ Punto de partida (código «antes»): commit `f3918af`. Cada una se mide antes y
 | # | Optimización | Estado |
 |---|---|---|
 | O1 | Reutilizar conexiones MySQL | Hecha (`96340f2`) |
-| O2 | Resumen de presupuestos por rango de fechas | Hecha |
-| O3 | Corrección del test con menos consultas | Pendiente |
+| O2 | Resumen de presupuestos por rango de fechas | Hecha (`2deebb3`) |
+| O3 | Corrección del test con menos consultas | Hecha |
 
 ## O1 · Reutilizar las conexiones con MySQL (`PoolConexiones`)
 
@@ -145,8 +145,71 @@ El coste depende de los gastos del mes consultado, y no de todos los guardados, 
 
 ---
 
-## Notas para la siguiente
+## O3 · Corregir un test con menos consultas
 
-**O3:** `EducacionService.corregirTest` llama a `abrirLeccion` dos veces (la segunda dentro de `preguntasDelTest`) y vuelve a cargar lecciones y progreso: 3 cargas de cada uno antes de la transacción. Contar las consultas con los DAO en memoria.
+### Código inicial
 
-**Alternativas:** cargas repetidas de divisas y activos (ya se cargan una vez en `PanelService`). El resumen de presupuestos ya usaba una sola consulta en lugar de una por categoría: es una buena decisión inicial, pero no hay un antes y un después.
+En `EducacionService`:
+
+```java
+public ResultadoTest corregirTest(…) {
+    Leccion leccion = abrirLeccion(idUsuario, idLeccion);                      // lecciones y progreso
+    List<Pregunta> preguntas = preguntasDelTest(idUsuario, idLeccion);         // llama otra vez a abrirLeccion
+    …
+    List<Leccion> lecciones = listarLecciones();                               // lecciones, tercera vez
+    Set<Integer> aprobadasAntes = leccionesAprobadas(idUsuario);               // progreso, tercera vez
+```
+
+### Problema
+
+Al enviar un test se cargaban **3 veces todas las lecciones**, con su contenido completo, y **3 veces el progreso** del usuario, antes de guardar. Los métodos eran correctos por separado, pero cada uno volvía a pedir lo que ya se había consultado.
+
+### Propuesta de la IA
+
+Que la comprobación de acceso (RN-08) devuelva también los datos que ha consultado, en un *record* privado, y reutilizarlos en la corrección.
+
+**Alternativas descartadas:**
+- **Una caché de lecciones en el servicio:** evitaría más consultas, pero habría que invalidarla cuando el administrador las edita, y el progreso podría quedar anticuado.
+- **Quitar la segunda comprobación sin reutilizar los datos:** solo ahorra una de las dos repeticiones.
+- **Consultar solo la lección abierta:** RN-08 necesita todas para saber qué niveles están completos.
+
+### Cambios aplicados
+
+```java
+private record Acceso(Leccion leccion, List<Leccion> lecciones, Set<Integer> aprobadas) { }
+
+public ResultadoTest corregirTest(…) {
+    Acceso acceso = comprobarAcceso(idUsuario, idLeccion);   // lecciones y progreso, una vez
+    List<Pregunta> preguntas = cargarPreguntas(idLeccion);
+```
+
+`abrirLeccion` y `preguntasDelTest` conservan su firma y **siguen comprobando el acceso** cuando los llama la pantalla.
+
+### Resultado
+
+| Consultas antes de guardar | Antes | Después |
+|---|---|---|
+| Lecciones | 3 | 1 |
+| Progreso | 3 | 1 |
+| Preguntas | 1 | 1 |
+| **Total** | **7** | **3** |
+
+Tiempo de `corregirTest` contra MySQL local: de **2,4 ms** (6 ejecuciones, entre 2,2 y 2,6) a **1,6 ms** (3 ejecuciones, entre 1,5 y 1,6): un **34 % menos**. Cada ejecución es la mediana de 300 repeticiones tras calentamiento, con O1 y O2 ya aplicadas en ambos casos. Se repite el mismo test aprobado, así que no incluye la escritura de una nota nueva.
+
+Para el usuario la diferencia es imperceptible. Antes de O1, cada consulta evitada suponía además abrir una conexión. La ventaja crece con el número y el tamaño de las lecciones, o con un servidor remoto.
+
+### Por qué es mejor
+
+Menos de la mitad de las consultas, y toda la corrección se hace con los mismos datos: antes, si el administrador cambiaba una lección a mitad, cada paso podía ver una versión distinta. El nivel desbloqueado se sigue calculando con el progreso leído antes de guardar.
+
+### Comprobación
+
+- Prueba nueva que cuenta las consultas: con el código anterior fallaba (`[3, 3, 1]`) y ahora da `[1, 1, 1]`. Son 86 pruebas y todas pasan.
+- 14 casos contra MySQL con una cuenta temporal (suspenso, aprobado, mejor nota, nivel bloqueado, niveles desbloqueados, lección inexistente, respuestas sin contestar): resultado idéntico antes y después.
+- El programa de R3 (pantallas) da una salida idéntica.
+
+---
+
+## Otras decisiones de rendimiento
+
+- `PanelService` ya cargaba divisas y activos una sola vez, y el resumen de presupuestos ya usaba una consulta en lugar de una por categoría. Son decisiones iniciales, sin un antes y un después.

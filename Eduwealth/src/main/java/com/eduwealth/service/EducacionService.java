@@ -105,19 +105,32 @@ public class EducacionService {
 
     /** Lección para estudiar (CU-08 paso 2). Falla si no existe o está bloqueada (RN-08). */
     public Leccion abrirLeccion(int idUsuario, int idLeccion) {
+        return comprobarAcceso(idUsuario, idLeccion).leccion();
+    }
+
+    /** Lección accesible junto con los datos consultados para comprobarlo, para no volver a pedirlos. */
+    private record Acceso(Leccion leccion, List<Leccion> lecciones, Set<Integer> aprobadas) {
+    }
+
+    private Acceso comprobarAcceso(int idUsuario, int idLeccion) {
         List<Leccion> lecciones = listarLecciones();
+        Set<Integer> aprobadas = leccionesAprobadas(idUsuario);
         Leccion leccion = lecciones.stream().filter(l -> l.getIdLeccion() == idLeccion).findFirst()
                 .orElseThrow(() -> new ValidacionException("La lección ya no está disponible."));
-        if (!nivelesDesbloqueados(lecciones, leccionesAprobadas(idUsuario)).contains(leccion.getNivel())) {
+        if (!nivelesDesbloqueados(lecciones, aprobadas).contains(leccion.getNivel())) {
             throw new ValidacionException("Esta lección está bloqueada: aprueba antes todas las lecciones del nivel "
                     + nombreNivel(nivelAnterior(leccion.getNivel())) + ".");
         }
-        return leccion;
+        return new Acceso(leccion, lecciones, aprobadas);
     }
 
     /** Preguntas del test de una lección accesible (CU-08 paso 4). */
     public List<Pregunta> preguntasDelTest(int idUsuario, int idLeccion) {
-        abrirLeccion(idUsuario, idLeccion);
+        comprobarAcceso(idUsuario, idLeccion);
+        return cargarPreguntas(idLeccion);
+    }
+
+    private List<Pregunta> cargarPreguntas(int idLeccion) {
         List<Pregunta> preguntas = preguntaDAO.listarPorLeccion(idLeccion);
         if (preguntas.isEmpty()) {
             throw new ValidacionException("Esta lección todavía no tiene test.");
@@ -136,8 +149,8 @@ public class EducacionService {
      */
     public ResultadoTest corregirTest(int idUsuario, int idLeccion, Map<Integer, Character> respuestas,
                                      LocalDateTime ahora) {
-        Leccion leccion = abrirLeccion(idUsuario, idLeccion);
-        List<Pregunta> preguntas = preguntasDelTest(idUsuario, idLeccion);
+        Acceso acceso = comprobarAcceso(idUsuario, idLeccion);
+        List<Pregunta> preguntas = cargarPreguntas(idLeccion);
         long sinResponder = preguntas.stream().filter(p -> !respuestaValida(respuestas.get(p.getIdPregunta()))).count();
         if (sinResponder > 0) {
             throw new ValidacionException("Responde todas las preguntas antes de enviar el test (falta"
@@ -155,9 +168,6 @@ public class EducacionService {
         BigDecimal nota = BigDecimal.valueOf(aciertos * 100L)
                 .divide(BigDecimal.valueOf(preguntas.size()), 2, RoundingMode.HALF_UP);
         boolean aprobado = nota.compareTo(NOTA_APROBADO) >= 0;
-
-        List<Leccion> lecciones = listarLecciones();
-        Set<Integer> aprobadasAntes = leccionesAprobadas(idUsuario);
 
         BigDecimal mejorNota;
         boolean nuevaMejor;
@@ -187,14 +197,15 @@ public class EducacionService {
         }
 
         Nivel desbloqueado = null;
+        Set<Integer> aprobadasAntes = acceso.aprobadas();
         if (aprobado && !aprobadasAntes.contains(idLeccion)) {
             Set<Integer> aprobadasDespues = new HashSet<>(aprobadasAntes);
             aprobadasDespues.add(idLeccion);
-            Set<Nivel> nuevos = nivelesDesbloqueados(lecciones, aprobadasDespues);
-            nuevos.removeAll(nivelesDesbloqueados(lecciones, aprobadasAntes));
+            Set<Nivel> nuevos = nivelesDesbloqueados(acceso.lecciones(), aprobadasDespues);
+            nuevos.removeAll(nivelesDesbloqueados(acceso.lecciones(), aprobadasAntes));
             desbloqueado = nuevos.stream().findFirst().orElse(null);
         }
-        return new ResultadoTest(leccion, aciertos, preguntas.size(), nota, aprobado, mejorNota, nuevaMejor,
+        return new ResultadoTest(acceso.leccion(), aciertos, preguntas.size(), nota, aprobado, mejorNota, nuevaMejor,
                 desbloqueado, correcciones);
     }
 
