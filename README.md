@@ -10,7 +10,7 @@ Aplicación de escritorio de **educación financiera**. Permite aprender a inver
 |---|---|
 | **Registro e inicio de sesión** | Crear una cuenta (contraseña cifrada con BCrypt) con una divisa base y 10.000 de saldo virtual. Hay dos roles: usuario y administrador. |
 | **Panel principal** | Resumen del patrimonio virtual, la rentabilidad, el estado del presupuesto del mes y el progreso educativo. |
-| **Simulador de inversiones** | Catálogo de acciones, ETF y criptomonedas con búsqueda y filtros. Compra y venta al precio actual con validación de saldo y de títulos, cartera con precio medio y P&L, e historial de operaciones. Los precios se mueven solos un poco cada día. |
+| **Simulador de inversiones** | Catálogo de acciones, ETF, fondos y criptomonedas con búsqueda y filtros. Compra y venta al precio actual con validación de saldo y de títulos, cartera con precio medio y P&L, e historial de operaciones. Los precios se mueven solos un poco cada día. |
 | **Multidivisa** | Cada usuario elige su divisa base (EUR, USD o GBP) y los importes se convierten automáticamente. |
 | **Presupuestos** | Límites de gasto por categoría y mes, registro de gastos y alertas al llegar al 80 % y al 100 % del límite. |
 | **Educación** | Ruta de 6 lecciones en tres niveles, cada una con un test (se aprueba con un 70 %). Un nivel se desbloquea al completar el anterior, y un medidor indica la preparación para invertir con dinero real. |
@@ -103,7 +103,7 @@ Si no conecta, este programa comprueba la conexión y las tablas por consola, si
 | Usuario | `demo@eduwealth.com` | `demo1234` |
 | Administrador | `admin@eduwealth.com` | `admin1234` |
 
-El usuario demo ya tiene operaciones, presupuestos del mes en curso y progreso en las lecciones. También puedes registrar una cuenta nueva desde la pantalla de inicio.
+El usuario demo tiene presupuestos y gastos del mes en que se ejecuta el script; el simulador y las lecciones empiezan sin operaciones ni progreso. También puedes registrar una cuenta nueva desde la pantalla de inicio.
 
 ## Pruebas
 
