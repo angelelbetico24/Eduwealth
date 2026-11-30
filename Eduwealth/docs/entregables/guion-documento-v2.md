@@ -12,9 +12,9 @@ Base: PDF v1.0 (no está en el repositorio) y `docs/cambios/cambios-v1.1.md`.
 | Arquitectura en 3 capas y transacciones | `analisis-diseno.md`, C-25 | Escrito |
 | Tecnologías | C-21 y README | Escrito |
 | Pruebas (unitarias y en pantalla) | `src/test` | Por redactar |
-| Refactorizaciones | `entregables/refactorizaciones.md` | Pendiente |
+| Refactorizaciones | `entregables/refactorizaciones.md` | R1 escrita; faltan R2 y R3 |
 | Optimizaciones | `entregables/optimizaciones.md` | Pendiente |
-| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-22; faltan R y O |
+| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-23; faltan R2, R3 y O1-O3 |
 | Capturas, portada y valoración personal | Autor | Pendiente |
 
 **Limitación conocida:** el precio de una orden se lee al confirmarla; si entre la vista previa y la confirmación se mueve el mercado, se aplica el nuevo (coherente con C-15).

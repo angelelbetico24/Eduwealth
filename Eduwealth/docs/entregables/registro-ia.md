@@ -29,5 +29,6 @@ La IA ha escrito la mayor parte del código a petición del autor, módulo a mó
 | 20 | Pruebas en la aplicación | Claude Code | Probar lo que solo cubrían los test | Dos fallos corregidos: mensaje de «mejor nota» al suspender y desplazamiento de la página. **Aceptada** | `facac43` |
 | 21 | Revisión de errores | Claude Code | Corregir antes de refactorizar | Tres errores en código generado por la propia IA: `1.000` se leía como 1, restos de posición imposibles de vender y un `NullPointerException`. Corregidos con pruebas de regresión. **Aceptada** | `5d8844e` |
 | 22 | README | Claude Code | Instrucciones para ejecutar | La primera versión afirmaba, sin comprobarlo, que el usuario demo traía operaciones y progreso. La IA lo detectó al contrastarlo con el script. **Corregida** | `eaa532f`, `f3918af` |
+| 23 | Refactorización R1 | Claude Code | Eliminar el código JDBC repetido en los 12 DAO | Clase `BaseDAOJdbc`. La IA avisó de que las pruebas unitarias no cubrían ese código y lo comparó contra MySQL antes y después (salida idéntica). Se descartó usar un ORM. **Aplicada**; detalle en `refactorizaciones.md` | `refactor(dao)` |
 
-Las refactorizaciones y optimizaciones se añaden al terminar cada una.
+Las siguientes refactorizaciones y las optimizaciones se añaden al terminar cada una.
