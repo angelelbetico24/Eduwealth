@@ -129,9 +129,11 @@ Eduwealth/                         repositorio
     │   │   └── cambios-v1.1.md    revisión del diseño: cada cambio con su problema y su solución
     │   ├── modelo-datos/
     │   │   ├── script-base-datos.sql   esquema completo con datos de prueba
-    │   │   ├── esquema-er.png
+    │   │   ├── esquema-er.png          diagrama entidad-relación (v1.0/ conserva el anterior)
     │   │   └── migraciones/            cambios de esquema sobre una base ya creada
-    │   ├── arquitectura-clases/   diagrama UML de clases
+    │   ├── arquitectura-clases/   diagramas UML: modelo, servicios y acceso a datos
+    │   ├── diagramas/             casos de uso, arquitectura y programa que genera los diagramas
+    │   ├── entregables/           refactorizaciones, optimizaciones y registro de uso de IA
     │   └── prototipos-figma/      enlace a los prototipos
     └── src/
         ├── main/java/com/eduwealth/
@@ -151,7 +153,7 @@ Eduwealth/                         repositorio
 
 ## Documentación
 
-El diseño parte del *Documento de Análisis y Diseño v1.0*. Los errores encontrados al implementarlo y las decisiones tomadas para corregirlos (C-01 a C-29) están en [`docs/cambios/cambios-v1.1.md`](Eduwealth/docs/cambios/cambios-v1.1.md), y son la base de la versión 2 del documento.
+El diseño parte del *Documento de Análisis y Diseño v1.0*. Los errores encontrados al implementarlo y las decisiones tomadas para corregirlos (C-01 a C-30) están en [`docs/cambios/cambios-v1.1.md`](Eduwealth/docs/cambios/cambios-v1.1.md), y son la base de la versión 2 del documento.
 
 ## Licencia
 

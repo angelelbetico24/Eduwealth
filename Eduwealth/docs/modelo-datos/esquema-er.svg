@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1010" viewBox="0 0 1640 1010" font-family="Segoe UI, Arial, sans-serif"><defs><marker id="abierta" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1 L10 5 L1 9" fill="none" stroke="#475569" stroke-width="1.5"/></marker><marker id="herencia" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto"><path d="M1 1 L14 7 L1 13 Z" fill="#fff" stroke="#475569" stroke-width="1.3"/></marker></defs><rect width="1640" height="1010" fill="#ffffff"/>
+<text x="820.0" y="32" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#0f172a">Modelo entidad-relación de EduWealth (v2) · 12 tablas</text>
+<rect x="40" y="70" width="280" height="166" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M40 100 V74 Q40 70 44 70 H316 Q320 70 320 74 V100 Z" fill="#0f172a"/>
+<text x="180.0" y="91" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">divisas</text>
+<text x="49" y="118" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_divisa</text>
+<text x="311" y="118" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="40" y1="128" x2="320" y2="128" stroke="#0f172a"/>
+<text x="49" y="146" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">codigo</text>
+<text x="311" y="146" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(5) · único</text>
+<text x="49" y="166" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">nombre</text>
+<text x="311" y="166" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(50)</text>
+<text x="49" y="186" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">simbolo</text>
+<text x="311" y="186" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(5)</text>
+<text x="49" y="206" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">tipo_cambio_base</text>
+<text x="311" y="206" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(12,4)</text>
+<text x="49" y="226" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">fecha_actualizacion</text>
+<text x="311" y="226" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DATETIME</text>
+<rect x="40" y="400" width="280" height="186" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M40 430 V404 Q40 400 44 400 H316 Q320 400 320 404 V430 Z" fill="#0f172a"/>
+<text x="180.0" y="421" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">activos</text>
+<text x="49" y="448" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_activo</text>
+<text x="311" y="448" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="40" y1="458" x2="320" y2="458" stroke="#0f172a"/>
+<text x="49" y="476" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">ticker</text>
+<text x="311" y="476" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(10) · único</text>
+<text x="49" y="496" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">nombre</text>
+<text x="311" y="496" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(100)</text>
+<text x="49" y="516" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">tipo_activo</text>
+<text x="311" y="516" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">ENUM</text>
+<text x="49" y="536" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">precio_actual</text>
+<text x="311" y="536" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(15,4)</text>
+<text x="49" y="556" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_divisa</text>
+<text x="311" y="556" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="49" y="576" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">fecha_actualizacion</text>
+<text x="311" y="576" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DATETIME</text>
+<rect x="40" y="690" width="280" height="226" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M40 720 V694 Q40 690 44 690 H316 Q320 690 320 694 V720 Z" fill="#0f172a"/>
+<text x="180.0" y="711" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">brokers</text>
+<text x="49" y="738" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_broker</text>
+<text x="311" y="738" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="40" y1="748" x2="320" y2="748" stroke="#0f172a"/>
+<text x="49" y="766" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">nombre</text>
+<text x="311" y="766" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(100)</text>
+<text x="49" y="786" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">descripcion</text>
+<text x="311" y="786" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">TEXT</text>
+<text x="49" y="806" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">comisiones_info</text>
+<text x="311" y="806" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(255)</text>
+<text x="49" y="826" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">comision_minima</text>
+<text x="311" y="826" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(6,2)</text>
+<text x="49" y="846" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">tipos_activo</text>
+<text x="311" y="846" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">SET</text>
+<text x="49" y="866" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">nivel_recomendado</text>
+<text x="311" y="866" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">ENUM</text>
+<text x="49" y="886" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">regulacion</text>
+<text x="311" y="886" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(100)</text>
+<text x="49" y="906" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">url_referido</text>
+<text x="311" y="906" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(255)</text>
+<rect x="460" y="70" width="280" height="226" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M460 100 V74 Q460 70 464 70 H736 Q740 70 740 74 V100 Z" fill="#0f172a"/>
+<text x="600.0" y="91" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">usuarios</text>
+<text x="469" y="118" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_usuario</text>
+<text x="731" y="118" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="460" y1="128" x2="740" y2="128" stroke="#0f172a"/>
+<text x="469" y="146" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">nombre</text>
+<text x="731" y="146" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(100)</text>
+<text x="469" y="166" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">email</text>
+<text x="731" y="166" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(100) · único</text>
+<text x="469" y="186" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">password_hash</text>
+<text x="731" y="186" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(255)</text>
+<text x="469" y="206" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">rol</text>
+<text x="731" y="206" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">ENUM</text>
+<text x="469" y="226" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">saldo_ficticio</text>
+<text x="731" y="226" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(15,2)</text>
+<text x="469" y="246" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">capital_inicial</text>
+<text x="731" y="246" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(15,2)</text>
+<text x="469" y="266" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_divisa_base</text>
+<text x="731" y="266" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="469" y="286" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">fecha_registro</text>
+<text x="731" y="286" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DATETIME</text>
+<rect x="460" y="400" width="280" height="206" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M460 430 V404 Q460 400 464 400 H736 Q740 400 740 404 V430 Z" fill="#0f172a"/>
+<text x="600.0" y="421" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">operaciones_simuladas</text>
+<text x="469" y="448" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_operacion</text>
+<text x="731" y="448" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="460" y1="458" x2="740" y2="458" stroke="#0f172a"/>
+<text x="469" y="476" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_usuario</text>
+<text x="731" y="476" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="469" y="496" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_activo</text>
+<text x="731" y="496" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="469" y="516" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">tipo_operacion</text>
+<text x="731" y="516" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">ENUM</text>
+<text x="469" y="536" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">cantidad</text>
+<text x="731" y="536" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(12,4)</text>
+<text x="469" y="556" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">precio_unitario</text>
+<text x="731" y="556" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(15,4)</text>
+<text x="469" y="576" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">pnl_realizado</text>
+<text x="731" y="576" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(15,4)</text>
+<text x="469" y="596" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">fecha_hora</text>
+<text x="731" y="596" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DATETIME</text>
+<rect x="460" y="700" width="280" height="146" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M460 730 V704 Q460 700 464 700 H736 Q740 700 740 704 V730 Z" fill="#0f172a"/>
+<text x="600.0" y="721" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">posiciones_cartera</text>
+<text x="469" y="748" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_posicion</text>
+<text x="731" y="748" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="460" y1="758" x2="740" y2="758" stroke="#0f172a"/>
+<text x="469" y="776" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_usuario</text>
+<text x="731" y="776" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="469" y="796" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_activo</text>
+<text x="731" y="796" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="469" y="816" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">cantidad_titulos</text>
+<text x="731" y="816" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(12,4)</text>
+<text x="469" y="836" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">precio_medio_compra</text>
+<text x="731" y="836" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(15,4)</text>
+<rect x="900" y="70" width="280" height="166" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M900 100 V74 Q900 70 904 70 H1176 Q1180 70 1180 74 V100 Z" fill="#0f172a"/>
+<text x="1040.0" y="91" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">progresos_lecciones</text>
+<text x="909" y="118" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_progreso</text>
+<text x="1171" y="118" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="900" y1="128" x2="1180" y2="128" stroke="#0f172a"/>
+<text x="909" y="146" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_usuario</text>
+<text x="1171" y="146" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="909" y="166" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_leccion</text>
+<text x="1171" y="166" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="909" y="186" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">completada</text>
+<text x="1171" y="186" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">BOOLEAN</text>
+<text x="909" y="206" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">nota_test</text>
+<text x="1171" y="206" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(5,2)</text>
+<text x="909" y="226" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">fecha_completado</text>
+<text x="1171" y="226" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DATETIME</text>
+<rect x="900" y="320" width="280" height="166" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M900 350 V324 Q900 320 904 320 H1176 Q1180 320 1180 324 V350 Z" fill="#0f172a"/>
+<text x="1040.0" y="341" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">presupuestos</text>
+<text x="909" y="368" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_presupuesto</text>
+<text x="1171" y="368" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="900" y1="378" x2="1180" y2="378" stroke="#0f172a"/>
+<text x="909" y="396" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_usuario</text>
+<text x="1171" y="396" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="909" y="416" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_categoria</text>
+<text x="1171" y="416" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="909" y="436" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">monto_limite</text>
+<text x="1171" y="436" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(12,2)</text>
+<text x="909" y="456" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">mes</text>
+<text x="1171" y="456" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="909" y="476" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">anio</text>
+<text x="1171" y="476" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<rect x="900" y="570" width="280" height="166" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M900 600 V574 Q900 570 904 570 H1176 Q1180 570 1180 574 V600 Z" fill="#0f172a"/>
+<text x="1040.0" y="591" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">gastos</text>
+<text x="909" y="618" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_gasto</text>
+<text x="1171" y="618" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="900" y1="628" x2="1180" y2="628" stroke="#0f172a"/>
+<text x="909" y="646" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_usuario</text>
+<text x="1171" y="646" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="909" y="666" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_categoria</text>
+<text x="1171" y="666" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="909" y="686" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">monto</text>
+<text x="1171" y="686" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DECIMAL(12,2)</text>
+<text x="909" y="706" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">fecha</text>
+<text x="1171" y="706" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">DATE</text>
+<text x="909" y="726" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">concepto</text>
+<text x="1171" y="726" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(150)</text>
+<rect x="1320" y="70" width="280" height="126" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M1320 100 V74 Q1320 70 1324 70 H1596 Q1600 70 1600 74 V100 Z" fill="#0f172a"/>
+<text x="1460.0" y="91" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">lecciones</text>
+<text x="1329" y="118" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_leccion</text>
+<text x="1591" y="118" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="1320" y1="128" x2="1600" y2="128" stroke="#0f172a"/>
+<text x="1329" y="146" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">titulo</text>
+<text x="1591" y="146" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(150)</text>
+<text x="1329" y="166" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">contenido</text>
+<text x="1591" y="166" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">TEXT</text>
+<text x="1329" y="186" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">nivel</text>
+<text x="1591" y="186" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">ENUM</text>
+<rect x="1320" y="260" width="280" height="206" rx="4" fill="#f8fafc" stroke="#15803d" stroke-width="1.5"/>
+<path d="M1320 290 V264 Q1320 260 1324 260 H1596 Q1600 260 1600 264 V290 Z" fill="#15803d"/>
+<text x="1460.0" y="281" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">preguntas</text>
+<text x="1329" y="308" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_pregunta</text>
+<text x="1591" y="308" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="1320" y1="318" x2="1600" y2="318" stroke="#15803d"/>
+<text x="1329" y="336" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">FK  id_leccion</text>
+<text x="1591" y="336" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<text x="1329" y="356" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">enunciado</text>
+<text x="1591" y="356" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(255)</text>
+<text x="1329" y="376" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">opcion_a</text>
+<text x="1591" y="376" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(150)</text>
+<text x="1329" y="396" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">opcion_b</text>
+<text x="1591" y="396" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(150)</text>
+<text x="1329" y="416" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">opcion_c</text>
+<text x="1591" y="416" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(150)</text>
+<text x="1329" y="436" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">opcion_d</text>
+<text x="1591" y="436" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(150)</text>
+<text x="1329" y="456" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">respuesta_correcta</text>
+<text x="1591" y="456" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">CHAR(1)</text>
+<rect x="1320" y="590" width="280" height="106" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M1320 620 V594 Q1320 590 1324 590 H1596 Q1600 590 1600 594 V620 Z" fill="#0f172a"/>
+<text x="1460.0" y="611" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">categorias_gastos</text>
+<text x="1329" y="638" font-size="13" font-weight="bold" font-style="normal" text-anchor="start" fill="#1e293b">PK  id_categoria</text>
+<text x="1591" y="638" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">INT</text>
+<line x1="1320" y1="648" x2="1600" y2="648" stroke="#0f172a"/>
+<text x="1329" y="666" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">nombre</text>
+<text x="1591" y="666" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(50) · único</text>
+<text x="1329" y="686" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">descripcion</text>
+<text x="1591" y="686" font-size="11" font-weight="normal" font-style="normal" text-anchor="end" fill="#475569">VARCHAR(255)</text>
+<path d="M320 130 L460 130" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M328 123 L328 137" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M333 123 L333 137" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M446 130 L460 122" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M446 130 L460 138" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="441" cy="130" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M180 236 L180 400" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M173 244 L187 244" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M173 249 L187 249" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M180 386 L172 400" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M180 386 L188 400" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="180" cy="381" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M320 470 L460 470" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M328 463 L328 477" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M333 463 L333 477" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M446 470 L460 462" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M446 470 L460 478" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="441" cy="470" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M320 560 L390 560 L390 760 L460 760" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M328 553 L328 567" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M333 553 L333 567" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M446 760 L460 752" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M446 760 L460 768" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="441" cy="760" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M600 296 L600 400" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M593 304 L607 304" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M593 309 L607 309" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M600 386 L592 400" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M600 386 L608 400" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="600" cy="381" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M740 120 L900 120" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M748 113 L748 127" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M753 113 L753 127" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M886 120 L900 112" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M886 120 L900 128" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="881" cy="120" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M740 170 L850 170 L850 400 L900 400" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M748 163 L748 177" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M753 163 L753 177" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M886 400 L900 392" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M886 400 L900 408" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="881" cy="400" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M740 215 L815 215 L815 650 L900 650" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M748 208 L748 222" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M753 208 L753 222" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M886 650 L900 642" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M886 650 L900 658" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="881" cy="650" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M740 260 L780 260 L780 770 L740 770" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M748 253 L748 267" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M753 253 L753 267" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M754 770 L740 762" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M754 770 L740 778" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="759" cy="770" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M1320 120 L1180 120" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1312 113 L1312 127" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1307 113 L1307 127" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1194 120 L1180 112" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1194 120 L1180 128" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="1199" cy="120" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M1460 196 L1460 260" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1453 204 L1467 204" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1453 209 L1467 209" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1460 246 L1452 260" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1460 246 L1468 260" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="1460" cy="241" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M1320 625 L1250 625 L1250 400 L1180 400" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1312 618 L1312 632" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1307 618 L1307 632" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1194 400 L1180 392" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1194 400 L1180 408" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="1199" cy="400" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<path d="M1320 660 L1180 660" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1312 653 L1312 667" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1307 653 L1307 667" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1194 660 L1180 652" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M1194 660 L1180 668" fill="none" stroke="#475569" stroke-width="1.5"/>
+<circle cx="1199" cy="660" r="5" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<text x="40" y="965" font-size="12" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">Únicas compuestas: posiciones_cartera (id_usuario, id_activo)  ·  progresos_lecciones (id_usuario, id_leccion)  ·  presupuestos (id_usuario, id_categoria, mes, anio)</text>
+<text x="40" y="990" font-size="12" font-weight="normal" font-style="normal" text-anchor="start" fill="#475569">PK: clave primaria · FK: clave ajena · doble barra: uno · pata de gallo con círculo: cero o muchos. En verde, la tabla nueva respecto a la v1.0 (C-01).</text></svg>

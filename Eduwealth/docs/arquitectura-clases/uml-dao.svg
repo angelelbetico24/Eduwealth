@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="905" viewBox="0 0 1560 905" font-family="Segoe UI, Arial, sans-serif"><defs><marker id="abierta" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1 L10 5 L1 9" fill="none" stroke="#475569" stroke-width="1.5"/></marker><marker id="herencia" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto"><path d="M1 1 L14 7 L1 13 Z" fill="#fff" stroke="#475569" stroke-width="1.3"/></marker></defs><rect width="1560" height="905" fill="#ffffff"/>
+<text x="780.0" y="32" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#0f172a">Diagrama de clases · Acceso a datos (com.eduwealth.dao y dao.jdbc)</text>
+<rect x="40" y="70" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 114 V74 Q40 70 44 70 H286 Q290 70 290 74 V114 Z" fill="#7c3aed"/>
+<text x="165.0" y="85" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="105" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">ActivoDAO</text>
+<rect x="420" y="70" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 100 V74 Q420 70 424 70 H696 Q700 70 700 74 V100 Z" fill="#6d28d9"/>
+<text x="560.0" y="91" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">ActivoDAOJdbc</text>
+<path d="M420 92 L291 92" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 92 L760 92" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="132" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 176 V136 Q40 132 44 132 H286 Q290 132 290 136 V176 Z" fill="#7c3aed"/>
+<text x="165.0" y="147" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="167" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">BrokerDAO</text>
+<rect x="420" y="132" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 162 V136 Q420 132 424 132 H696 Q700 132 700 136 V162 Z" fill="#6d28d9"/>
+<text x="560.0" y="153" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">BrokerDAOJdbc</text>
+<path d="M420 154 L291 154" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 154 L760 154" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="194" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 238 V198 Q40 194 44 194 H286 Q290 194 290 198 V238 Z" fill="#7c3aed"/>
+<text x="165.0" y="209" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="229" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">CategoriaGastoDAO</text>
+<rect x="420" y="194" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 224 V198 Q420 194 424 194 H696 Q700 194 700 198 V224 Z" fill="#6d28d9"/>
+<text x="560.0" y="215" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">CategoriaGastoDAOJdbc</text>
+<path d="M420 216 L291 216" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 216 L760 216" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="256" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 300 V260 Q40 256 44 256 H286 Q290 256 290 260 V300 Z" fill="#7c3aed"/>
+<text x="165.0" y="271" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="291" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">DivisaDAO</text>
+<rect x="420" y="256" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 286 V260 Q420 256 424 256 H696 Q700 256 700 260 V286 Z" fill="#6d28d9"/>
+<text x="560.0" y="277" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">DivisaDAOJdbc</text>
+<path d="M420 278 L291 278" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 278 L760 278" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="318" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 362 V322 Q40 318 44 318 H286 Q290 318 290 322 V362 Z" fill="#7c3aed"/>
+<text x="165.0" y="333" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="353" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">GastoDAO</text>
+<rect x="420" y="318" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 348 V322 Q420 318 424 318 H696 Q700 318 700 322 V348 Z" fill="#6d28d9"/>
+<text x="560.0" y="339" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">GastoDAOJdbc</text>
+<path d="M420 340 L291 340" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 340 L760 340" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="380" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 424 V384 Q40 380 44 380 H286 Q290 380 290 384 V424 Z" fill="#7c3aed"/>
+<text x="165.0" y="395" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="415" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">LeccionDAO</text>
+<rect x="420" y="380" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 410 V384 Q420 380 424 380 H696 Q700 380 700 384 V410 Z" fill="#6d28d9"/>
+<text x="560.0" y="401" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">LeccionDAOJdbc</text>
+<path d="M420 402 L291 402" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 402 L760 402" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="442" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 486 V446 Q40 442 44 442 H286 Q290 442 290 446 V486 Z" fill="#7c3aed"/>
+<text x="165.0" y="457" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="477" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">OperacionSimuladaDAO</text>
+<rect x="420" y="442" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 472 V446 Q420 442 424 442 H696 Q700 442 700 446 V472 Z" fill="#6d28d9"/>
+<text x="560.0" y="463" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">OperacionSimuladaDAOJdbc</text>
+<path d="M420 464 L291 464" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 464 L760 464" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="504" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 548 V508 Q40 504 44 504 H286 Q290 504 290 508 V548 Z" fill="#7c3aed"/>
+<text x="165.0" y="519" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="539" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">PosicionCarteraDAO</text>
+<rect x="420" y="504" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 534 V508 Q420 504 424 504 H696 Q700 504 700 508 V534 Z" fill="#6d28d9"/>
+<text x="560.0" y="525" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">PosicionCarteraDAOJdbc</text>
+<path d="M420 526 L291 526" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 526 L760 526" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="566" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 610 V570 Q40 566 44 566 H286 Q290 566 290 570 V610 Z" fill="#7c3aed"/>
+<text x="165.0" y="581" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="601" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">PreguntaDAO</text>
+<rect x="420" y="566" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 596 V570 Q420 566 424 566 H696 Q700 566 700 570 V596 Z" fill="#6d28d9"/>
+<text x="560.0" y="587" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">PreguntaDAOJdbc</text>
+<path d="M420 588 L291 588" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 588 L760 588" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="628" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 672 V632 Q40 628 44 628 H286 Q290 628 290 632 V672 Z" fill="#7c3aed"/>
+<text x="165.0" y="643" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="663" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">PresupuestoDAO</text>
+<rect x="420" y="628" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 658 V632 Q420 628 424 628 H696 Q700 628 700 632 V658 Z" fill="#6d28d9"/>
+<text x="560.0" y="649" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">PresupuestoDAOJdbc</text>
+<path d="M420 650 L291 650" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 650 L760 650" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="690" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 734 V694 Q40 690 44 690 H286 Q290 690 290 694 V734 Z" fill="#7c3aed"/>
+<text x="165.0" y="705" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="725" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">ProgresoLeccionDAO</text>
+<rect x="420" y="690" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 720 V694 Q420 690 424 690 H696 Q700 690 700 694 V720 Z" fill="#6d28d9"/>
+<text x="560.0" y="711" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">ProgresoLeccionDAOJdbc</text>
+<path d="M420 712 L291 712" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 712 L760 712" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="752" width="250" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M40 796 V756 Q40 752 44 752 H286 Q290 752 290 756 V796 Z" fill="#7c3aed"/>
+<text x="165.0" y="767" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="165.0" y="787" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">UsuarioDAO</text>
+<rect x="420" y="752" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M420 782 V756 Q420 752 424 752 H696 Q700 752 700 756 V782 Z" fill="#6d28d9"/>
+<text x="560.0" y="773" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">UsuarioDAOJdbc</text>
+<path d="M420 774 L291 774" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M700 774 L760 774" fill="none" stroke="#475569" stroke-width="1.5"/>
+<rect x="850" y="280" width="660" height="280" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M850 324 V284 Q850 280 854 280 H1506 Q1510 280 1510 284 V324 Z" fill="#6d28d9"/>
+<text x="1180.0" y="295" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«abstract»</text>
+<text x="1180.0" y="315" font-size="14" font-weight="bold" font-style="italic" text-anchor="middle" fill="#ffffff">BaseDAOJdbc</text>
+<text x="859" y="342" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-conConexion(mensajeError, trabajo): T</text>
+<text x="859" y="362" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-enTransaccion(tx, mensajeError, trabajo): T</text>
+<line x1="850" y1="372" x2="1510" y2="372" stroke="#6d28d9"/>
+<text x="859" y="390" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">#listar(mensajeError, sql, mapeador, parametros): List&lt;T&gt;</text>
+<text x="859" y="410" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">#listar(tx, mensajeError, sql, mapeador, parametros): List&lt;T&gt;</text>
+<text x="859" y="430" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">#buscarUno(mensajeError, sql, mapeador, parametros): Optional&lt;T&gt;</text>
+<text x="859" y="450" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">#buscarUno(tx, mensajeError, sql, mapeador, parametros): Optional&lt;T&gt;</text>
+<text x="859" y="470" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">#actualizarFilas(mensajeError, sql, parametros): int</text>
+<text x="859" y="490" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">#actualizarFilas(tx, mensajeError, sql, parametros): int</text>
+<text x="859" y="510" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">#insertarFila(mensajeError, sql, parametros): int</text>
+<text x="859" y="530" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">#insertarFila(tx, mensajeError, sql, parametros): int</text>
+<text x="859" y="550" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">#fechaHora(rs, columna): LocalDateTime</text>
+<path d="M760 92 L760 774" fill="none" stroke="#475569" stroke-width="1.5"/>
+<path d="M760 360 L849 360" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#herencia)"/>
+<rect x="850" y="620" width="300" height="78" rx="4" fill="#f8fafc" stroke="#b45309" stroke-width="1.5"/>
+<path d="M850 650 V624 Q850 620 854 620 H1146 Q1150 620 1150 624 V650 Z" fill="#b45309"/>
+<text x="1000.0" y="641" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">ConexionBD</text>
+<text x="859" y="668" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+obtenerConexion(): Connection</text>
+<text x="859" y="688" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+cerrarLibres()</text>
+<rect x="1230" y="620" width="280" height="78" rx="4" fill="#f8fafc" stroke="#b45309" stroke-width="1.5"/>
+<path d="M1230 650 V624 Q1230 620 1234 620 H1506 Q1510 620 1510 624 V650 Z" fill="#b45309"/>
+<text x="1370.0" y="641" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">PoolConexiones</text>
+<text x="1239" y="668" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">~obtener(): Connection</text>
+<text x="1239" y="688" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">~cerrarLibres()</text>
+<path d="M1000 560 L1000 619" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<path d="M1150 660 L1229 660" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="850" y="70" width="290" height="72" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M850 114 V74 Q850 70 854 70 H1136 Q1140 70 1140 74 V114 Z" fill="#7c3aed"/>
+<text x="995.0" y="85" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="995.0" y="105" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">GestorTransacciones</text>
+<text x="859" y="132" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+iniciar(): Transaccion</text>
+<rect x="1230" y="70" width="280" height="92" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M1230 114 V74 Q1230 70 1234 70 H1506 Q1510 70 1510 74 V114 Z" fill="#7c3aed"/>
+<text x="1370.0" y="85" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«interface»</text>
+<text x="1370.0" y="105" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">Transaccion</text>
+<text x="1239" y="132" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+confirmar()</text>
+<text x="1239" y="152" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+close()</text>
+<path d="M1140 115 L1229 115" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="850" y="195" width="290" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M850 225 V199 Q850 195 854 195 H1136 Q1140 195 1140 199 V225 Z" fill="#6d28d9"/>
+<text x="995.0" y="216" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">GestorTransaccionesJdbc</text>
+<rect x="1230" y="195" width="280" height="30" rx="4" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.5"/>
+<path d="M1230 225 V199 Q1230 195 1234 195 H1506 Q1510 195 1510 199 V225 Z" fill="#6d28d9"/>
+<text x="1370.0" y="216" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">TransaccionJdbc</text>
+<path d="M995 195 L995 143" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M1370 195 L1370 163" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#herencia)"/>
+<path d="M1140 210 L1229 210" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="850" y="790" width="300" height="44" rx="4" fill="#f8fafc" stroke="#b45309" stroke-width="1.5"/>
+<path d="M850 834 V794 Q850 790 854 790 H1146 Q1150 790 1150 794 V834 Z" fill="#b45309"/>
+<text x="1000.0" y="805" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«exception»</text>
+<text x="1000.0" y="825" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">DataAccessException</text>
+<rect x="1230" y="790" width="280" height="44" rx="4" fill="#f8fafc" stroke="#b45309" stroke-width="1.5"/>
+<path d="M1230 834 V794 Q1230 790 1234 790 H1506 Q1510 790 1510 794 V834 Z" fill="#b45309"/>
+<text x="1370.0" y="805" font-size="11" font-weight="normal" font-style="normal" text-anchor="middle" fill="#ffffff">«exception»</text>
+<text x="1370.0" y="825" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">RegistroDuplicadoException</text>
+<path d="M1230 812 L1151 812" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#herencia)"/>
+<text x="40" y="845" font-size="12" font-weight="normal" font-style="normal" text-anchor="start" fill="#475569">Triángulo con línea discontinua: implementa · triángulo con línea continua: hereda · flecha discontinua: usa.</text>
+<text x="40" y="865" font-size="12" font-weight="normal" font-style="normal" text-anchor="start" fill="#475569">Los servicios solo conocen las interfaces (6.11.2). BaseDAOJdbc procede de la refactorización R1 y PoolConexiones de la optimización O1.</text>
+<text x="40" y="885" font-size="12" font-weight="normal" font-style="normal" text-anchor="start" fill="#475569">GestorTransaccionesJdbc también obtiene su conexión de ConexionBD.</text></svg>

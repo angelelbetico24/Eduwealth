@@ -38,6 +38,7 @@ Este apartado recoge **qué se cambia, por qué y cuál es la solución adoptada
 | C-16 | Caso de uso | Umbrales sin huecos y pasos numerados | CU-11 |
 | C-17 | Requisito | RF-16 pasa a «Registro de gastos», sin «cuentas» | RF-16 |
 | C-18 | Diagrama UML | Corrección del diagrama de clases | 6.12 |
+| C-30 | Diagramas | Diagramas de la v2 generados a partir del código y del script SQL | 6.7, 6.10.5, 6.11, 6.12, 6.14 |
 | C-19 | Formato | Erratas en la tabla de casos de uso y en RF-05 | 6.4, 6.7 |
 | C-20 | Seguridad | Solo BCrypt para contraseñas | RNF-01 |
 | C-21 | Tecnologías | Entorno VS Code, Maven y Java 21 | 6.14 |
@@ -233,7 +234,12 @@ CREATE TABLE preguntas (
   - `Usuario` está dentro de la «Capa de Controlador», y el título tiene una errata («Controlaidor»).
   - Las firmas del diagrama no coinciden con el texto. Por ejemplo, `ejecutarOrdenVenta(usuario, posicion, …)` frente a `(usuario, activo, …)`, y `evaluarUmbral(usuario): boolean` cuando el resultado tiene tres estados posibles.
   - No aparecen la capa DAO ni las entidades `Divisa`, `Leccion`, `Broker` y `Presupuesto`.
-- **Solución:** se rehace el diagrama en PlantUML. Se mantiene la arquitectura en 3 capas de 6.11, y el diagrama muestra sus paquetes: modelo (entidades), acceso a datos (DAO), servicios y controladores. Las firmas quedan unificadas, por ejemplo `evaluarUmbral(idUsuario, idCategoria): EstadoPresupuesto`, donde `EstadoPresupuesto` es un enum con los valores `DENTRO_LIMITE`, `EN_ALERTA` y `EXCEDIDO`. Se añaden también la entidad `Pregunta` y un `DivisaService` para RN-04.
+- **Solución:** se rehace el diagrama (ver C-30). Se mantiene la arquitectura en 3 capas de 6.11, y el diagrama muestra sus paquetes: modelo (entidades), acceso a datos (DAO), servicios y controladores. Las firmas quedan unificadas, por ejemplo `evaluarUmbral(gastado, limite): EstadoPresupuesto`, donde `EstadoPresupuesto` es un enum con los valores `DENTRO_LIMITE`, `EN_ALERTA` y `EXCEDIDO`. Se añaden también la entidad `Pregunta` y un `DivisaService` para RN-04.
+
+### C-30 · Diagramas generados a partir del código (6.7, 6.10.5, 6.11, 6.12)
+- **Problema:** los diagramas de la v1.0 se habían quedado desfasados y tenían errores. El entidad-relación del repositorio repetía `categorias_gastos`, no tenía `preguntas` ni las columnas nuevas y trazaba relaciones que no existen. El de clases del repositorio contenía nombres sin sentido (`btnTonnchar`, `candioLabel`), atributos en clases equivocadas y métodos que no corresponden a su servicio.
+- **Solución:** se sustituyen por seis diagramas que genera `docs/diagramas/generar_diagramas.py` leyendo el script SQL y las clases Java: entidad-relación, modelo, controladores y servicios, acceso a datos, casos de uso (con CU-13) y arquitectura. Si una tabla, una clave ajena, una clase o un caso de uso no coincide, el programa se detiene. Así se pueden regenerar tras cada cambio. Los diagramas de la v1.0 se conservan en las carpetas `v1.0/`.
+- **Tecnología:** el apartado 6.14 citaba PlantUML. Estos diagramas no lo usan: son SVG creados con Python y exportados a PNG.
 
 ### C-19 · Erratas de formato (6.4 y 6.7)
 - **Problema:** la fila de CU-02 dice «Autenticar usuarioUsuario», con el actor «Admin». Además, RF-05 dice «indicando el ticket» en lugar de «ticker».

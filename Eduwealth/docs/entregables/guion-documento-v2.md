@@ -1,20 +1,21 @@
 # Guion del documento de análisis y diseño v2
 
-Base: PDF v1.0 (no está en el repositorio) y `docs/cambios/cambios-v1.1.md`.
+Base: PDF v1.0 de 27 páginas (no está en el repositorio) y `docs/cambios/cambios-v1.1.md`.
 
 | Contenido de la v2 | Fuente (dentro de `docs/`) | Estado |
 |---|---|---|
-| Cambios C-01…C-29 con problema, solución y secciones afectadas | `cambios/cambios-v1.1.md` | Escrito |
+| Cambios C-01…C-30 con problema, solución y secciones afectadas | `cambios/cambios-v1.1.md` | Escrito |
 | Requisitos, reglas de negocio y trazabilidad | `requisitos.md` | Escrito |
 | Casos de uso CU-01…CU-13 | `casos-uso.md` | Escrito |
-| Modelo de datos (12 tablas) | `modelo-datos/` | Script al día; **comprobar `esquema-er.png`** |
-| Diagrama de clases (C-18) | `arquitectura-clases/UML-Clases.jpg` | **Comprobar y rehacer** con las clases reales |
+| Modelo de datos (12 tablas) | `modelo-datos/` (script y `esquema-er.png`) | Hecho |
+| Diagramas de clases (C-18, C-30) | `arquitectura-clases/uml-modelo.png`, `uml-servicios.png`, `uml-dao.png` | Hechos |
+| Casos de uso y arquitectura | `diagramas/casos-uso.png`, `arquitectura.png` | Hechos |
 | Arquitectura en 3 capas y transacciones | `analisis-diseno.md`, C-25 | Escrito |
 | Tecnologías | C-21 y README | Escrito |
 | Pruebas (unitarias y en pantalla) | `src/test`; datos más abajo | Por redactar |
 | Refactorizaciones | `entregables/refactorizaciones.md` | R1, R2 y R3 escritas |
 | Optimizaciones | `entregables/optimizaciones.md` | O1, O2 y O3 escritas |
-| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-30 |
+| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-31 |
 | Capturas, portada y valoración personal | Autor | Pendiente |
 
 ## Datos para redactar

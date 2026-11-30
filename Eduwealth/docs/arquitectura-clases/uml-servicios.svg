@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2510" height="1247" viewBox="0 0 2510 1247" font-family="Segoe UI, Arial, sans-serif"><defs><marker id="abierta" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1 L10 5 L1 9" fill="none" stroke="#475569" stroke-width="1.5"/></marker><marker id="herencia" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto"><path d="M1 1 L14 7 L1 13 Z" fill="#fff" stroke="#475569" stroke-width="1.3"/></marker></defs><rect width="2510" height="1247" fill="#ffffff"/>
+<text x="1255.0" y="32" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#0f172a">Diagrama de clases · Controladores y servicios</text>
+<rect x="30" y="60" width="227" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M30 90 V64 Q30 60 34 60 H253 Q257 60 257 64 V90 Z" fill="#2563eb"/>
+<text x="143.5" y="81" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">LoginController</text>
+<rect x="272" y="60" width="227" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M272 90 V64 Q272 60 276 60 H495 Q499 60 499 64 V90 Z" fill="#2563eb"/>
+<text x="385.5" y="81" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">RegistroController</text>
+<rect x="30" y="140" width="470" height="106" rx="4" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M30 170 V144 Q30 140 34 140 H496 Q500 140 500 144 V170 Z" fill="#0f766e"/>
+<text x="265.0" y="161" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">AutenticacionService</text>
+<text x="39" y="188" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-usuarioDAO: UsuarioDAO</text>
+<line x1="30" y1="198" x2="500" y2="198" stroke="#0f766e"/>
+<text x="39" y="216" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+registrar(nombre, email, password, …): Usuario</text>
+<text x="39" y="236" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+iniciarSesion(email, password): Usuario</text>
+<path d="M143.5 90 L143.5 139" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<path d="M385.5 90 L385.5 139" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="575" y="60" width="370" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M575 90 V64 Q575 60 579 60 H941 Q945 60 945 64 V90 Z" fill="#2563eb"/>
+<text x="760.0" y="81" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">InicioController</text>
+<rect x="525" y="140" width="470" height="146" rx="4" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M525 170 V144 Q525 140 529 140 H991 Q995 140 995 144 V170 Z" fill="#0f766e"/>
+<text x="760.0" y="161" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">PanelService</text>
+<text x="534" y="188" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-simuladorService: SimuladorService</text>
+<text x="534" y="208" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-presupuestoService: PresupuestoService</text>
+<text x="534" y="228" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-educacionService: EducacionService</text>
+<text x="534" y="248" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-brokerDAO: BrokerDAO</text>
+<line x1="525" y1="258" x2="995" y2="258" stroke="#0f766e"/>
+<text x="534" y="276" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+construirResumen(usuario, hoy): ResumenPanel</text>
+<path d="M760.0 90 L760.0 139" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="1070" y="60" width="370" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M1070 90 V64 Q1070 60 1074 60 H1436 Q1440 60 1440 64 V90 Z" fill="#2563eb"/>
+<text x="1255.0" y="81" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">SimuladorController</text>
+<rect x="1020" y="140" width="470" height="346" rx="4" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M1020 170 V144 Q1020 140 1024 140 H1486 Q1490 140 1490 144 V170 Z" fill="#0f766e"/>
+<text x="1255.0" y="161" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">SimuladorService</text>
+<text x="1029" y="188" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-usuarioDAO: UsuarioDAO</text>
+<text x="1029" y="208" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-activoDAO: ActivoDAO</text>
+<text x="1029" y="228" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-posicionDAO: PosicionCarteraDAO</text>
+<text x="1029" y="248" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-operacionDAO: OperacionSimuladaDAO</text>
+<text x="1029" y="268" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-transacciones: GestorTransacciones</text>
+<text x="1029" y="288" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-divisaService: DivisaService</text>
+<line x1="1020" y1="298" x2="1490" y2="298" stroke="#0f766e"/>
+<text x="1029" y="316" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+catalogo(): List&lt;Activo&gt;</text>
+<text x="1029" y="336" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+divisasPorId(): Map&lt;Integer, Divisa&gt;</text>
+<text x="1029" y="356" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+filtrar(activos, texto, tipo, divisa): List&lt;Activo&gt;</text>
+<text x="1029" y="376" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+resumenCartera(usuario, ahora): ResumenCartera</text>
+<text x="1029" y="396" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+historial(idUsuario): List&lt;OperacionDetalle&gt;</text>
+<text x="1029" y="416" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+validarCantidad(texto): BigDecimal</text>
+<text x="1029" y="436" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+cotizar(tipo, activo, divisaActivo, …): Cotizacion</text>
+<text x="1029" y="456" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+comprar(idUsuario, idActivo, cantidad): ResultadoOperacion</text>
+<text x="1029" y="476" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+vender(idUsuario, idActivo, cantidad): ResultadoOperacion</text>
+<path d="M1255.0 90 L1255.0 139" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="1515" y="60" width="227" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M1515 90 V64 Q1515 60 1519 60 H1738 Q1742 60 1742 64 V90 Z" fill="#2563eb"/>
+<text x="1628.5" y="81" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">PresupuestosController</text>
+<rect x="1757" y="60" width="227" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M1757 90 V64 Q1757 60 1761 60 H1980 Q1984 60 1984 64 V90 Z" fill="#2563eb"/>
+<text x="1870.5" y="81" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">DialogoLimites</text>
+<rect x="1515" y="140" width="470" height="366" rx="4" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M1515 170 V144 Q1515 140 1519 140 H1981 Q1985 140 1985 144 V170 Z" fill="#0f766e"/>
+<text x="1750.0" y="161" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">PresupuestoService</text>
+<text x="1524" y="188" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-presupuestoDAO: PresupuestoDAO</text>
+<text x="1524" y="208" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-gastoDAO: GastoDAO</text>
+<text x="1524" y="228" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-categoriaDAO: CategoriaGastoDAO</text>
+<text x="1524" y="248" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-transacciones: GestorTransacciones</text>
+<line x1="1515" y1="258" x2="1985" y2="258" stroke="#0f766e"/>
+<text x="1524" y="276" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+categorias(): List&lt;CategoriaGasto&gt;</text>
+<text x="1524" y="296" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+resumenDelMes(idUsuario, mes): ResumenPresupuestos</text>
+<text x="1524" y="316" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+gastosDelMes(idUsuario, mes): List&lt;Gasto&gt;</text>
+<text x="1524" y="336" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+definirPresupuesto(idUsuario, categoria, importe, mes)</text>
+<text x="1524" y="356" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+eliminarPresupuesto(idUsuario, idCategoria, mes)</text>
+<text x="1524" y="376" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+guardarLimites(idUsuario, mes, limites)</text>
+<text x="1524" y="396" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+registrarGasto(idUsuario, categoria, importe, …): ResultadoGasto</text>
+<text x="1524" y="416" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+eliminarGasto(idUsuario, idGasto)</text>
+<text x="1524" y="436" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+porcentaje(gastado, limite): BigDecimal</text>
+<text x="1524" y="456" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+evaluarUmbral(gastado, limite): EstadoPresupuesto</text>
+<text x="1524" y="476" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+validarImporte(texto, campo): BigDecimal</text>
+<text x="1524" y="496" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+nombreMes(mes): String</text>
+<path d="M1628.5 90 L1628.5 139" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<path d="M1870.5 90 L1870.5 139" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="2010" y="60" width="227" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M2010 90 V64 Q2010 60 2014 60 H2233 Q2237 60 2237 64 V90 Z" fill="#2563eb"/>
+<text x="2123.5" y="81" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">EducacionController</text>
+<rect x="2252" y="60" width="227" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M2252 90 V64 Q2252 60 2256 60 H2475 Q2479 60 2479 64 V90 Z" fill="#2563eb"/>
+<text x="2365.5" y="81" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">LeccionController</text>
+<rect x="2010" y="140" width="470" height="386" rx="4" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M2010 170 V144 Q2010 140 2014 140 H2476 Q2480 140 2480 144 V170 Z" fill="#0f766e"/>
+<text x="2245.0" y="161" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">EducacionService</text>
+<text x="2019" y="188" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-leccionDAO: LeccionDAO</text>
+<text x="2019" y="208" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-progresoDAO: ProgresoLeccionDAO</text>
+<text x="2019" y="228" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-preguntaDAO: PreguntaDAO</text>
+<text x="2019" y="248" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-operacionDAO: OperacionSimuladaDAO</text>
+<text x="2019" y="268" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-transacciones: GestorTransacciones</text>
+<line x1="2010" y1="278" x2="2480" y2="278" stroke="#0f766e"/>
+<text x="2019" y="296" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+listarLecciones(): List&lt;Leccion&gt;</text>
+<text x="2019" y="316" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+leccionesAprobadas(idUsuario): Set&lt;Integer&gt;</text>
+<text x="2019" y="336" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+resumen(idUsuario): ResumenEducacion</text>
+<text x="2019" y="356" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+rutaDeAprendizaje(idUsuario): List&lt;LeccionRuta&gt;</text>
+<text x="2019" y="376" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+abrirLeccion(idUsuario, idLeccion): Leccion</text>
+<text x="2019" y="396" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+preguntasDelTest(idUsuario, idLeccion): List&lt;Pregunta&gt;</text>
+<text x="2019" y="416" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+corregirTest(idUsuario, idLeccion, respuestas, ahora): ResultadoTest</text>
+<text x="2019" y="436" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+calcularPreparacion(aprobadas, totales, operaciones): int</text>
+<text x="2019" y="456" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+estaListo(preparacion): boolean</text>
+<text x="2019" y="476" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+siguienteLeccion(lecciones, aprobadas): Optional&lt;Leccion&gt;</text>
+<text x="2019" y="496" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+nivelesDesbloqueados(lecciones, aprobadas): Set&lt;Nivel&gt;</text>
+<text x="2019" y="516" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+nombreNivel(nivel): String</text>
+<path d="M2123.5 90 L2123.5 139" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<path d="M2365.5 90 L2365.5 139" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="80" y="576" width="370" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M80 606 V580 Q80 576 84 576 H446 Q450 576 450 580 V606 Z" fill="#2563eb"/>
+<text x="265.0" y="597" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">BrokersController</text>
+<rect x="30" y="656" width="470" height="146" rx="4" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M30 686 V660 Q30 656 34 656 H496 Q500 656 500 660 V686 Z" fill="#0f766e"/>
+<text x="265.0" y="677" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">BrokerService</text>
+<text x="39" y="704" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-brokerDAO: BrokerDAO</text>
+<line x1="30" y1="714" x2="500" y2="714" stroke="#0f766e"/>
+<text x="39" y="732" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+listar(): List&lt;Broker&gt;</text>
+<text x="39" y="752" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+filtrar(brokers, texto, filtro): List&lt;Broker&gt;</text>
+<text x="39" y="772" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+recomendadoPara(broker, nivelUsuario): boolean</text>
+<text x="39" y="792" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+enlaceOficial(broker): URI</text>
+<path d="M265.0 606 L265.0 655" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="575" y="576" width="370" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M575 606 V580 Q575 576 579 576 H941 Q945 576 945 580 V606 Z" fill="#2563eb"/>
+<text x="760.0" y="597" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">ConfiguracionController</text>
+<rect x="525" y="656" width="470" height="266" rx="4" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M525 686 V660 Q525 656 529 656 H991 Q995 656 995 660 V686 Z" fill="#0f766e"/>
+<text x="760.0" y="677" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">PerfilService</text>
+<text x="534" y="704" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-usuarioDAO: UsuarioDAO</text>
+<text x="534" y="724" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-posicionDAO: PosicionCarteraDAO</text>
+<text x="534" y="744" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-operacionDAO: OperacionSimuladaDAO</text>
+<text x="534" y="764" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-presupuestoDAO: PresupuestoDAO</text>
+<text x="534" y="784" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-gastoDAO: GastoDAO</text>
+<text x="534" y="804" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-divisaService: DivisaService</text>
+<text x="534" y="824" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-transacciones: GestorTransacciones</text>
+<line x1="525" y1="834" x2="995" y2="834" stroke="#0f766e"/>
+<text x="534" y="852" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+cambiarNombre(idUsuario, nombre): String</text>
+<text x="534" y="872" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+cambiarPassword(idUsuario, actual, nueva, confirmacion)</text>
+<text x="534" y="892" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+cambiarDivisaBase(idUsuario, nueva): Usuario</text>
+<text x="534" y="912" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+reiniciarSimulador(idUsuario): BigDecimal</text>
+<path d="M760.0 606 L760.0 655" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="1070" y="576" width="370" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M1070 606 V580 Q1070 576 1074 576 H1436 Q1440 576 1440 580 V606 Z" fill="#2563eb"/>
+<text x="1255.0" y="597" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">AdminController</text>
+<rect x="1020" y="656" width="470" height="506" rx="4" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M1020 686 V660 Q1020 656 1024 656 H1486 Q1490 656 1490 660 V686 Z" fill="#0f766e"/>
+<text x="1255.0" y="677" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">AdminService</text>
+<text x="1029" y="704" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-divisaDAO: DivisaDAO</text>
+<text x="1029" y="724" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-activoDAO: ActivoDAO</text>
+<text x="1029" y="744" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-brokerDAO: BrokerDAO</text>
+<text x="1029" y="764" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-leccionDAO: LeccionDAO</text>
+<text x="1029" y="784" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-preguntaDAO: PreguntaDAO</text>
+<text x="1029" y="804" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-transacciones: GestorTransacciones</text>
+<text x="1029" y="824" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-mercado: MercadoService</text>
+<text x="1029" y="844" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-brokerService: BrokerService</text>
+<line x1="1020" y1="854" x2="1490" y2="854" stroke="#0f766e"/>
+<text x="1029" y="872" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+comprobarAdmin(usuario)</text>
+<text x="1029" y="892" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+divisas(admin): List&lt;Divisa&gt;</text>
+<text x="1029" y="912" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+actualizarTipoCambio(admin, divisa, texto, ahora): BigDecimal</text>
+<text x="1029" y="932" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+activos(admin): List&lt;Activo&gt;</text>
+<text x="1029" y="952" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+actualizarPrecio(admin, activo, texto, ahora): BigDecimal</text>
+<text x="1029" y="972" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+simularDiaDeMercado(admin, ahora)</text>
+<text x="1029" y="992" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+brokers(admin): List&lt;Broker&gt;</text>
+<text x="1029" y="1012" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+guardarBroker(admin, idBroker, nombre, …): Broker</text>
+<text x="1029" y="1032" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+eliminarBroker(admin, idBroker)</text>
+<text x="1029" y="1052" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+lecciones(admin): List&lt;Leccion&gt;</text>
+<text x="1029" y="1072" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+guardarLeccion(admin, idLeccion, titulo, …): Leccion</text>
+<text x="1029" y="1092" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+eliminarLeccion(admin, idLeccion)</text>
+<text x="1029" y="1112" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+preguntas(admin, idLeccion): List&lt;Pregunta&gt;</text>
+<text x="1029" y="1132" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+guardarPregunta(admin, idPregunta, idLeccion, …): Pregunta</text>
+<text x="1029" y="1152" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+eliminarPregunta(admin, idPregunta)</text>
+<path d="M1255.0 606 L1255.0 655" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="1565" y="576" width="370" height="30" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M1565 606 V580 Q1565 576 1569 576 H1931 Q1935 576 1935 580 V606 Z" fill="#2563eb"/>
+<text x="1750.0" y="597" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">MainController</text>
+<rect x="1515" y="656" width="470" height="126" rx="4" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M1515 686 V660 Q1515 656 1519 656 H1981 Q1985 656 1985 660 V686 Z" fill="#0f766e"/>
+<text x="1750.0" y="677" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">MercadoService</text>
+<text x="1524" y="704" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-activoDAO: ActivoDAO</text>
+<text x="1524" y="724" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-transacciones: GestorTransacciones</text>
+<line x1="1515" y1="734" x2="1985" y2="734" stroke="#0f766e"/>
+<text x="1524" y="752" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+actualizarPrecios(ahora): int</text>
+<text x="1524" y="772" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+simularUnDia(ahora)</text>
+<path d="M1750.0 606 L1750.0 655" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="2010" y="656" width="470" height="146" rx="4" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M2010 686 V660 Q2010 656 2014 656 H2476 Q2480 656 2480 660 V686 Z" fill="#0f766e"/>
+<text x="2245.0" y="677" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#ffffff">DivisaService</text>
+<text x="2019" y="704" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">-divisaDAO: DivisaDAO</text>
+<line x1="2010" y1="714" x2="2480" y2="714" stroke="#0f766e"/>
+<text x="2019" y="732" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+listarDivisas(): List&lt;Divisa&gt;</text>
+<text x="2019" y="752" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+buscarPorId(idDivisa): Optional&lt;Divisa&gt;</text>
+<text x="2019" y="772" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+convertir(importe, origen, destino): BigDecimal</text>
+<text x="2019" y="792" font-size="13" font-weight="normal" font-style="normal" text-anchor="start" fill="#1e293b">+estaDesactualizada(divisa, ahora): boolean</text>
+<text x="30" y="1207" font-size="12" font-weight="normal" font-style="normal" text-anchor="start" fill="#475569">Flecha discontinua: «usa» (servicio principal de la pantalla). Además: Main, Registro, Presupuestos, Educacion, Brokers, Configuracion y Admin consultan otros servicios (divisas, educación) a través de FabricaServicios.</text>
+<text x="30" y="1227" font-size="12" font-weight="normal" font-style="normal" text-anchor="start" fill="#475569">Los servicios reciben sus DAO por constructor y no dependen de JavaFX. Validaciones y ReglaNumero (R2) los usan Autenticacion, Perfil, Simulador, Presupuesto y Admin; Vistas (R3), los controladores.</text></svg>

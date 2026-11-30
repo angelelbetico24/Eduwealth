@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1110" viewBox="0 0 1200 1110" font-family="Segoe UI, Arial, sans-serif"><defs><marker id="abierta" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M1 1 L10 5 L1 9" fill="none" stroke="#475569" stroke-width="1.5"/></marker><marker id="herencia" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto"><path d="M1 1 L14 7 L1 13 Z" fill="#fff" stroke="#475569" stroke-width="1.3"/></marker></defs><rect width="1200" height="1110" fill="#ffffff"/>
+<text x="600.0" y="32" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#0f172a">Diagrama de casos de uso (v2)</text>
+<rect x="330" y="60" width="540" height="950" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<text x="600" y="86" font-size="16" font-weight="bold" font-style="normal" text-anchor="middle" fill="#0f172a">EduWealth</text>
+<text x="600" y="120" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#475569">Usuarios y perfil</text>
+<path d="M160 490 L400 154" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="154" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="159" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-01: Registrar usuario</text>
+<path d="M160 490 L400 206" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="206" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="211" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-02: Autenticar usuario</text>
+<text x="600" y="270" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#475569">Simulador de inversiones</text>
+<path d="M160 490 L400 304" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="304" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="309" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-03: Consultar catálogo de activos</text>
+<path d="M160 490 L400 356" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="356" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="361" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-04: Ejecutar orden de compra simulada</text>
+<path d="M160 490 L400 408" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="408" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="413" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-05: Ejecutar orden de venta simulada</text>
+<path d="M160 490 L400 460" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="460" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="465" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-06: Consultar estado de cartera y P&amp;L</text>
+<path d="M160 490 L400 512" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="512" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="517" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-07: Consultar historial de operaciones</text>
+<path d="M160 490 L400 564" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="564" rx="200" ry="21" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="600" y="569" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-13: Reiniciar simulador</text>
+<text x="600" y="628" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#475569">Educación y brokers</text>
+<path d="M160 490 L400 662" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="662" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="667" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-08: Realizar lección y test</text>
+<path d="M160 490 L400 714" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="714" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="719" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-09: Consultar directorio y redirigir a broker</text>
+<text x="600" y="778" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#475569">Presupuestos y gastos</text>
+<path d="M160 490 L400 812" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="812" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="817" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-10: Definir presupuesto mensual</text>
+<path d="M160 490 L400 864" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="864" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="869" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-11: Registrar gasto y evaluar umbral</text>
+<text x="600" y="928" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#475569">Administración</text>
+<path d="M1040 890 L800 962" fill="none" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="600" cy="962" rx="200" ry="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600" y="967" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1e293b">CU-12: Administrar contenidos y divisas</text>
+<g stroke="#0f172a" stroke-width="2" fill="none"><circle cx="125" cy="450" r="14" fill="#dbeafe"/><path d="M125 464 V506 M101 478 H149 M125 506 L105 536 M125 506 L145 536"/></g>
+<text x="125" y="556" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1e293b">Usuario</text>
+<g stroke="#0f172a" stroke-width="2" fill="none"><circle cx="1075" cy="840" r="14" fill="#dbeafe"/><path d="M1075 854 V896 M1051 868 H1099 M1075 896 L1055 926 M1075 896 L1095 926"/></g>
+<text x="1075" y="946" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1e293b">Administrador</text>
+<text x="1075" y="966" font-size="12" font-weight="normal" font-style="normal" text-anchor="middle" fill="#475569">(rol ADMIN: además,</text>
+<text x="1075" y="983" font-size="12" font-weight="normal" font-style="normal" text-anchor="middle" fill="#475569">todo lo del Usuario)</text>
+<path d="M1075 995 L1075 1045 L125 1045 L125 575" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#herencia)"/>
+<text x="40" y="1085" font-size="12" font-weight="normal" font-style="normal" text-anchor="start" fill="#475569">En verde, el caso de uso nuevo respecto a la v1.0 (C-14). El triángulo indica que el Administrador es un tipo de Usuario.</text></svg>
