@@ -45,7 +45,7 @@ public List<PosicionCartera> listarPorUsuario(int idUsuario) {
 
 Una clase abstracta en `dao.jdbc` con `listar`, `buscarUno`, `actualizarFilas` e `insertarFila`, cada una en dos versiones (con conexión propia o dentro de una `Transaccion`). Cada DAO aporta el SQL, los parámetros y un `Mapeador` que convierte una fila en un objeto.
 
-**Alternativa descartada:** Spring JDBC o un ORM como Hibernate resuelven lo mismo, pero añaden un framework pesado que el autor había descartado.
+**Alternativa descartada:** Spring JDBC o un ORM como Hibernate resuelven lo mismo, pero añaden un framework pesado que yo ya había descartado.
 
 ### Cambios aplicados
 

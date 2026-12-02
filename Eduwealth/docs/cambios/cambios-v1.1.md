@@ -120,7 +120,7 @@ CREATE TABLE preguntas (
 
 ### C-23 · Restricciones `CHECK` de integridad
 - **Problema:** las validaciones del apartado 6.9 (cantidades a cero o negativas, importes negativos…) solo se hacían en la interfaz. Un error en el código podría guardar datos imposibles en la base de datos.
-- **Solución:** se añaden restricciones `CHECK` como última barrera: cantidades, precios, importes y límites > 0, saldo ≥ 0, mes entre 1 y 12, nota entre 0 y 100 y respuesta correcta entre A y D. Por eso el script requiere MySQL 8.0.16 o superior, que es la versión desde la que se aplican.
+- **Solución:** se añaden restricciones `CHECK` como última barrera: cantidades, precios, importes y límites > 0, saldo ≥ 0, mes entre 1 y 12, nota entre 0 y 100 y respuesta correcta entre A y D. Por eso el script requiere MySQL 8.0.16 o superior, que es la versión desde la que se aplican (o MariaDB 10.2 o superior, ver C-31).
 
 ### C-24 · Cantidades fraccionarias, redondeo e importe mínimo
 - **Problema:** el documento no indica si se pueden comprar fracciones de título, cómo se redondean los importes al convertirlos a la divisa base (el saldo es `DECIMAL(15,2)`) ni qué pasa con órdenes de importe casi nulo, que tras redondear podrían costar 0,00.
@@ -215,7 +215,7 @@ CREATE TABLE preguntas (
 
 ### C-15 · Precio de compra tomado del catálogo
 - **Problema:** RF-05 dice que el usuario indica «el precio de adquisición», pero CU-04 usa el precio actual del activo. Si el usuario pudiera elegir el precio, el simulador perdería su sentido.
-- **Solución:** el usuario solo indica el **activo y la cantidad**. El precio es siempre el `precio_actual` del catálogo. El término «tiempo real» se entiende como recálculo al abrir o refrescar la vista con los precios que mantiene el administrador. Una API de cotizaciones externas queda fuera del alcance de esta versión.
+- **Solución:** el usuario solo indica el **activo y la cantidad**. El precio es siempre el `precio_actual` del catálogo. El término «tiempo real» se entiende como recálculo al abrir o refrescar la vista con los precios del catálogo, que desde C-26 se mueven solos cada día y que el administrador también puede corregir. Una API de cotizaciones externas queda fuera del alcance de esta versión.
 
 ### C-16 · Umbrales sin huecos en CU-11
 - **Problema:** FA-01 indica «entre el 80 % y el 99 %», lo que deja sin cubrir valores como el 99,5 %. Además, los flujos aluden al «paso 6» sin que los pasos estén numerados.
