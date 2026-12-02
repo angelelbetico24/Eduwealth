@@ -33,7 +33,9 @@ La **fuente de verdad del diseño** es el PDF «Documento de Análisis y Diseño
 
 ## Base de datos
 
-- MySQL 8.0.46 local, servicio `MySQL80`, base `eduwealth_db`, usuario de la app `eduwealth`.
+- Desde el 02/12/2026 el equipo usa el **MySQL de XAMPP (MariaDB 10.4)**, sin servicio de Windows: se arranca desde el panel de XAMPP o con `mysqld.exe --defaults-file=my.ini --standalone` en `C:/xampp/mysql/bin`. Base `eduwealth_db`, usuario `root` sin contraseña (lo indicó el usuario). Antes era MySQL 8.0.46 (servicio `MySQL80`, usuario `eduwealth`).
+- La app debe funcionar en MySQL 8 y en MariaDB 10.2+ (C-31): no usar sintaxis exclusiva de MySQL 8 (por ejemplo `INSERT … AS alias`).
+- Cuenta solo para capturas: `angel@eduwealth.com` / `angel1234` (operaciones, presupuestos y 2 lecciones). Desaparece al reejecutar el script.
 - Credenciales en `src/main/resources/db.properties` (**ignorado por git**). Plantilla: `db.properties.example`.
 - **NO abrir, leer ni mostrar `db.properties`** (el usuario lo pidió expresamente). `ConexionBD` lo lee por código. Si hay que comprobar la BD, usar la app o `DiagnosticoBD`, que no imprimen la contraseña. Nunca poner contraseñas reales en la plantilla, en commits ni en la conversación.
 - El script `docs/modelo-datos/script-base-datos.sql` recrea todo (DROP + CREATE + datos de prueba). Lo ejecuta el usuario desde Workbench como `root`.

@@ -31,7 +31,7 @@ Aplicación de escritorio de **educación financiera**. Permite aprender a inver
 ## Requisitos previos
 
 - **JDK 21 o superior.** La orden `java -version` debe funcionar, o la variable `JAVA_HOME` debe apuntar al JDK.
-- **MySQL Server 8.0.16 o superior** en ejecución. Se recomienda MySQL Workbench para ejecutar el script.
+- **MySQL Server 8.0.16 o superior** en ejecución. Se recomienda MySQL Workbench para ejecutar el script. También funciona con **MariaDB 10.2 o superior**, por ejemplo el MySQL que trae XAMPP: en ese caso puedes ejecutar el script desde phpMyAdmin o con `mysql -u root < docs/modelo-datos/script-base-datos.sql`.
 - Git, para clonar el repositorio.
 
 ## Instalación y ejecución

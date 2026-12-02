@@ -2,9 +2,11 @@
 
 Base: PDF v1.0 de 27 páginas (no está en el repositorio) y `docs/cambios/cambios-v1.1.md`.
 
+El Word v2 se ha generado a partir del PDF v1.0 y de `docs/`: 6.1-6.16 actualizados, 6.17 cambios, 6.18 pruebas, 6.19 refactorizaciones y 6.20 optimizaciones. Está en Descargas del autor, fuera del repositorio: «Documento de Análisis y Diseño v2 - Ángel Muñoz López.docx».
+
 | Contenido de la v2 | Fuente (dentro de `docs/`) | Estado |
 |---|---|---|
-| Cambios C-01…C-30 con problema, solución y secciones afectadas | `cambios/cambios-v1.1.md` | Escrito |
+| Cambios C-01…C-31 con problema, solución y secciones afectadas | `cambios/cambios-v1.1.md` | Escrito |
 | Requisitos, reglas de negocio y trazabilidad | `requisitos.md` | Escrito |
 | Casos de uso CU-01…CU-13 | `casos-uso.md` | Escrito |
 | Modelo de datos (12 tablas) | `modelo-datos/` (script y `esquema-er.png`) | Hecho |
@@ -15,9 +17,9 @@ Base: PDF v1.0 de 27 páginas (no está en el repositorio) y `docs/cambios/cambi
 | Pruebas (unitarias y en pantalla) | `src/test` | Redactado en 6.18 |
 | Refactorizaciones | `entregables/refactorizaciones.md` | R1, R2 y R3 escritas |
 | Optimizaciones | `entregables/optimizaciones.md` | O1, O2 y O3 escritas |
-| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-32 |
-| Capturas y portada | — | Hechas en el Word |
-| Evaluación crítica (6.16) | Autor | **Pendiente**: borrador marcado en amarillo |
+| Registro de uso de IA | `entregables/registro-ia.md` | Filas 1-33 |
+| Capturas y portada | — | Hechas en el Word (12 capturas reales con la cuenta `angel@eduwealth.com`) |
+| Evaluación crítica (6.16) | Autor | Redactada en primera persona a partir del registro; **la revisa el autor** |
 
 ## Datos para redactar
 

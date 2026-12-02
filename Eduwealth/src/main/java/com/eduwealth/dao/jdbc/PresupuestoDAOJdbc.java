@@ -42,10 +42,11 @@ public class PresupuestoDAOJdbc extends BaseDAOJdbc implements PresupuestoDAO {
 
     @Override
     public void guardar(Transaccion tx, Presupuesto presupuesto) {
-        // Una sola sentencia atómica: inserta o, si ya existe el UNIQUE (usuario, categoría, mes, año), actualiza
+        // Una sola sentencia atómica: inserta o, si ya existe el UNIQUE (usuario, categoría, mes, año), actualiza.
+        // VALUES(col) funciona en MySQL 8 y en MariaDB (XAMPP); el alias «AS nuevo» solo en MySQL 8.0.19+ (C-31).
         actualizarFilas(tx, "Error al guardar el presupuesto.",
                 "INSERT INTO presupuestos (id_usuario, id_categoria, monto_limite, mes, anio) "
-                        + "VALUES (?, ?, ?, ?, ?) AS nuevo ON DUPLICATE KEY UPDATE monto_limite = nuevo.monto_limite",
+                        + "VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE monto_limite = VALUES(monto_limite)",
                 presupuesto.getIdUsuario(), presupuesto.getIdCategoria(), presupuesto.getMontoLimite(),
                 presupuesto.getMes(), presupuesto.getAnio());
     }

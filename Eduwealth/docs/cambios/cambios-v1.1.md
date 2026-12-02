@@ -39,6 +39,7 @@ Este apartado recoge **qué se cambia, por qué y cuál es la solución adoptada
 | C-17 | Requisito | RF-16 pasa a «Registro de gastos», sin «cuentas» | RF-16 |
 | C-18 | Diagrama UML | Corrección del diagrama de clases | 6.12 |
 | C-30 | Diagramas | Diagramas de la v2 generados a partir del código y del script SQL | 6.7, 6.10.5, 6.11, 6.12, 6.14 |
+| C-31 | Tecnologías | Compatibilidad con MariaDB (XAMPP) al guardar límites | 6.14, 6.10.6 |
 | C-19 | Formato | Erratas en la tabla de casos de uso y en RF-05 | 6.4, 6.7 |
 | C-20 | Seguridad | Solo BCrypt para contraseñas | RNF-01 |
 | C-21 | Tecnologías | Entorno VS Code, Maven y Java 21 | 6.14 |
@@ -240,6 +241,11 @@ CREATE TABLE preguntas (
 - **Problema:** los diagramas de la v1.0 se habían quedado desfasados y tenían errores. El entidad-relación del repositorio repetía `categorias_gastos`, no tenía `preguntas` ni las columnas nuevas y trazaba relaciones que no existen. El de clases del repositorio contenía nombres sin sentido (`btnTonnchar`, `candioLabel`), atributos en clases equivocadas y métodos que no corresponden a su servicio.
 - **Solución:** se sustituyen por seis diagramas que genera `docs/diagramas/generar_diagramas.py` leyendo el script SQL y las clases Java: entidad-relación, modelo, controladores y servicios, acceso a datos, casos de uso (con CU-13) y arquitectura. Si una tabla, una clave ajena, una clase o un caso de uso no coincide, el programa se detiene. Así se pueden regenerar tras cada cambio. Los diagramas de la v1.0 se conservan en las carpetas `v1.0/`.
 - **Tecnología:** el apartado 6.14 citaba PlantUML. Estos diagramas no lo usan: son SVG creados con Python y exportados a PNG.
+
+### C-31 · Compatibilidad con MariaDB (XAMPP)
+- **Problema:** al probar la aplicación con el MySQL de XAMPP, que en realidad es MariaDB 10.4, «Gestionar límites» fallaba con un error de sintaxis y no guardaba ningún límite. La consulta usaba `INSERT … AS nuevo ON DUPLICATE KEY UPDATE monto_limite = nuevo.monto_limite`, una forma que solo existe en MySQL 8.0.19 o superior. Era la única del proyecto: el resto funcionaba igual en los dos.
+- **Solución:** se usa `ON DUPLICATE KEY UPDATE monto_limite = VALUES(monto_limite)`, que funciona en MySQL 8 y en MariaDB. En MySQL 8.0.20 o superior está marcada como obsoleta y genera un aviso interno, pero no un error. El comportamiento no cambia: inserta el límite o, si ya existe para esa categoría y mes, lo ajusta.
+- **Requisito:** la aplicación funciona con MySQL 8.0.16 o superior y con MariaDB 10.2 o superior (desde esa versión se aplican los `CHECK` de C-23). El README lo indica.
 
 ### C-19 · Erratas de formato (6.4 y 6.7)
 - **Problema:** la fila de CU-02 dice «Autenticar usuarioUsuario», con el actor «Admin». Además, RF-05 dice «indicando el ticket» en lugar de «ticker».
