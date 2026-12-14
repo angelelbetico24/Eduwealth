@@ -14,6 +14,7 @@ import javafx.scene.layout.StackPane;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -176,7 +177,7 @@ public class MainController {
     static String calcularIniciales(String nombre) {
         return Arrays.stream(nombre.trim().split("\\s+"))
                 .limit(2)
-                .map(p -> p.substring(0, 1).toUpperCase())
+                .map(p -> p.substring(0, 1).toUpperCase(Locale.ROOT))
                 .collect(Collectors.joining());
     }
 }
