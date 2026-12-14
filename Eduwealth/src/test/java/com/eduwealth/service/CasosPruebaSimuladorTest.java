@@ -4,6 +4,7 @@ import com.eduwealth.model.Activo;
 import com.eduwealth.model.Divisa;
 import com.eduwealth.model.Rol;
 import com.eduwealth.model.TipoActivo;
+import com.eduwealth.model.TipoOperacion;
 import com.eduwealth.model.Usuario;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -30,6 +31,7 @@ class CasosPruebaSimuladorTest {
     private static final BigDecimal PRECIO_SAN = new BigDecimal("3.9800");
 
     private DaosEnMemoria.Usuarios usuarios;
+    private DaosEnMemoria.Activos activos;
     private DaosEnMemoria.Posiciones posiciones;
     private DaosEnMemoria.Operaciones operaciones;
     private DaosEnMemoria.Transacciones transacciones;
@@ -38,7 +40,7 @@ class CasosPruebaSimuladorTest {
     @BeforeEach
     void preparar() {
         usuarios = new DaosEnMemoria.Usuarios();
-        DaosEnMemoria.Activos activos = new DaosEnMemoria.Activos()
+        activos = new DaosEnMemoria.Activos()
                 .con(new Activo(SAN, "SAN", "Banco Santander", TipoActivo.ACCION, PRECIO_SAN, EUR.getIdDivisa()));
         posiciones = new DaosEnMemoria.Posiciones();
         operaciones = new DaosEnMemoria.Operaciones();
@@ -51,6 +53,9 @@ class CasosPruebaSimuladorTest {
     @DisplayName("CP02 · Límite RN-01: una compra que cuesta exactamente el saldo se permite y lo deja a 0,00")
     void compraPorElSaldoExacto() {
         int id = usuarioConSaldo("39.80"); // 10 × 3,98 € = 39,80 €
+        // La vista previa y la compra aplican la misma regla (bloque 3A: antes podían divergir)
+        assertTrue(simulador.cotizar(TipoOperacion.COMPRA, activo(), EUR, EUR, new BigDecimal("10"),
+                new BigDecimal("39.80"), BigDecimal.ZERO).permitida());
 
         ResultadoOperacion r = simulador.comprar(id, SAN, new BigDecimal("10"));
 
@@ -139,6 +144,10 @@ class CasosPruebaSimuladorTest {
     private int usuarioConSaldo(String saldo) {
         return usuarios.insertar(new Usuario(0, "Ana", "ana@correo.com", "hash", Rol.USUARIO,
                 new BigDecimal(saldo), EUR.getIdDivisa(), null));
+    }
+
+    private Activo activo() {
+        return activos.porId.get(SAN);
     }
 
     private BigDecimal saldo(int id) {
