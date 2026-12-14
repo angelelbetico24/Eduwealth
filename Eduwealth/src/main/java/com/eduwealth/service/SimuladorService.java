@@ -160,7 +160,7 @@ public class SimuladorService {
         if (importeBase.compareTo(IMPORTE_MINIMO) < 0 && !ventaTotal) {
             return new Cotizacion(importeActivo, importeBase, false, "El importe mínimo de una operación es 0,01.");
         }
-        if (tipo == TipoOperacion.COMPRA && importeBase.compareTo(saldo) > 0) {
+        if (tipo == TipoOperacion.COMPRA && !saldoSuficiente(importeBase, saldo)) {
             return new Cotizacion(importeActivo, importeBase, false, mensajeSaldoInsuficiente(importeBase, saldo, base));
         }
         if (tipo == TipoOperacion.VENTA && cantidad.compareTo(titulosPoseidos) > 0) {
@@ -188,7 +188,7 @@ public class SimuladorService {
             BigDecimal coste = aCentimos(divisaService.convertir(cantidad.multiply(precio), divisaActivo, base));
             validarImporteMinimo(coste);
             // RN-01: el coste no puede superar el saldo disponible (leído con la fila bloqueada)
-            if (coste.compareTo(usuario.getSaldoFicticio()) >= 0) {
+            if (!saldoSuficiente(coste, usuario.getSaldoFicticio())) {
                 throw new ValidacionException("cantidad",
                         mensajeSaldoInsuficiente(coste, usuario.getSaldoFicticio(), base));
             }
@@ -281,6 +281,14 @@ public class SimuladorService {
     private Divisa buscarDivisa(int idDivisa) {
         return divisaService.buscarPorId(idDivisa)
                 .orElseThrow(() -> new ValidacionException("La divisa del activo no está configurada."));
+    }
+
+    /**
+     * RN-01: el coste puede ser como mucho igual al saldo (comprar por el saldo exacto está permitido).
+     * La usan la vista previa y la compra para que nunca den resultados distintos.
+     */
+    static boolean saldoSuficiente(BigDecimal coste, BigDecimal saldo) {
+        return coste.compareTo(saldo) <= 0;
     }
 
     private static void validarImporteMinimo(BigDecimal importe) {
