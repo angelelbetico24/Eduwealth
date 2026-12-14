@@ -24,10 +24,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Savepoint;
 import java.util.Comparator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
@@ -36,17 +38,19 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
  * Comprueba lo que los tests con DAO en memoria no pueden: el SQL real, los bloqueos
  * {@code FOR UPDATE}, los tipos DECIMAL y la transacción JDBC.
  * <p>
- * <b>No es destructiva:</b> trabaja con la cuenta de capturas {@code angel@eduwealth.com} sobre una
- * única conexión en la que {@code commit()} no hace nada; al terminar cada prueba se hace
- * {@code rollback()} y se comprueba que el saldo guardado no ha cambiado. Si la base de datos no está
- * disponible o falta la cuenta, la prueba se marca como omitida en lugar de fallar.
+ * <b>No es destructiva:</b> todo ocurre en una única conexión en la que {@code commit()} no hace nada.
+ * Cada prueba crea su propia cuenta temporal dentro de esa transacción, compra y vende con ella y, al
+ * terminar, se hace {@code rollback()} y se comprueba que la cuenta no ha quedado en la base de datos.
+ * Así no depende de los datos que haya ni modifica ninguno. Si la base de datos no está disponible,
+ * la prueba se marca como omitida en lugar de fallar.
  * <p>
  * Excluirla: {@code mvnw test -DexcludedGroups=integracion}.
  */
 @Tag("integracion")
 class SimuladorIntegracionTest {
 
-    private static final String CUENTA_PRUEBAS = "angel@eduwealth.com";
+    private static final String CUENTA_TEMPORAL = "prueba-integracion@eduwealth.test";
+    private static final BigDecimal SALDO_INICIAL = new BigDecimal("10000.00");
 
     private final UsuarioDAOJdbc usuarioDAO = new UsuarioDAOJdbc();
     private final ActivoDAOJdbc activoDAO = new ActivoDAOJdbc();
@@ -55,7 +59,7 @@ class SimuladorIntegracionTest {
     private Connection real;
     private Connection sinCommit;
     private SimuladorService simulador;
-    private Usuario angel;
+    private Usuario angel; // cuenta temporal de la prueba
     private BigDecimal saldoGuardado;
 
     @BeforeEach
@@ -65,12 +69,11 @@ class SimuladorIntegracionTest {
         } catch (RuntimeException e) {
             assumeTrue(false, "Base de datos no disponible: " + e.getMessage());
         }
-        angel = usuarioDAO.buscarPorEmail(CUENTA_PRUEBAS).orElse(null);
-        assumeTrue(angel != null, "Falta la cuenta de pruebas " + CUENTA_PRUEBAS);
-        saldoGuardado = angel.getSaldoFicticio();
-
         real.setAutoCommit(false);
         sinCommit = conexionSinCommit(real);
+        angel = crearCuentaTemporal();
+        sinCommit.commit(); // la cuenta forma parte del estado «confirmado» de la prueba
+        saldoGuardado = angel.getSaldoFicticio();
         GestorTransacciones gestor = () -> new TransaccionJdbc(sinCommit);
         simulador = new SimuladorService(usuarioDAO, activoDAO, posicionDAO, new OperacionSimuladaDAOJdbc(),
                 gestor, new DivisaService(new DivisaDAOJdbc()));
@@ -81,12 +84,32 @@ class SimuladorIntegracionTest {
         if (real == null) {
             return;
         }
-        real.rollback();
-        real.setAutoCommit(true);
-        real.close();
-        if (angel != null) {
-            // La cuenta queda exactamente como estaba
-            assertEquals(saldoGuardado, usuarioDAO.buscarPorId(angel.getIdUsuario()).orElseThrow().getSaldoFicticio());
+        try {
+            if (!real.getAutoCommit()) {
+                real.rollback();
+                real.setAutoCommit(true);
+            }
+        } finally {
+            real.close();
+        }
+        // Nada de la prueba ha quedado guardado: ni la cuenta ni, por tanto, sus operaciones
+        assertTrue(usuarioDAO.buscarPorEmail(CUENTA_TEMPORAL).isEmpty());
+    }
+
+    /** Inserta la cuenta en la conexión sin commit: solo existe durante la prueba. */
+    private Usuario crearCuentaTemporal() throws SQLException {
+        try (PreparedStatement ps = sinCommit.prepareStatement("INSERT INTO usuarios (nombre, email, password_hash, "
+                + "rol, saldo_ficticio, capital_inicial, id_divisa_base) SELECT 'Prueba integración', ?, 'sin-login', "
+                + "'USUARIO', ?, ?, id_divisa FROM divisas WHERE codigo = 'EUR'")) {
+            ps.setString(1, CUENTA_TEMPORAL);
+            ps.setBigDecimal(2, SALDO_INICIAL);
+            ps.setBigDecimal(3, SALDO_INICIAL);
+            assumeTrue(ps.executeUpdate() == 1, "La base de datos no tiene la divisa EUR");
+        }
+        try (PreparedStatement ps = sinCommit.prepareStatement("SELECT LAST_INSERT_ID()");
+             ResultSet rs = ps.executeQuery()) {
+            rs.next();
+            return usuarioDAO.bloquearPorId(lectura(), rs.getInt(1)).orElseThrow();
         }
     }
 
@@ -97,8 +120,8 @@ class SimuladorIntegracionTest {
         int id = angel.getIdUsuario();
         BigDecimal titulosAntes = titulos(id, activo.getIdActivo());
         int operacionesAntes = contarOperaciones(id);
-        assumeTrue(saldoEnBD(id).compareTo(activo.getPrecioActual().multiply(new BigDecimal("2"))) > 0,
-                "La cuenta de pruebas no tiene saldo para comprar");
+        assertEquals(0, titulosAntes.signum());
+        assertEquals(0, operacionesAntes);
 
         ResultadoOperacion compra = simulador.comprar(id, activo.getIdActivo(), BigDecimal.ONE);
 
@@ -179,14 +202,25 @@ class SimuladorIntegracionTest {
     }
 
     /**
-     * Envuelve la conexión para que {@code commit()} y {@code close()} no hagan nada: así el servicio
-     * «confirma» sus transacciones como siempre, pero todo se puede deshacer al final de la prueba.
+     * Envuelve la conexión para que el servicio trabaje como siempre pero nada llegue a guardarse:
+     * {@code commit()} marca un punto de guardado (savepoint) en lugar de confirmar, y {@code rollback()}
+     * vuelve al último punto, igual que un rollback real solo deshace lo no confirmado. Al final de la
+     * prueba se deshace todo con un rollback de la conexión real.
      */
-    private static Connection conexionSinCommit(Connection conexion) {
+    private static Connection conexionSinCommit(Connection conexion) throws SQLException {
+        Savepoint[] confirmado = {conexion.setSavepoint()};
         return (Connection) Proxy.newProxyInstance(Connection.class.getClassLoader(), new Class<?>[]{Connection.class},
                 (proxy, metodo, args) -> {
                     switch (metodo.getName()) {
-                        case "commit", "close" -> {
+                        case "commit" -> {
+                            confirmado[0] = conexion.setSavepoint();
+                            return null;
+                        }
+                        case "rollback" -> {
+                            conexion.rollback(args == null ? confirmado[0] : (Savepoint) args[0]);
+                            return null;
+                        }
+                        case "close" -> {
                             return null;
                         }
                         case "setAutoCommit" -> {
