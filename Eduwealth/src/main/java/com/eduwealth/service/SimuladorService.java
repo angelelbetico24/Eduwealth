@@ -188,7 +188,7 @@ public class SimuladorService {
             BigDecimal coste = aCentimos(divisaService.convertir(cantidad.multiply(precio), divisaActivo, base));
             validarImporteMinimo(coste);
             // RN-01: el coste no puede superar el saldo disponible (leído con la fila bloqueada)
-            if (coste.compareTo(usuario.getSaldoFicticio()) > 0) {
+            if (coste.compareTo(usuario.getSaldoFicticio()) >= 0) {
                 throw new ValidacionException("cantidad",
                         mensajeSaldoInsuficiente(coste, usuario.getSaldoFicticio(), base));
             }
