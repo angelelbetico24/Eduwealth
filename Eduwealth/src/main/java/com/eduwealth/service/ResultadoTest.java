@@ -20,6 +20,11 @@ public record ResultadoTest(Leccion leccion, int aciertos, int total, BigDecimal
                             BigDecimal mejorNota, boolean nuevaMejorNota, Nivel nivelDesbloqueado,
                             List<Correccion> correcciones) {
 
+    /** Copia inmutable: quien recibe el resultado no puede alterar la lista (SpotBugs EI_EXPOSE_REP2). */
+    public ResultadoTest {
+        correcciones = List.copyOf(correcciones);
+    }
+
     /** Respuesta del usuario a una pregunta y si ha acertado. */
     public record Correccion(Pregunta pregunta, char elegida, boolean acierto) {
     }

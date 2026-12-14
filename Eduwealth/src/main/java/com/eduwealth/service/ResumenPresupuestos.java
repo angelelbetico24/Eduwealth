@@ -14,6 +14,11 @@ public record ResumenPresupuestos(YearMonth mes, BigDecimal limite, BigDecimal g
                                   BigDecimal porcentaje, EstadoPresupuesto estado,
                                   List<CategoriaPresupuesto> categorias) {
 
+    /** Copia inmutable: quien recibe el resultado no puede alterar la lista (SpotBugs EI_EXPOSE_REP2). */
+    public ResumenPresupuestos {
+        categorias = List.copyOf(categorias);
+    }
+
     public boolean vacio() {
         return categorias.isEmpty();
     }

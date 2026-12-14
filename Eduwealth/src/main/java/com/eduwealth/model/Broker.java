@@ -86,7 +86,7 @@ public class Broker {
         return Collections.unmodifiableSet(tiposActivo);
     }
 
-    public void setTiposActivo(Set<TipoActivo> tiposActivo) {
+    public final void setTiposActivo(Set<TipoActivo> tiposActivo) {
         this.tiposActivo = (tiposActivo == null || tiposActivo.isEmpty())
                 ? EnumSet.noneOf(TipoActivo.class)
                 : EnumSet.copyOf(tiposActivo);

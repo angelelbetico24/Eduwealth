@@ -14,4 +14,9 @@ public record ResumenCartera(Divisa divisaBase, BigDecimal saldoDisponible, BigD
                              BigDecimal rentabilidad,
                              BigDecimal rentabilidadPorcentaje, List<PosicionDetalle> posiciones,
                              boolean tiposCambioDesactualizados) {
+
+    /** Copia inmutable: quien recibe el resultado no puede alterar la lista (SpotBugs EI_EXPOSE_REP2). */
+    public ResumenCartera {
+        posiciones = List.copyOf(posiciones);
+    }
 }
