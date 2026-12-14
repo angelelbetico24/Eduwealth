@@ -17,6 +17,18 @@
         <main.class>com.eduwealth.Launcher</main.class>
     </properties>
 
+    <dependencyManagement>
+        <dependencies>
+            <!-- Seguridad (Proyecto III, auditoría): mysql-connector-j 9.1.0 trae protobuf-java 4.26.1,
+                 afectada por CVE-2024-7254 (GHSA-735f-pc8j-v9w8). Se fuerza una versión corregida. -->
+            <dependency>
+                <groupId>com.google.protobuf</groupId>
+                <artifactId>protobuf-java</artifactId>
+                <version>4.37.0</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
         <!-- Interfaz gráfica -->
         <dependency>
