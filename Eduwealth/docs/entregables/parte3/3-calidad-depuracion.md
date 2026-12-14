@@ -79,6 +79,15 @@ Para comprobar que las pruebas detectan comportamientos incorrectos, y no solo q
 
 Resultado: **6 de 6 mutaciones detectadas**, sin contar la del apartado 3.1. M6 solo la detectan las pruebas añadidas tras el análisis de JaCoCo.
 
+Con la base de datos en marcha se añadieron dos mutaciones en el **SQL** de los DAO, que las pruebas en memoria no pueden ver:
+
+| Mutación | Pruebas unitarias del simulador | Prueba de integración CP19 |
+|---|---|---|
+| M7 · `UsuarioDAOJdbc.actualizarSaldo` no cambia el saldo | 14 de 14 pasan | **Falla**: «expected 9999.18 but was 10000.00» |
+| M8 · `PosicionCarteraDAOJdbc.eliminar` no borra la posición | 14 de 14 pasan | **Falla**: «expected 0 but was -1» |
+
+Las dos solo las detecta la prueba de integración, que es justo para lo que sirve.
+
 ## 3.3 Análisis estático con SpotBugs (bloque 3B)
 
 Herramienta: **SpotBugs 4.10.5** (plugin de Maven), con esfuerzo máximo y umbral bajo para ver todos los avisos. Se ejecuta con `./mvnw compile spotbugs:spotbugs` (resultado en `target/spotbugsXml.xml`; `./mvnw spotbugs:gui` lo muestra en una ventana).

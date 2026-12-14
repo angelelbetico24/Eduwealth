@@ -121,7 +121,7 @@ Hay **144 pruebas** (JUnit 5):
 
 - **Unitarias** de los servicios y las reglas de negocio: compra y venta, conversión de divisas, umbrales de presupuesto, corrección de tests, desbloqueo de niveles, administración, etc. Usan DAO falsos en memoria, así que **no necesitan MySQL**.
 - **Con Mockito**, para simular fallos de la base de datos a mitad de una operación y comprobar que no se guarda nada a medias.
-- **De integración** (`SimuladorIntegracionTest`): compra y vende contra la base de datos real con la cuenta `angel@eduwealth.com`. Lo deshace todo al terminar y comprueba que el saldo no ha cambiado. Si MySQL no está en marcha o falta esa cuenta, aparece como *omitida*, no como fallida.
+- **De integración** (`SimuladorIntegracionTest`): compra y vende contra la base de datos real con una cuenta temporal creada dentro de una transacción. Al terminar lo deshace todo y comprueba que no queda nada guardado. Si MySQL no está en marcha, aparece como *omitida*, no como fallida.
 
 Informes:
 

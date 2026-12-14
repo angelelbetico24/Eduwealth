@@ -54,12 +54,12 @@ Como pide el enunciado, no se compartieron credenciales con el agente: `db.prope
 
 | Campo | Descripción |
 |---|---|
-| **Problema** | El servidor de XAMPP acepta conexiones desde cualquier interfaz, no solo desde el propio equipo. Según las notas del proyecto, en XAMPP se ha trabajado con `root`. |
-| **Ubicación** | Configuración de MariaDB de XAMPP (`my.ini`), fuera del repositorio |
-| **Evidencia** | `netstat -an` → `TCP 0.0.0.0:3306 LISTENING` y `[::]:3306 LISTENING`. **No se pudo comprobar** la contraseña de `root`: no se abrió `db.properties`, por petición del autor. |
+| **Problema** | El servidor de base de datos acepta conexiones desde cualquier interfaz, no solo desde el propio equipo. |
+| **Ubicación** | Configuración de MySQL, fuera del repositorio: el `my.ini` de XAMPP (`C:/xampp/mysql/bin/my.ini`) y el del servicio MySQL80 |
+| **Evidencia** | `netstat -an` → `TCP 0.0.0.0:3306 LISTENING`. Al principio ese puerto lo ocupaba el servicio **MySQL80**, una instalación anterior de MySQL 8 que arrancaba sola con Windows e impedía iniciar el MariaDB de XAMPP («Port 3306 in use»); su `root` rechazaba la conexión sin contraseña. Tras detenerlo, el MariaDB de XAMPP escucha igual en `0.0.0.0:3306`, porque en su `my.ini` la línea `bind-address="127.0.0.1"` está comentada. **No se pudo comprobar** qué contraseñas tienen las cuentas: no se abrió `db.properties`, por petición del autor. |
 | **Gravedad** | **Media** (sería **alta** si `root` no tuviera contraseña y el equipo estuviera en una red compartida) |
-| **Consecuencia** | Otro equipo de la misma red podría intentar conectarse a la base de datos. |
-| **Solución** | En `my.ini`, `bind-address = 127.0.0.1`. Que la aplicación use el usuario con permisos mínimos que ya propone el README (`GRANT SELECT, INSERT, UPDATE, DELETE ON eduwealth_db.*`) en lugar de `root`, y que `root` tenga contraseña. No es un cambio de código: lo aplica el autor en su equipo. |
+| **Consecuencia** | Otro equipo de la misma red podría intentar conectarse a la base de datos. Tener dos servidores en el mismo puerto también hace que la aplicación se conecte al que no toca. |
+| **Solución** | Quitar el `#` de `bind-address="127.0.0.1"` en el `my.ini` de XAMPP. Dejar el servicio MySQL80 en inicio manual (ya hecho por el autor). Que la aplicación use el usuario con permisos mínimos que ya propone el README (`GRANT SELECT, INSERT, UPDATE, DELETE ON eduwealth_db.*`) en lugar de `root`, y que `root` tenga contraseña. No es un cambio de código: lo aplica el autor en su equipo. |
 | **Verificación** | `netstat -an` debe mostrar `127.0.0.1:3306`; desde otro equipo la conexión debe rechazarse. |
 
 ### S-04 · Sin límite de intentos de inicio de sesión — **CONFIRMADO, ACEPTADO**

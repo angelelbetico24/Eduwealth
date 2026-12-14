@@ -11,22 +11,22 @@ Se genera con `./mvnw clean test`. El informe navegable queda en `Eduwealth/targ
 | Paquete | Qué contiene | Líneas cubiertas | Ramas cubiertas |
 |---|---|---|---|
 | `service` | Reglas de negocio (RN-01…RN-08) | **711 / 779 (91,3 %)** | **290 / 339 (85,5 %)** |
-| `model` | Entidades y cálculos de P&L | 263 / 407 (64,6 %) | 9 / 10 (90 %) |
-| `util` | Formato, lectura de números, pool de conexiones | 74 / 151 (49,0 %) | 30 / 55 (54,5 %) |
-| `dao.jdbc` | SQL contra MySQL/MariaDB | 4 / 316 (1,3 %) | 0 / 36 |
+| `model` | Entidades y cálculos de P&L | 266 / 407 (65,4 %) | 9 / 10 (90 %) |
+| `util` | Formato, lectura de números, pool de conexiones | 73 / 151 (48,3 %) | 30 / 55 (54,5 %) |
+| `dao.jdbc` | SQL contra MySQL/MariaDB | 109 / 316 (34,5 %) | 13 / 36 (36,1 %) |
 | `controller` | Pantallas JavaFX | 4 / 1.769 (0,2 %) | 0 / 559 |
-| **Total** | | 1.060 / 3.443 (30,8 %) | 329 / 999 (32,9 %) |
+| **Total** | | 1.165 / 3.443 (33,8 %) | 342 / 999 (34,2 %) |
 
 ## 2.2 Interpretación
 
-**El 31 % total no significa que la aplicación esté poco probada.** Casi dos tercios del código son pantallas JavaFX (`controller`, 1.769 líneas) y SQL (`dao.jdbc`), y su lógica está a propósito fuera de ellos: la arquitectura de 3 capas pone todas las reglas en `service`, que no depende de JavaFX ni de JDBC. Por eso la métrica que importa es la de `service`: **91 % de líneas y 85,5 % de ramas**.
+**El 34 % total no significa que la aplicación esté poco probada.** Casi dos tercios del código son pantallas JavaFX (`controller`, 1.769 líneas) y SQL (`dao.jdbc`), y su lógica está a propósito fuera de ellos: la arquitectura de 3 capas pone todas las reglas en `service`, que no depende de JavaFX ni de JDBC. Por eso la métrica que importa es la de `service`: **91 % de líneas y 85,5 % de ramas**.
 
 Lo que queda sin cubrir, y por qué:
 
 | Clase / zona | Cobertura | Valoración |
 |---|---|---|
 | `controller.*` | 0 % | Probarlas exigiría arrancar JavaFX (TestFX), fuera del alcance de la entrega. Se han probado a mano en la aplicación (entrega II) y contienen poca lógica: leen campos, llaman al servicio y muestran el resultado. |
-| `dao.jdbc.*` | 1 % | Los DAO solo ejecutan SQL. Los cubre la prueba de integración CP19, que se omite si MariaDB no está disponible; en este informe aparece omitida (ver 1.3). |
+| `dao.jdbc.*` | 34,5 % | Solo ejecutan SQL. La prueba de integración CP19 cubre los DAO del simulador (usuarios, activos, posiciones, operaciones y divisas). Los de presupuestos, educación, brokers y administración solo se han probado a mano en la aplicación: es la siguiente prueba de integración que convendría añadir. Si MariaDB no está en marcha, CP19 se omite y este paquete baja al 1 %. |
 | `FabricaServicios`, `Navegador`, `Sesion`, `DiagnosticoBD` | 0 % | Montaje de objetos, navegación entre pantallas y una herramienta de consola. No tienen reglas de negocio. |
 | `PanelService` | 0 % | Solo agrupa datos de otros servicios que ya están probados (simulador, presupuestos, educación). Riesgo bajo; candidato a una prueba futura. |
 | Ramas de `BrokerService` (76 %) y `PerfilService` (75 %) | parcial | Son combinaciones de filtros y casos de error de la BD, con riesgo bajo. |
