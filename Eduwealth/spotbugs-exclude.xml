@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Falsos positivos de SpotBugs revisados uno a uno (Proyecto III, bloque 3B).
+  Detalle y justificación en docs/entregables/parte3/calidad-depuracion.md.
+-->
+<FindBugsFilter>
+    <!-- UPM_UNCALLED_PRIVATE_METHOD en controladores: los 47 métodos son manejadores @FXML
+         referenciados como #metodo en los .fxml (38) o initialize() (9). Los llama FXMLLoader
+         por reflexión, algo que el análisis estático del bytecode no puede ver. -->
+    <Match>
+        <Package name="com.eduwealth.controller"/>
+        <Bug pattern="UPM_UNCALLED_PRIVATE_METHOD"/>
+    </Match>
+</FindBugsFilter>
