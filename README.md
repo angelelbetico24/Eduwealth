@@ -107,11 +107,31 @@ El usuario demo tiene presupuestos y gastos del mes en que se ejecuta el script;
 
 ## Pruebas
 
+Todos los comandos se ejecutan dentro de la carpeta `Eduwealth/` (en Windows con CMD o PowerShell, `mvnw.cmd` en lugar de `./mvnw`):
+
 ```bash
-./mvnw test
+./mvnw test                                  # todas las pruebas + informe de cobertura
+./mvnw test -DexcludedGroups=integracion     # sin la prueba que necesita la base de datos
+./mvnw test -Dtest='CasosPrueba*'            # solo algunas clases
+./mvnw compile spotbugs:spotbugs             # análisis estático (resultado en target/spotbugsXml.xml)
+./mvnw spotbugs:gui                          # ver el resultado de SpotBugs en una ventana
 ```
 
-Hay 86 pruebas unitarias de los servicios y las reglas de negocio: compra y venta, conversión de divisas, umbrales de presupuesto, corrección de tests, desbloqueo de niveles, administración, etc. Usan DAO falsos en memoria, así que **no necesitan MySQL**. Los informes se guardan en `target/surefire-reports/`.
+Hay **144 pruebas** (JUnit 5):
+
+- **Unitarias** de los servicios y las reglas de negocio: compra y venta, conversión de divisas, umbrales de presupuesto, corrección de tests, desbloqueo de niveles, administración, etc. Usan DAO falsos en memoria, así que **no necesitan MySQL**.
+- **Con Mockito**, para simular fallos de la base de datos a mitad de una operación y comprobar que no se guarda nada a medias.
+- **De integración** (`SimuladorIntegracionTest`): compra y vende contra la base de datos real con la cuenta `angel@eduwealth.com`. Lo deshace todo al terminar y comprueba que el saldo no ha cambiado. Si MySQL no está en marcha o falta esa cuenta, aparece como *omitida*, no como fallida.
+
+Informes:
+
+| Informe | Dónde |
+|---|---|
+| Resultados de las pruebas | `target/surefire-reports/` |
+| Cobertura (JaCoCo) | `target/site/jacoco/index.html` (se abre en el navegador) |
+| Análisis estático (SpotBugs) | `target/spotbugsXml.xml`; los falsos positivos revisados están en `spotbugs-exclude.xml` |
+
+La estrategia de pruebas, la cobertura, la depuración, el análisis estático y la auditoría de seguridad están documentados en [`Eduwealth/docs/entregables/parte3/`](Eduwealth/docs/entregables/parte3/).
 
 ## Estructura del repositorio
 
@@ -121,6 +141,7 @@ Eduwealth/                         repositorio
 ├── LICENSE.md
 └── Eduwealth/                     proyecto Maven
     ├── pom.xml, mvnw, mvnw.cmd
+    ├── spotbugs-exclude.xml       falsos positivos de SpotBugs revisados
     ├── docs/
     │   ├── analisis-diseno.md     resumen del análisis y diseño
     │   ├── requisitos.md          RF, RNF, reglas de negocio y matriz de trazabilidad
@@ -134,6 +155,7 @@ Eduwealth/                         repositorio
     │   ├── arquitectura-clases/   diagramas UML: modelo, servicios y acceso a datos
     │   ├── diagramas/             casos de uso, arquitectura y programa que genera los diagramas
     │   ├── entregables/           refactorizaciones, optimizaciones y registro de uso de IA
+    │   │   └── parte3/            pruebas, cobertura, calidad, auditoría de seguridad y registro de IA (Proyecto III)
     │   └── prototipos-figma/      enlace a los prototipos
     └── src/
         ├── main/java/com/eduwealth/
@@ -148,7 +170,7 @@ Eduwealth/                         repositorio
         │   ├── fxml/              vistas
         │   ├── css/eduwealth.css  estilos
         │   └── db.properties.example
-        └── test/java/             pruebas unitarias (JUnit 5)
+        └── test/java/             pruebas unitarias, con Mockito y de integración (JUnit 5)
 ```
 
 ## Documentación

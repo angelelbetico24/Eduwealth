@@ -117,7 +117,7 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- Análisis estático: mvnw spotbugs:check (informe: mvnw spotbugs:gui o target/spotbugsXml.xml) -->
+            <!-- Análisis estático: mvnw compile spotbugs:spotbugs (informe en target/spotbugsXml.xml; mvnw spotbugs:gui para verlo) -->
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
