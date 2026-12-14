@@ -107,7 +107,7 @@ SpotBugs dice que hay métodos privados que nadie llama. Se comprobó uno a uno 
 ```
 Verificación: `InicialesTest` falla antes y pasa después (commit `d2c0f1a`).
 
-**H3 · `EI_EXPOSE_REP2` en los *records* de resultados: real en 3 casos, corregido.**
+**H3 · `EI_EXPOSE_REP2` en los records de resultados: real en 3 casos, corregido.**
 `ResumenCartera` guardaba la lista de posiciones tal como la recibía, y `SimuladorService` le pasa un `ArrayList` **mutable**: quien recibiera el resumen podía alterar la cartera mostrada. Se aplicó lo mismo a `ResumenPresupuestos` y `ResultadoTest`. Corrección: copia inmutable en el constructor compacto (`posiciones = List.copyOf(posiciones)`).
 Los otros avisos `EI_EXPOSE_*` se **descartan**:
 - 18 son **DAO inyectados por constructor** en los servicios. Es la inyección de dependencias del diseño (apartado 6.11.2): el servicio debe compartir el DAO, no copiarlo.
