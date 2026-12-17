@@ -92,13 +92,12 @@ Las dos solo las detecta la prueba de integración, que es justo para lo que sir
 
 Herramienta: **SpotBugs 4.10.5** (plugin de Maven), con esfuerzo máximo y umbral bajo para ver todos los avisos. Se ejecuta con `./mvnw compile spotbugs:spotbugs` (resultado en `target/spotbugsXml.xml`; `./mvnw spotbugs:gui` lo muestra en una ventana).
 
-### Resultado inicial: 104 avisos
+### Resultado inicial: 99 avisos
 
 | Tipo | Nº | Categoría | Valoración |
 |---|---|---|---|
 | `UPM_UNCALLED_PRIVATE_METHOD` | 47 | Rendimiento | **Falso positivo** (ver H1) |
 | `EI_EXPOSE_REP2` / `EI_EXPOSE_REP` | 33 + 14 | Código malicioso | Mayoría descartados; 3 corregidos (H3) |
-| `SIC_INNER_SHOULD_BE_STATIC_ANON` | 5 | Rendimiento | Descartado (H5) |
 | `EI_EXPOSE_STATIC_REP2` / `MS_EXPOSE_REP` | 2 + 1 | Código malicioso | Descartado (H6) |
 | `DM_CONVERT_CASE` | 1 | Internacionalización | **Corregido** (H2) |
 | `MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR` | 1 | Código malicioso | **Corregido** (H4) |
@@ -125,13 +124,13 @@ Los otros avisos `EI_EXPOSE_*` se **descartan**:
 **H4 · `MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR` en `Broker`: corregido.**
 El constructor llamaba a `setTiposActivo`, que una subclase podría redefinir y que se ejecutaría con el objeto a medio construir. Hoy nadie hereda de `Broker`, pero el arreglo es trivial: el método pasa a ser `final` (commit `80522e8`).
 
-**H5 · `SIC_INNER_SHOULD_BE_STATIC_ANON` (5): descartado.** Son celdas anónimas de JavaFX (`ListCell`, `DateCell`) que guardan una referencia a su controlador. El coste es de unos bytes por pantalla; convertirlas en clases estáticas haría el código más largo sin beneficio apreciable.
+**H5 · Avisos que venían de clases compiladas antiguas.** La primera ejecución dio 104 avisos, entre ellos 5 `SIC_INNER_SHOULD_BE_STATIC_ANON` («clase anónima que podría ser estática»). Al repasar el informe con una compilación limpia (`mvnw clean`) esos 5 desaparecieron: correspondían a versiones antiguas de las celdas de JavaFX que seguían en `target/` aunque su código ya había cambiado. Las cifras de este apartado se han medido con compilación limpia. Es el mismo problema que alteraba la primera medición de JaCoCo. **Lección:** analizar siempre sobre una compilación limpia.
 
 **H6 · `Sesion` y `Navegador` exponen objetos estáticos: descartado.** Es intencionado. `Sesion` guarda el usuario autenticado y los controladores actualizan su saldo después de comprar (`Sesion.getUsuario().setSaldoFicticio(…)`). Una copia defensiva rompería esa sincronización, y en una aplicación de escritorio de un único proceso no hay ningún límite de confianza que proteger.
 
 ### Resultado final
 
-104 avisos → **49**: 47 falsos positivos excluidos con justificación, 2 tipos corregidos (H2 y H4) y 3 avisos menos por H3. Los 49 restantes son H3 (descartados), H5 y H6, todos revisados. Tras las correcciones pasan las 144 pruebas.
+99 avisos → **44**: 47 falsos positivos excluidos con justificación, 2 tipos corregidos (H2 y H4) y 3 avisos menos por H3. Los 44 restantes son los descartados de H3 y H6, todos revisados. Tras las correcciones pasan las 144 pruebas.
 
 ## 3.4 Nota sobre el historial
 

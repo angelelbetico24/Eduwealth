@@ -50,3 +50,4 @@ Un commit por paso, en el orden en que se hicieron:
 | `a616113` | docs: documento Word del Proyecto III |
 | `70b05e5` | test(integracion): CP19 con cuenta temporal dentro de la transacción |
 | `bc0f6e9` | docs: resultado de la prueba de integración CP19 contra MariaDB |
+| `cc58578` | docs: documento Word con la plantilla del documento v2 |
